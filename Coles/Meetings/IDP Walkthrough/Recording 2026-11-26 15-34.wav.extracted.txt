@@ -1,0 +1,662 @@
+# Transcript: Recording 2026-11-26 15-34.wav
+
+_Automatic on-device transcription; it can contain mistakes, especially names and numbers._
+
+[00:00:00] The grounded.
+[00:00:00] And then, then, call it his ultimate plan.
+[00:00:03] Like, we call a state of spade.
+[00:00:04] It was a pretty shit plan.
+[00:00:05] But it was a plan.
+[00:00:07] There was there was a plan off the impact.
+[00:00:09] But is it realistic?
+[00:00:11] Is it, you know, actionable, like, probably not.
+[00:00:14] So, but I do think we need to maintain that there was a plan off a cat.
+[00:00:18] And what we've done so far is we have continued to evolve, you use the one word, or rebaseline as we go, as we continue to go through discovery, right?
+[00:00:27] So I think every time the client says we don't have a plan, our response cannot be, oh shit, yeah, we don't.
+[00:00:32] No, no, no, we've had a plan, we're just changing it as we go, because we're finding out more.
+[00:00:36] So that was always the point of this defining this, this, uh, discovery phase where we actually evolve our plan.
+[00:00:44] The most important thing from a fidelity perspective is that we have high fidelity going into March.
+[00:00:50] So we need to have very clear line of science into how we get to the end of March for anti-CDBT commission.
+[00:00:57] As a checkpoint, action number two, checkpoint number one being that we will all get the detailed design complete. 29.
+[00:01:05] Data will never have detail design done by 29.
+[00:01:10] Heath will have a relative version of high level design and maybe one detailed design for one of the data products completed by the end of 29.
+[00:01:18] So I think this needs to be, and I'll send,
+[00:01:22] I mean, I, I don't know, we're taking, you know, like, I'll set up next to the end of the session.
+[00:01:29] But I think it needs, this needs to be very clear for all of us as we don't communicate with clients.
+[00:01:35] And I think what the clients are looking for is a level of confidence from outside.
+[00:01:38] Um, I'm gonna focus on talking about the decusion.
+[00:01:43] Um, and then I might let, Everyone else talk about a little bit more about their side of getting to the end of detail design, because genuinely, I'm the visibility of that.
+[00:01:53] But from decommission, especially maybe I'll share a little bit, uh, white low, sand, Santa, a lot of heavy lifting.
+[00:01:59] Um, and maybe Dave as well could turn a little bit more on the RTCP side where I'm a little bit lighter.
+[00:02:06] There's a few issues with the plan that we did before, right, I'll be honest.
+[00:02:11] The issue was, we never had things at a level of fidelity that allowed us to sequence things properly.
+[00:02:18] So it always looks like we were always going to miss every single one of our deadlines.
+[00:02:21] So it's very important that, in the plan, always when you roll the plan, that we start breaking down things, right?
+[00:02:28] And part of that why it's important as well, because Sorum is working, and I keep, I keep prescribing it to him.
+[00:02:34] so I assume it's true and so I can put his hand up and tell me I'm wrong.
+[00:02:37] We're operating off of a B shaped waterfall.
+[00:02:39] And again, this was another issue, right?
+[00:02:42] If you didn't do V shaped waterfall, we were never going to hit any of our timelines because if we only did testing at the very end, we were never going to hit it.
+[00:02:50] But if we did a V shaped waterfall, if you guys don't know what that is, go look it up in extension documents, there's tons on it.
+[00:02:55] It's our preferred delivery model for most of the extension waterfall projects.
+[00:02:59] Where actually, as you are doing detailed design, high level design, you are doing testing alongside it, right, as you're doing build, which means that one of the questions that always gets raised, and I think Dave says it a lot of times, but I think it's something that we need to start asking calls.
+[00:03:13] As delivery leads, is, do we need to do it to a testing?
+[00:03:18] And I'm saying that a little bit facetiously.
+[00:03:20] Like, yes, we do.
+[00:03:21] But if we already tested the integration one, we need to test it again.
+[00:03:25] So that's true for multiple things.
+[00:03:27] Like, for example, for our city media commission, there's 5 different use cases.
+[00:03:31] But integration patterns aren't like 5 different or 10 different ones.
+[00:03:36] Right.
+[00:03:37] It's like some of them are you know, are the same.
+[00:03:39] So, so then should be able to go.
+[00:03:42] Actually, we've already tested this integration last time, right, on use case number one.
+[00:03:46] Do we need to do that for use case number three?
+[00:03:48] It helps us cut down time on the way we deliver, right?
+[00:03:53] But that requires a level of fidelity in how we think about what we need to deliver, which is why. Use cases, data products need to be broken. Before, from decommissioning standpoint, we would have like, oh, we would finish, we would finish requirements for all of our news cases.
+[00:04:11] Then we would do detail design for all of our use cases.
+[00:04:13] Then we would do.
+[00:04:14] And then either it was in waterfall and it was ridiculous because we'd never hit the timelines or they were everything was in parallel and it just also looked silly because it was like, you're telling me you're going to do every single thing in parallel all the time.
+[00:04:26] But when you broke it down by actual use case, right?
+[00:04:30] And you understand the integration matters that you do it.
+[00:04:32] That changes.
+[00:04:34] And so I get on one hand where people's frustration are, that calls keeps asking us for details in the plan.
+[00:04:39] But from a delivery perspective, we also need to get better at improving or enhancing the integrated plan moving forward.
+[00:04:47] Because it helps us get to a level of fidelity, which helps us make choices, right?
+[00:04:52] So can they make options like, maybe we don't need to test everything.
+[00:04:55] Maybe we only test, run around.
+[00:04:57] Maybe we only need one end to end test, right?
+[00:04:58] Because it's the same pattern across all 5 use cases.
+[00:05:00] Those things sorrow needs those details to make those recommendations and those choices to then plant it out on his side.
+[00:05:07] So I think, one thing is after this at the end of this call, as I want to talk about how we, as a team that interact with the IVP,
+[00:05:14] Right now, Rashmi holds the pen on IDP.
+[00:05:17] We need to take that back and hold it on our side.
+[00:05:19] Who moving forward?
+[00:05:21] Honestly, question mark.
+[00:05:22] Right?
+[00:05:23] We can talk about that later.
+[00:05:24] But I think that's one gap that we need.
+[00:05:26] We can't just have the client hold dependent on IDP because it doesn't allow, so then make the updates that we need to then actually communicate what we need to do.
+[00:05:35] But back to RCB commission.
+[00:05:40] So when we look at one of the critical blockers that we had for eventing before, it was because of the vendor selection, and all of that, if we only started work after the vendor selection, which would be in like January, like we're fucked.
+[00:05:53] But, you know, to Sam's and David's point.
+[00:05:56] Actually, a lot of work can start before.
+[00:05:57] Like, if they've already selected right a stack of snowplow, even if they haven't signed anything, we can complete detail design.
+[00:06:04] We don't even need a vendor to start detail design because the pattern is the same.
+[00:06:08] So for all of us in all of our streams for RCDP as well.
+[00:06:12] We need to stop thinking about what is the entry and exit criteria for each of our tasks that need to be outlined to help us plan and help our colleagues plan. Because it's not just about our strength, but it was also about how, as a core, like a team we're operating together, because this is a question that gets asked, by the client a lot, which is, how are you guys managing dependencies between streams?
+[00:06:36] And honestly, I think me and David have kneeled on a lot of glass on saying, no, no, no, the team is, is, is mapping it together, they're working together.
+[00:06:43] But I'll be honest, from a planned perspective, it's abundantly clear that we're not.
+[00:06:48] Like, I will still give us the benefit of the doubt that US are having the conversations.
+[00:06:51] But those conversations aren't being surfaced in a way that is then apparent and clear to, I guess, you know, leadership, right?
+[00:07:01] Whether it's myself or whether it's Raj.
+[00:07:03] And we need to walk through this through Raja, my favorite, right?
+[00:07:06] So Raj is going to ask, right?
+[00:07:07] And I'll be honest, Raj Tell asked me every week. And I think in this room, I hope it's a safe space.
+[00:07:12] Raj asked me every week, you know, the leads come and give you an update every week, right?
+[00:07:16] I was like, yeah.
+[00:07:17] Whether you guys think that's true, I'll let you reflect on that, but, you know, like, I tell them yes.
+[00:07:23] I'm like, yes, we have full updates, the team is operating quite well, the things that we're working on, right?
+[00:07:27] I know it takes time for you guys to work on storming a normally.
+[00:07:30] But I think, again, from a project perspective.
+[00:07:33] If you guys aren't doing it, we need to find a way to quickly start thinking about how we operate together a bit more because it's very clear that we're not supporting each other as we need to.
+[00:07:43] And all the only way that we're supporting is by having more sessions and meetings, which is also insane.
+[00:07:49] Right.
+[00:07:49] You guys are too busy.
+[00:07:50] So I think that's number one.
+[00:07:51] But sorry, back to the IDP.
+[00:07:53] So what Sam's done is then he goes, actually, I can start things before I can, before there's certain checkpoints to close them off.
+[00:08:02] So when we looked at Sam's plan, he's starting high level tonight a little bit earlier, these are designed a little bit earlier, and I think you have now Gorov helping you support on a lot of that work now.
+[00:08:12] Great.
+[00:08:13] So I think that needs to be true for all streams, right?
+[00:08:16] When you start something and when you end something, shouldn't be dictated in a pure waterfall faction, waterfall, fashion because of how we operate.
+[00:08:24] And so Sam is doing a lot of pre-work so that when they sign, we can go ahead and just go, right?
+[00:08:31] And even we talked about whether we can go and actually get release dates in January to deploy the SDK ahead of signing, right?
+[00:08:38] Because that should be possible. If we have a vendor already, we should already have access to the SDK, we're already normal, we need to deploy.
+[00:08:45] So I think those things then become very important.
+[00:08:47] And so then once we lined up all of Sam's things, we're saying we could probably reasonably get most of the things done by February.
+[00:08:54] Uh, from an event perspective, things will go live, I think, mid-fair, or, like, make fair.
+[00:09:00] But I think so, that's where your expertise for testing needs to come in to work with the team on then, hey, when is testing gonna come through for each of these, right?
+[00:09:11] When are we going to actually be able to test this end to end?
+[00:09:15] When do there's activity come in?
+[00:09:17] What do we need to commit to?
+[00:09:18] But that's the eventing sort of dependency that we've, you know, an example.
+[00:09:25] But then I guess from an RTCDP, the commission.
+[00:09:27] I know that there's a few things and there's another call this afternoon to talk about bringing back the green.
+[00:09:31] I know there's a lot of challenges of getting making sure we get enough details in the park.
+[00:09:34] So, I mean, like, do we see the timelines being impacted there?
+[00:09:39] And then while you do that, I'm gonna create a nicer view or this.
+[00:09:43] So, but you go first.
+[00:09:44] Yeah, so, um, right now for RTCDP decommission, um, we're well within the red, right?
+[00:09:54] We all need to be pulling out all the stops to, um, get that back into the green.
+[00:10:02] Uh, and so, where we can.
+[00:10:06] other streams.
+[00:10:11] If there's anything that you guys are doing for RTCDPD commission, then that just needs to be priority, number one.
+[00:10:18] Um,
+[00:10:20] But yeah, to, I think, I've said this to a few people.
+[00:10:26] I'm not sure if I've said this to everyone on, um, the call here, but, from a program or project as a whole.
+[00:10:36] We're not using Jira enough.
+[00:10:39] And so we are communicating to each other on teams, which is okay, but all of that gets lost.
+[00:10:49] For the client, the client can't see that.
+[00:10:51] There's no updates in the Jared ticket, so it looks like the Jared tickets aren't moving.
+[00:10:56] There's no transition of ownership between Who asked the question to who needs to answer that question.
+[00:11:04] So again, it looks like nothing's happening.
+[00:11:06] Um, so just as streamlines, we just need to be on top of Jira and absolutely like overused Jira.
+[00:11:16] Um, and again, just just because we're in a safe space here.
+[00:11:23] Where we can, and where we need to assign a jury ticket to Coles pick.
+[00:11:31] So if you've got a question for a Coles person.
+[00:11:33] Don't just write the question in the Jira ticket and go, I've asked this question of blah, blah, blah.
+[00:11:39] I sign that ticket to that person.
+[00:11:44] Right?
+[00:11:45] Um, and especially the people here, if there's anyone here on the IPC to people, I know we've got Kushberg. And Rajni, I was saying it to them last night.
+[00:11:55] Assign it to the likes of, I'm Kita, Rashmi, Katya.
+[00:12:04] Anybody, if somebody's asked you a question and you're responding or whatever, assign the ticket back to them.
+[00:12:10] Right?
+[00:12:11] Because right now, it looks like nothing's moving at all.
+[00:12:18] Comments.
+[00:12:23] Uh fully agree.
+[00:12:28] So, feel, like, it feels, feels it, like, I, I, I, I get it from, I think there, there's been a little bit of reticence to do that sort of stuff currently because we're not really sure around who to talk to and all that sort of stuff.
+[00:12:46] Fill your strength, probably a little bit easier to assign things to Cole's people, because you've got a whole bunch of Cole, people who are actually working inside of there, and then you're actually working very closely with.
+[00:12:56] Um, But yeah, like Raji, I say you got your hand up.
+[00:13:02] You want to go?
+[00:13:05] No, Dave, so, um, I mean, I just wanted to add that, like, I mean, I mean, I mean, on the eventing, um, and the offer port, I think we have things under control on, uh, this auto CDP one.
+[00:13:17] I mean, uh, Deepa, can I just before this call, right?
+[00:13:20] You've got to hang on the board and a lot of tickets in that are also assigned to like, you know, the clients there, like Julia, Sheila, and all.
+[00:13:27] So probably we need to do a better ticket management.
+[00:13:29] We'll discuss that Jira ticket for Jira both for artist therapy in that call which Ronnie had set up 30 minutes from now.
+[00:13:35] Uh, that is on the artist 81. And for eventing, I had one question for Sam and Gaurav.
+[00:13:42] So, um,
+[00:13:43] Since the eventing platform is being still determined, like, you know, uh, so that dependency of the WebSDK before the RCP migration, so that actual bill will not start then, right?
+[00:13:54] And before January.
+[00:13:55] No, we can't install the STK until we have.
+[00:14:00] Selected and signed off and procured and all that stuff.
+[00:14:04] How are you coming?
+[00:14:07] We can, I mean.
+[00:14:09] Can we ask for an exception?
+[00:14:12] Is it like once they've picked someone?
+[00:14:13] And again, they're selected.
+[00:14:14] I mean, we can't install it until we get it, basically.
+[00:14:17] Yeah, as in like, but we can.
+[00:14:19] Like, for example, We can't, like, it's not going to connect to anything until they, we get provisioned anyways.
+[00:14:27] But if they selected a vendor and they've informed the vendor, it's still a 2 to 3 week off.
+[00:14:34] We can install it in UAT SIT. Yeah, basically.
+[00:14:37] We just won't be able to go anything with it.
+[00:14:40] I think so.
+[00:14:41] But they need to know so that they can get engineers to do that right.
+[00:14:44] Yeah. Sorry, you got date?
+[00:14:46] Yeah, no, I was just gonna say, um, I did ask.
+[00:14:50] If we could do like a memorandum of understanding or anything like that before I actually sign a contract and I said, no, don't do that.
+[00:14:58] But when they, Inform them, but before they sign a contract, even advantage of memorandum, they would have had to inform them that they've been selected.
+[00:15:12] But, you know, if that's the case.
+[00:15:13] I guess it's up to the vendor whether they're comfortable enough on one hand.
+[00:15:17] for give us early provisional access. And then on the other, we also can, tell calls that, you know, guys haven't done, like, you guys haven't signed.
+[00:15:29] You guys haven't signed it, but you guys have selected out of it too and you're more than likely.
+[00:15:34] So can we put a release app for that as well?
+[00:15:37] But those are things that we need to know now so that we can ask calls today.
+[00:15:40] Right.
+[00:15:41] These shouldn't be things that we ask Coles in 4 weeks time.
+[00:15:45] We should be asking them now saying, hey, we know you're gonna select someone.
+[00:15:48] Can we put this in X, Y, Z, right?
+[00:15:51] Can't hear Rudonia.
+[00:15:52] I don't know if that is for me.
+[00:15:53] No, I think it's just my voice.
+[00:15:57] What I was saying is, I think while we might not know, uh, no, while they haven't signed it, once they perform the vendor that they've been selected, there's a lot of things that we can start also operating in in the background as well, right?
+[00:16:11] Yeah, I mean, it may not be the same situation, but the current sort of understand with eagleizer, like there's been some sort of, I don't know, the term for it.
+[00:16:20] Sign off to basically have an assisted detailed design while the overall contract's been worked through.
+[00:16:24] So, well, probably a different magnitude of spend, definitely worth investigating.
+[00:16:28] Yeah, because Eagle Eye, it equalizes...
+[00:16:30] stigilize and signed off either.
+[00:16:32] And I think most platforms and even for like braids and stuff as well.
+[00:16:34] cut out again, Ronnie.
+[00:16:35] I know what's going on in that room.
+[00:16:36] Um, yeah, a sample we can't hear.
+[00:16:40] Can you guys hear us now?
+[00:16:41] It's good most of the time and then it just goes...
+[00:16:44] No, I was agreeing with you guys.
+[00:16:45] I was saying, like, even like for most platforms that I've deployed in the past, I think once they've notified that they are the vendor, there's a lot of options that we can typically have in terms of saying, hey, even as the SI, can we get provisional access into the platform, et cetera, et cetera, stuff that calls won't be able to, but as the SI, we can ask for.
+[00:17:04] Is that still chopping out?
+[00:17:08] Um, it's okay now.
+[00:17:10] Yeah, even just take a one step further.
+[00:17:12] I must be getting out of my lane again, but I think rubber stack is based on like the open source, it's decade that's theoretically public.
+[00:17:20] So if it was that option, like, I think you've got code.
+[00:17:23] Correct.
+[00:17:24] So that's why I kept, I kept asking, um, I'm gone again.
+[00:17:28] happening in that room?
+[00:17:30] Gone again, 10 minutes now.
+[00:17:32] What now?
+[00:17:33] Is it working?
+[00:17:33] But that's why I think we were asking whether, you know, whether they're going to go on a brother's snack or Snow Cloud, because I think being able to, exactly, because there is an open SDK.
+[00:17:44] I don't know, it's also CK, we should be able to start work sooner rather than later.
+[00:17:54] So it's your fault, though.
+[00:17:58] Yeah.
+[00:17:59] And then I think for, because I think then for RCDB to commission, like, I guess, do you think we have a level of fidelity that's needed?
+[00:18:08] I mean, like, I think it's still a bit fast, you know?
+[00:18:11] So I think, yeah, I think, um, I've sent a couple of emails around today to the artist NDP team.
+[00:18:18] So apologies for the rest of you who don't have the context, but, um, one of the things I think we all need to keep in mind about our HLDs is the level of detail that we want to see in the HLDs.
+[00:18:35] Um, and maybe Heath, not so much for the data level. Like, I think for data, it's pretty much said, like, you know, you know, what you're gonna see and all that sort of stuff, it's very much your standard development side of things.
+[00:18:53] But for those of us who are on platforms.
+[00:18:55] The level of fidelity that I think we're missing is how it changes how people use the platform.
+[00:19:03] Right?
+[00:19:05] So, I don't just want to see, oh, platform A, uh, connects with platform B.
+[00:19:11] And this is how we're going to connect it.
+[00:19:13] I need to see, how are we changing platform A, from a user perspective, how is the user going to go into braise and create a campaign?
+[00:19:24] Right?
+[00:19:26] How is a user going to go into Amparity and create an audience that might be used for Adobe Target?
+[00:19:31] Is that a different process to how they go in and create an audience for responses?
+[00:19:38] Right?
+[00:19:40] So, again, we don't need to go down to the absolute details of what are the rules sets around creating an audience.
+[00:19:48] But I want to have the thought process around all the details of how to create a campaign.
+[00:19:54] But I want to have the thought process around that.
+[00:19:56] So it's not just, there's a box, there's a line to this box, and there's a line to this box, and all that sort of stuff.
+[00:20:03] We need to have, there's a line to this box, but there's actually a step inside of this box, which says, we need to create an audience or we need to create the HTML component before we can actually send something onto, uh, the next box.
+[00:20:24] Right?
+[00:20:26] And then do it to get back to Ronnie's question earlier about the waterfall method.
+[00:20:35] Coles wants us to be super, super waterfall, I think we're not going to be able to get things done if we do things in a waterfall effort.
+[00:20:44] And we're definitely not going to be able to get things done by the due date if we do it in strict waterform method.
+[00:20:52] So we need to have We need to be able to spend a couple hours a week thinking about our plans and how we might be able to Release something.
+[00:21:05] Um, again, because I'm closer to RTCDP, I'm gonna go through this, right?
+[00:21:10] But We shouldn't have to do.
+[00:21:14] All the HLDs, detailed designs, KDDs for everything for us to start working on the trade offers.
+[00:21:21] If that's the 1st thing we're gonna do, or we shouldn't have to do that, like, let's think about the plan around what we want to do 1st and get into it.
+[00:21:30] Knowing that right now Coles are in absolute, strict, strict lockdown, right?
+[00:21:36] There is no changes to any platforms at the moment.
+[00:21:39] That's most likely going to lift next week.
+[00:21:43] Um, but I still want everyone to think about this and, um, he, even from a data perspective, it does feel like the data team, not ours.
+[00:21:55] The, I'm talking about Cole's data team, like to be really, Water, water, waterfall, waterfall.
+[00:22:02] So let's figure everything out for the project before we go through.
+[00:22:04] But, Can we?
+[00:22:07] Develop the stuff for peak dot AI as an example, and just run that through before we do anything for trade offers or anything for, um, uh, strata numbers or anything like that or, or if strata numbers is the easier one.
+[00:22:26] Can we just get that out of the door?
+[00:22:27] So, Um,
+[00:22:30] Almost to the point where, What are those small wins?
+[00:22:34] Can we get some small winds out in the next few weeks before Christmas?
+[00:22:37] So that we can absolutely say to Cole, hey, Let here's a whole bunch of positive stuff.
+[00:22:50] And one thing, sorry, I'm sorry, to call that in the plan.
+[00:22:54] I think we do need a little bit more.
+[00:22:56] I think, obviously, if we need a bit of work in detailing out the plan side, and without the reader, I think push boo, Rajini, D-Pac, you know, Kartik, I think that's sort of where we need the leads to lean in, with David and I too.
+[00:23:09] I think we had that session this afternoon to clear that out.
+[00:23:11] The other part is, I think he's on the data side, it's the date of work that is required for decom is still pretty sparse from my perspective.
+[00:23:20] So I think that's something that we might need to get you to sit with the team, to actually detail that out a bit more.
+[00:23:26] And I think I go back to maybe perhaps it's just how we look at it from a use case by use case basis because right now, it's still very like, like, I think the eventing bit is now very detailed.
+[00:23:34] So if you look at it like, and again, not everything has to be at this level of detail, but without it, obviously we're struggling, right?
+[00:23:42] So eventing now is like 100 something rows, anti-CDPD commission has like 40 rows.
+[00:23:45] And so, Again, I'm not a lover of creating extra work, and again, my point is, that's on, like, use AI, right?
+[00:23:52] They have GPT on their side, we have eccentric AI on our side.
+[00:23:54] Play around with it because the challenge is right now on the device, just go back to the data, go to the decompath, and I go to data.
+[00:24:05] Sorry.
+[00:24:06] There's number 5 plans.
+[00:24:08] I'll look at data and data.
+[00:24:15] From a data perspective, memory.
+[00:24:19] It was an identity result.
+[00:24:22] It was a little bit Scott.
+[00:24:24] Like, it was like, it was like, oh, RTCDPD come support.
+[00:24:27] Like, it's, I think that's not very clear what that means.
+[00:24:33] program.
+[00:24:35] Oh, I don't want to. So, when you go to, like, data.
+[00:24:57] I'm sorry, I'm going crazy.
+[00:24:59] But, like, it was, it was just, it was very much at a high level where I remember, it was just, it just said, like, Artie City Pizza support.
+[00:25:07] It's not clear, which specific use cases we're supporting.
+[00:25:10] I don't know which point Sarab needs to build a test plan around.
+[00:25:13] I think that level of detail will get us a lot of comfort, but everybody involved so clear on how everything's went together.
+[00:25:19] And I think that level of quality is this a little bit. from the data side.
+[00:25:24] And then same with RTCDP.
+[00:25:26] I think we just need to break it down by use case, right?
+[00:25:28] Where we're talking about specifically is RNS, Peak, Strana, or CFC, right, et cetera, et cetera.
+[00:25:33] I think once we have that level of detail, it will help us get a lot more comfort going into the decommission.
+[00:25:39] And then I guess my question for the other streams which aren't as involved in the decommission.
+[00:25:44] I, you know, you feel, you can start, you know, how's your, both your plan, but also your level of comfort for completing detailed design. And then maybe, uh, Rajni can ask your question 1st and then still can answer.
+[00:26:00] Uh, so only what I was saying was, um, I mean, even on the artist city, P pot, right? We have also noticed that the greater board is set up without details, there are not even labels used, right?
+[00:26:11] So we couldn't even filter the tickets properly.
+[00:26:13] The way the whole border is set up even without taking capacity into consideration. On the eventing point, you see you to organize because Obino has done a good job over there in terms of organizing with all the details and tickets and everything.
+[00:26:25] I think we need to, um, I mean, I talk after this call, maybe, in the 2nd one that how do we enable Ankita to kind of organize this boat for RCDP also.
+[00:26:34] I think one thing as well is we need to start dictating to cold towel.
+[00:26:38] We want to work as opposed to them telling us how they're working, because they're just organizing information that makes sense to their head.
+[00:26:44] So one of the things that I think we need to do is once we are all aligned on this IDP, which is why it's so important that we as a team come together on this plan.
+[00:26:51] Again, this is not necessarily the one that Rashmi has, but I'm going to force her to start adopting more hours.
+[00:26:56] Like we just need to hold that that this is our reality, that they have to adopt it.
+[00:27:01] And what we can start doing is pushing this plan through either Robo or into GPT, to then actually build the proper Gira hygiene for us.
+[00:27:10] And that's one thing that I've been asked for this week is how do we manage tier hygiene?
+[00:27:14] And again, I know that none of you want to update your...
+[00:27:18] Oh sorry.
+[00:27:18] It's because it's because Phil was nodding, it cut us off.
+[00:27:21] And so, I don't...
+[00:27:24] No, no, it's the runners.
+[00:27:26] It's the room.
+[00:27:28] So I think it's actually give me one second.
+[00:27:30] Let me use my own.
+[00:27:34] Yeah, but I know Echor, but you know... Actually, no, you're right.
+[00:27:41] No, no, no, I can't.
+[00:27:46] I tried this one on Twitter as well.
+[00:27:47] We'll run it off my line.
+[00:27:51] Is this better?
+[00:27:53] Is this better?
+[00:27:55] Yeah. Okay.
+[00:27:57] So I think what I'm saying is, I think what we need to do is, um, rethink our workflow on how we actually update Jira, because right now I think the expectation is that Jira needs to be maintained, which is true.
+[00:28:08] But I don't think anyone expects us to manually update everything ourselves, right?
+[00:28:13] I get that all the offshore team doesn't have access to GBT, but the onshore team does, right?
+[00:28:20] But the offshore team has access to Rover.
+[00:28:22] So I think it's just how we use both of those intelligently to update the work that we need to do.
+[00:28:27] Right.
+[00:28:27] Whereas right now, I'm not seeing us as a team use that widely.
+[00:28:31] So I think that's one thing. From a GIG perspective.
+[00:28:35] But back onto the plan, I think, next steps for data and other CPs, I think we do need to detail out some of the work a bit more, and then we can push this integira to maintain the hygiene for us, as opposed to doing it manually the way around.
+[00:28:48] But still, share a little bit about on your side, the plan, and then I think we'll do a final walkthrough together.
+[00:28:54] Yeah, I think long story short, is that we're not going to have 100% detail designed by end of generating, and the reasons for that are around complexity or wealth emergency merge, and how to break, looking to the householding, it's probably the main one.
+[00:29:08] Another pieces around, I guess, these key design decisions are working through.
+[00:29:12] And I can give you sort of one example of that, right?
+[00:29:15] So, no, I'm sort of still waiting for that fully validated scope. Cross shop is probably in scope based on that.
+[00:29:22] So that's the use case where basically there you walk out of shopping at coal store.
+[00:29:27] You immediately then get an offer which pushes you to little land, which might be across the shopping centre of 20 minutes away, right?
+[00:29:33] And that would then require a round trip of an offer and a push notification.
+[00:29:37] We then, let's say, 10 seconds or something like that, quite different to spending, actually, you might spend $100 and then get $15 for your next shot.
+[00:29:46] You're probably not turning around to go straight back into Coles to complete that $100 shop immediately.
+[00:29:50] So that impacts how we think about things like real-time segmentation, real-time allocation of offers and rise in our strength.
+[00:29:57] solution architect, not Raj, MD, and our side, is sort of weighing on some of those things to be resolved before it can really go too much better.
+[00:30:04] We're having a lot of those conversations, try and flesh out pieces, and he's engaged with his type date, and enjoy a fair bit, but that's probably also crunching a lot of what his work will be into Christmas slash gangery, and that's where we probably need to, I guess, as be a message, running have a conversation to say, look, these bits are complex that's all done.
+[00:30:22] These are the bits, might still a little bit into late, Janelle, if there, but we honestly don't think they're a consequence.
+[00:30:27] We'll still be able to estimate pretty well high confidence and the solution will be building out, et cetera, et cetera.
+[00:30:33] Yeah.
+[00:30:34] I think we need to raise that now so that we can actually give that, we can give that visibility to the leadership so they understand what the impacts on the reasons why we're delayed there, but again, to your point, why we think it's mitigated.
+[00:30:46] Yeah, yeah, absolutely.
+[00:30:48] Working on that.
+[00:30:49] CP.
+[00:30:50] See, yeah, I think from the same front in terms of detail design.
+[00:30:53] Um, CP stream kind of kicked off the last.
+[00:30:57] Coming in the progress of doing HLD, but I think similar in terms of detail design, we've got a lot of dependencies on CPT use cases.
+[00:31:06] Obviously, they're still being defined from value realization.
+[00:31:10] Now the realization is kind of documenting and creating the psychic and music experience, but that is expected to drop in January, whereas those dues requirements will also flow through to the detailed design or CEP, also due in January.
+[00:31:24] So there is a build a, have like a, sorry, I'm gonna need to check that.
+[00:31:28] So one thing that we've done as a team and I think, Thomas, I guess, that you're wearing like 8 different hats.
+[00:31:32] So I wanted you to put your other hat back on, sorry.
+[00:31:34] And Ted is going to help take over some more of this as well, is, again, we've always said we needed to operate in top down bottom up.
+[00:31:41] So the top-down Amina's doing a strategy stuff, great, great, great, great.
+[00:31:44] Bottom up, as of today, I have sent Coles, 8 use cases based on what Phil has been working on in OM, and some of the work that, you know, Thomas has been doing across all of those to Oakley.
+[00:31:57] So what I would suggest is I'll send everyone the documentation as well.
+[00:32:00] I'd suggest everyone every stream week.
+[00:32:02] Go and read the use cases.
+[00:32:05] Because they give us the core of what we need to start.
+[00:32:10] Uh, designing against and delivering.
+[00:32:12] I would argue and say it's probably 70% of all functional and a non-functional requirements are there.
+[00:32:18] Um, business requirements as well.
+[00:32:20] So what BAs will then start needing to do, and actually every single one of your conversations is moving forward, and it's not just the PA's responsibility on that.
+[00:32:28] But they can help document it and centralize it, is we need to start getting into the detail of them what that means as well for us, right?
+[00:32:36] So instead of repeating ourselves, we should be sending the outlined functional, non-functional, and saying, hey, this is what we've already captured.
+[00:32:45] Do you see anything else?
+[00:32:47] Right.
+[00:32:47] What else do we, I need to know.
+[00:32:49] beyond what is already captured, right?
+[00:32:51] And so we get more of those edge details so that the data team can also then go, okay, great, I need this field from that table as opposed to just going around the same conversations on.
+[00:33:00] I want to be able to send an email.
+[00:33:01] I want to be like, we're way beyond that.
+[00:33:04] So what, the use cases I provided Oakley, it already gives calls 90% of, I would argue actually 95% of the business requirements, and then like 70% of the functional nonfunctionals.
+[00:33:16] So what we actually then need to be able to help our BAs and TED moving forward is helping us leave that stream now is where do you need them to probe?
+[00:33:24] What are you missing in detail so that we can add to it?
+[00:33:28] Intent is also going to come back with a new structure on how we look at our requirements.
+[00:33:33] Because right now all the requirements are in confluence.
+[00:33:36] I told them, it's a, it's, to be honest, it's a little bit insane. Because, like, and I'm not picking on film, because Bill's way to organize.
+[00:33:42] Right now, most of our use cases just sit under OM use cases.
+[00:33:46] They aren't over use cases.
+[00:33:48] They are CPT use cases that need to be used by everybody.
+[00:33:51] Phil did the right thing because he did the work.
+[00:33:53] Good for him.
+[00:33:54] But it doesn't make sense that we have some use cases here, some use cases there.
+[00:33:59] The RCDDPD come use cases in its own state, all the requirements, they all each have their own requirements.
+[00:34:05] There isn't each of their own requirements.
+[00:34:07] There's one unified set of requirements.
+[00:34:08] So Ted is now accountable for creating that new structure for us, and I think he's going to migrate some of the requirements into Jira, so that they can be tagged, and then maintaining documentation on consort side, which makes sense to me.
+[00:34:23] So, while we're talking about used cases, I'm going to take a sidebar here a little bit.
+[00:34:30] Hopefully you can hear me through running, you know.
+[00:34:33] Yeah, yeah, keep on.
+[00:34:34] Um, Yeah, it's all right.
+[00:34:38] One of my biggest pet peeves in this project has been how often I've heard people say, oh, we can't do that because we don't have the use cases.
+[00:34:52] Now, I don't want to hear that anymore.
+[00:34:56] I want to hear something along the lines of, we don't have the nuance, but we're going to write this part out and we're going to get to this stage or what our solution is, because we've all everybody in this team has been picked because we've all got experience around what we've done on this sort of stuff in the past, right?
+[00:35:17] So I'm gonna pick on throughout because he's here on the screen and I can see him.
+[00:35:22] Surab has done into a testing before.
+[00:35:26] Right?
+[00:35:27] He doesn't need to know the nuance of every single field that needs to come across just yet.
+[00:35:34] Yes, he will need to know that to finalize his test cases.
+[00:35:38] But that shouldn't block him from doing end-to-end testing.
+[00:35:43] The same thing is it shouldn't block, again, because you're sitting right here, right?
+[00:35:48] We don't need use cases to do an HLD for braise.
+[00:35:53] We, we've all been around email platforms long enough that we know what types of, um, things that we want to, No, feel.
+[00:36:05] I can see your comments.
+[00:36:06] I gonna pick on you next.
+[00:36:10] Um, yeah, we don't, we don't need to know the used cases to, understand what capabilities we need to set up the cults, right?
+[00:36:21] I agree, we need to know the nuance, if we want to set up, um, I don't know, content cards.
+[00:36:29] We need to know where those contents of cards are going and we need to know, um, what's going into that content card.
+[00:36:37] But we still know that we need to set up content cards, right?
+[00:36:41] So don't hide behind the use cases.
+[00:36:44] Yep, I think very aligned to what you're saying and now we've got the use cases when I unblocked.
+[00:36:49] So we can, we're continuing through hit like HRV and moving into detail design.
+[00:36:54] Um, I think just honestly, people, one of the risks I need to raise because around resourcing, uh, both cold side and also a central side across this Christmas break.
+[00:37:04] We have people on leave and detail design is true, end of January, but for 3 weeks people on leave.
+[00:37:11] Kind of dish.
+[00:37:14] Um, coside, one, uh, coside lab will be on me for 3 weeks, uh, which will be giving a lot of contacts around supers. Um, and they're on our side, but I always on me for a few weeks as well.
+[00:37:26] I think that's when you need Cush British to step in, right? Because she's technically your object.
+[00:37:31] So, but again, like, let's do things. A little bit more, more like traditional ways, sure.
+[00:37:41] We go and talk to Nav and we go and create half of it and then we go back and talk to Nav and go, can you review this and tell me what I'm missing and then we go and make changes.
+[00:37:50] Can we just get somebody to sit down, interview NAV, put it into a, think, get it into ChatGPT or Claude or whatever we use, right?
+[00:38:01] And use that to go, all right, I've created my HLD and I've created my VID.
+[00:38:08] Can you use the download from NAV to review this?
+[00:38:13] I think that's in our medication plan, um, um, away.
+[00:38:18] But it shouldn't, so like, I'm going to call this out.
+[00:38:20] It should be the mitigation plan, right?
+[00:38:22] This should be how we work.
+[00:38:24] Yeah. Sure.
+[00:38:26] Yeah, I think to build on that.
+[00:38:29] I'm trying to give out it insteads, like, what's the eye glide open, sort of risk, and what's the point of, like, regret?
+[00:38:34] You know, when you're going forward to those decisions and say, like, yeah, this is our position and we have 90% confidence in the business requirements or the use cases won't change that knowing from perfect world, but that's sort of how you probably have to think to progress it.
+[00:38:47] And I mean, instead of like Tom, because I know we've got the 4 responses instances. And I think, perhaps, and what I see is like, people, so thinking about their end state when you have everything on, and that does need to be taken into account the stomach extent.
+[00:38:58] But I'd always say like the core thing is CPT, and if we can make sure that, like, we're keeping that as the 1st and foremost thing, while trying your best not to sacrifice all that picture set up to be, it might make it easier because there is just so much complexity in those other 4 instances. And if we're asking about how many workspaces and how's the other thing, like, you go as far as you can there, I guess, to understand what needs to happen to CPT.
+[00:39:20] Yeah, great.
+[00:39:25] I mean, the opposite of sending my video off, didn't I?
+[00:39:28] Yeah, even too.
+[00:39:31] I think Sam Sam's side is gone.
+[00:39:34] He's gonna get detailed because I'm done ahead of time anyways.
+[00:39:37] CEP, OM, and then not CEP, I think. Sorry, very quiet again.
+[00:39:43] Oh, sorry, I just, I'm just standing looking for other words.
+[00:39:45] I just see a resource sort of abacus cap.
+[00:39:46] Then I think the last thing is just more on the data side.
+[00:39:51] I think you guys are fine, right?
+[00:39:52] And I think and also with the changes in terms of the retail.
+[00:39:55] media team that you're bringing in that should actually solve a lot of your speed to design, right?
+[00:40:05] I'm not going to hold everyone much longer.
+[00:40:07] I've been like, I've already caught you for 4 hours.
+[00:40:09] And we just do a quick walkthrough until where how our plan looks today, because I think there's something that we're going to have to end up eventually walking. On Monday, we're going to have to walk right through it.
+[00:40:19] And so any changes that you guys might want to suggest today tomorrow, let me know and we can update it and then we can update the walkthrough.
+[00:40:25] But effectively, this is where we're at, right?
+[00:40:27] There a whole bunch of HLDs that needs to go to Parking Duff.
+[00:40:29] I'll be honest, I think we're gonna miss some of these days.
+[00:40:32] So that is a little bit concerning.
+[00:40:34] So I think we need to think about how we mitigate and manage it around that, but primarily I think most of the challenges sit with our DCDP for the rest of you guys, and then you guys are okay, but again, don't deadlines, please, because it's just, like, Dave's blood pressure's going to keep growing up.
+[00:40:48] enjoying that.
+[00:40:49] And if he's gone, then I would have threw everything. And if I have to do everything, then I'm going to have blood pressure medicine too, then it's over.
+[00:40:55] Uh, eventing vendor selection, contracting, and onboarding.
+[00:40:58] I think, uh, I mean, Sam, no, sorry, I think Sam's on top of that.
+[00:41:01] So I think the most important thing is holding Coles true.
+[00:41:04] One thing that I think Sam was trying to be very helpful.
+[00:41:07] I said, don't do it, is actually we have a clause in this that says that they need to have an eventing vendor selected by the 22nd, I think.
+[00:41:16] Or they need to have it signed or something.
+[00:41:19] But anyways, effectively, they actually shot themselves in the foot.
+[00:41:22] I'm like, don't remind them, they're going to sign us out and then they turn back to us in January and then they try to pin it on us.
+[00:41:28] Actually, you sign this out.
+[00:41:29] It says you needed to have the spice when you have 2nd of December.
+[00:41:32] didn't have anything.
+[00:41:32] So actually, they forgot to check this out.
+[00:41:34] Tough shit.
+[00:41:35] But let's not be too helpful sometimes because that's not helpful to us.
+[00:41:39] But outside of that,
+[00:41:41] The most important thing is actually, during the current freeze period, I think there's a few things.
+[00:41:47] I think one, I want to make sure that everyone is aligned on needing to start build work throughout their code freeze, which means also that the environments are really important because they don't have a lot of environments for us to work in.
+[00:41:58] So in the original plan, there's a lot of build work throughout that.
+[00:42:03] So I don't know where we're gonna build it, to be honest.
+[00:42:05] But we definitely can't deploy it.
+[00:42:08] So I think extremely, I think it's important and work with your ATCI counterparts on where we're building and when we're deployed.
+[00:42:15] But from a deployment perspective, everything can be unlocked on Jared 4th, and one of the learnings that Sam has as well is, Everyone's gonna be want to be on that initial release, whether it's at web or wherever you are looking to deploy within cold environment.
+[00:42:27] Again, don't deadline five.
+[00:42:30] These things need to be lined up today, right?
+[00:42:32] So I think we need to be having conversations earlier up front, whether it's EP or whatever MVP, that we start getting dates lined up or release, because otherwise if we get to it by the time we're ready.
+[00:42:43] Like we're not going to be releasing too much.
+[00:42:46] So I think we need to get much more on top of.
+[00:42:49] making sure 2 things, right?
+[00:42:51] One, our design work, including Julia and David, I think a lot of times Julia's containment is a fair one.
+[00:42:58] We only come to her at the end.
+[00:42:59] We should be going to her to ask for her, both whether just to keep her entertained for her opinion, but also her endorsement as we go through the design.
+[00:43:07] So that when we go to her for sign off and Dave, from a design authority perspective, she's already seen it.
+[00:43:13] Right.
+[00:43:14] Because Coles has a tendency to always want to leave a comment on stuff, but if she's already commented, then she can't recomment again.
+[00:43:21] Lastly, is this imperial real-time profile feed into our nest.
+[00:43:25] Um, I'm gonna start working with,
+[00:43:28] start looking into the RNS use case, and I think, again, a reminder for all of us here, I think not, I mean, for all the leads, is we need to always be thinking of alternates.
+[00:43:39] Uh, and I know again, That's not how most of your mind works, I think I get it.
+[00:43:45] I think we need to reach out and think a little bit more or ask for support from your peers, whether it's, you know, Phil or Dave or I, right?
+[00:43:54] I mean, maybe not always to stay alive, the refill branch.
+[00:43:56] It's always everywhere anyways.
+[00:43:58] I think in terms of, like, even for RNS is a use case, for example.
+[00:44:02] Oh, sorry, registered not shop.
+[00:44:05] It's a decommissioning use case.
+[00:44:07] We're trying to break our backs from an eventing perspective to get it over the line because we need a purchased event.
+[00:44:15] But actually, they're getting the data from.
+[00:44:19] Yeah, I think when you talk about that, but from a, from a data perspective, they are only looking at, uh, the registered, sorry, the registered data comes from EDP.
+[00:44:31] And then the purchase event comes from it from eventing.
+[00:44:34] But the lag for that data from EDP, right?
+[00:44:39] Because they would also have purchased events in EDP as well, is I think to David.
+[00:44:44] around 24 hours.
+[00:44:45] So the plan B is actually, we should look at an exception where can you just tolerate a 24 hour lag for this for a few months?
+[00:44:51] Or for a few weeks.
+[00:44:52] Then we wouldn't have to break our backs and try and get this thing up so early.
+[00:44:56] But those are things that we need to think of now and present back to the business now, right?
+[00:45:02] Because then it gives and alleviates pressure of ourselves.
+[00:45:05] So these are things that we need to think through.
+[00:45:07] But right as of right now, this is a real, you know, blocker for us.
+[00:45:12] Next is run a stack, which Sams on all over.
+[00:45:17] One of the things is, and I think, Sorov, you look at, and I think, grows from RTCDP perspective, I mean, for all of these cases in the future, before decommissioning, definitely is how does SIT look?
+[00:45:27] Per loose case, because if we just did it again in a batch, it doesn't make sense.
+[00:45:32] But I think the thing that you need to think through, sorry, is how many of these have repeated patterns and do we need to do all the SITs and do we need to do all it end to end?
+[00:45:41] Oh, to me.
+[00:45:42] What am I shared?
+[00:45:46] Yeah, nothing.
+[00:45:47] I'm not sure if you're meant to be sharing, but I don't have anything.
+[00:45:50] I
+[00:45:51] Maybe that's contagional.
+[00:45:52] No, no, sure.
+[00:45:54] We can see it on the big screen.
+[00:45:56] We can see our big screen, though.
+[00:46:00] Is it coming back?
+[00:46:01] Ignore me.
+[00:46:03] Ignore me.
+[00:46:03] Yep.
+[00:46:04] Mate. Mate.
+[00:46:06] And then lastly, we just need to make sure the events are ready for UAT, and then UAT and N twin drop in parallel.
+[00:46:13] So I think the timelines are quite tight for decommissioning, right?
+[00:46:17] We bought ourselves a few days of float, because originally everything we were supposed to finish end to end testing on like the 14th of March, but here we have a little bit more time or we've broke it all up, right?
+[00:46:27] I think that's what we saw.
+[00:46:28] We probably need your eye to cast over it and see how we do this more intelligently.
+[00:46:31] Lastly, then it's just coming.
+[00:46:33] Yeah, we go and I go.
+[00:46:34] So I should be able to go, no, go 30 days out on that plan. Is that represented? Like I missed it.
+[00:46:40] No, no, I mean, I argued against it because I was like, that was a,
+[00:46:44] I think that checkpoint was just a mental checkpoint.
+[00:46:46] Because like, I thought it was contractual.
+[00:46:50] No, no, no, they made that shit up.
+[00:46:53] And actually, did you want me to tell you, do you want me? Okay, okay.
+[00:46:58] Anyways, no, it's not necessary.
+[00:47:00] I'll tell you afterwards.
+[00:47:01] a funny fact.
+[00:47:02] After after after.
+[00:47:03] Okay, okay, no.
+[00:47:05] David said no.
+[00:47:05] Sorry.
+[00:47:06] Maybe you get me some whiskey.
+[00:47:08] Uh, and then we can aim to decommission 15th, effectively.
+[00:47:14] So I think the timelines are still quite tight in general, but if you look at all the steps and I'll send this to everyone afterwards, like familiarize yourself with all of this, but I do think there's a gap in RTCDP fidelity, and also the data that's needed to support it, because what you can see here is primarily the pressure is only coming from eventing, which isn't true.
+[00:47:30] And some of the data work needs to be clearer and how it ties into each use case and what needs to be true to that actually allows to decommission.
+[00:47:38] But I think we also need to start thinking about how we will get alternatives.
+[00:47:42] So again, I think this is where I was sort of talking through this, that earlier in this meeting, that this has everything finishing on that date.
+[00:47:53] Right, on the March 17th day.
+[00:47:57] We shouldn't have everything finishing on the nice 17th date.
+[00:48:01] We should have strata number finishing on Jan the 2nd or whatever, like you guys aren't having Christmas, by the way.
+[00:48:10] I haven't told you that
+[00:48:11] Um
+[00:48:14] Um, We should have something else finishing in, um, light jam.
+[00:48:20] We should have something else finishing whatever, right?
+[00:48:24] But we don't need to have, well.
+[00:48:28] In my head, we shouldn't need to have one date where everything is available, and we need to have this mad rush of getting everything done all in one point in time, and having Porsura, have to test everything, uh, in 2 weeks, because like it's, it's just not going to be physically possible.
+[00:48:48] So, um, even from a CUP stream from an OM stream.
+[00:48:55] Think about what are the things that we can do.
+[00:48:59] When can we drop those things early?
+[00:49:02] Um, and, and again, it, it can be.
+[00:49:05] We're going to Coles, we can go.
+[00:49:07] Well, we've done this belly drop and we've done this belly drop and we've done this belly drop.
+[00:49:11] Um, But yeah.
+[00:49:13] I think, yeah, I think, let me close this off.
+[00:49:16] So what I want to do is I'm going to share the conversation of this session after I'll send the notes out.
+[00:49:21] I will share this view and the IDP plan. What?
+[00:49:26] Please, please, please, please, please, prepare it, please.
+[00:49:30] And I'm not saying it, because I think on Monday, we need to walk Raj. And I think we need to be able to have the level of confidence and clarity to say, we'll talk through one decommission, and then we'll go through exactly what we did today, which is then OM, your detail design.
+[00:49:46] This is what we're up.
+[00:49:47] raise the risk, and ideally, we'll have that email to Sheena this week so that when Raj walks in next week,
+[00:49:53] He's not like, oh, I'm gonna send an email.
+[00:49:55] Same on your side.
+[00:49:57] I think Thomas, I think just get ourselves to a place where we're clear on that.
+[00:50:01] And then I think heath on your side will... I think we'll talk a little bit later on how we get a bit more clarity on the data work and what we need from the RCD stream to detail that out.
+[00:50:10] But then also we already have a medication in place with retail media, models which should then actually get us to accelerate faster.
+[00:50:16] I think actually that site is fine.
+[00:50:18] So I think once we have all those in place, I think we are good and ready for Monday.
+[00:50:22] Uh, Yes, but, From our weekly, yeah, program.
+[00:50:30] So, um, stand up.
+[00:50:32] Everyone, can you review your stuff and at least send Ronnie a tick by when do we have our end of week?
+[00:50:42] Well, I mean, that, and the week one, I mean, the end of the sprint one.
+[00:50:47] No, no, the end boys go tomorrow. It's like midday or something.
+[00:50:50] That's like the day.
+[00:50:51] So, can you please, can everyone please read the IDP? And if you agree to it, send a tick off email to Ronnie before midday tomorrow, if you don't agree with it, send you comments to Ronnie again before midday tomorrow, we need to, we need to talk to Nicole's team at midday tomorrow.
+[00:51:14] I don't know what time that is, Matt, in India, but Oh, he's gone anyway.
+[00:51:19] The day is 9 AM.
+[00:51:22] I think, 0 no, midday is like 7 AM.
+[00:51:26] I think, yeah, the main thing is on our side as well is, I think Helen, Nathan, Raj, and Caro are going to start joining the in the week summary.
+[00:51:34] I think we just need to show a clear sense of discipline. And I think as a team here working team, we can discuss how we want to share information.
+[00:51:41] But as of right now, I'll be honest, Jura isn't, like, I try to use Jura to get the information, it's not quite there.
+[00:51:48] Like, it's very hard for me to not have to bother you guys for a manual update because Jira just tells me that things aren't moving.
+[00:51:54] Yeah. Sorry.
+[00:51:56] I think we'll get to a place where we get during work, but until then, just do bear with us for a little while.
+[00:52:01] Cool.
+[00:52:03] Thanks, guys.
+[00:52:05] Let me share everything and then we'll open that.
+[00:52:07] Thanks, everyone.
+[00:52:09] Thanks, thanks.
+[00:52:10] Enjoy the croissants.
+[00:52:11] Bye.
+[00:52:12] Sorry.
+[00:52:17] go.
+[00:52:21] How's the how's the school cards looking?
+[00:52:25] Uh, the should all be done.
+[00:52:28] Dave was the last one.
+[00:52:29] Oh, mate, the school cards were all done.
+[00:52:31] Just make an update.
+[00:52:33] Okay.
+[00:52:34] That's what he did in the end, bro.
+[00:52:37] Yeah, I don't get...
+[00:52:40] This stuff underneath the carpet.
+[00:52:43] Yeah, wear a couple of things.
+[00:52:45] We'll put that other session.
+[00:52:46] Yeah.
+[00:52:47] I'm as gonna stay here, I guess.
+[00:52:49] Actually, it's not a better room. This fucking thing sucks.
+[00:52:53] See if there's another room.
+[00:52:58] Um, what's gonna say?
+[00:53:04] Is it still, are we still leaning rudder?
+[00:53:05] I think so.
+[00:53:07] It's hard to...
+[00:53:10] I haven't looked through them all yet.
+[00:53:24] Yeah. It's fun for 5 minutes when you realize...
+[00:53:32] Yeah. Yeah.
+[00:53:38] You sleep at the media.
+[00:53:58] Oh. It's just like a cruising room. Yeah.
+[00:54:06] guys
+[00:54:08] Hey, guys.
+[00:54:09] Morning.
+[00:54:13] Yeah, I'm good, thanks.
+[00:54:15] How are you?
+[00:54:55] you
+[00:54:58] Enough.

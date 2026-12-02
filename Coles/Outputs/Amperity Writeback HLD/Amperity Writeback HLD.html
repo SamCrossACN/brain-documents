@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HLD: Amperity Writeback</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #d9e2ec; --bg: #f7f9fb; --card: #ffffff;
+    --accent: #1f5fa8; --accent-soft: #e6eef8;
+    --good: #1e7b4f; --good-soft: #e3f4ea;
+    --warn: #a35a00; --warn-soft: #fdf1df;
+    --bad: #a82a2a; --bad-soft: #fbe7e7;
+    --retire: #8a94a0; --grey-soft: #eef1f4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; font-size: 15px; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 40px 32px 64px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 20px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--accent); font-weight: 600; }
+  h1 { font-size: 28px; margin: 6px 0 12px; line-height: 1.25; }
+  h2 { font-size: 21px; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 26px 0 8px; }
+  h4 { font-size: 13px; margin: 18px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  code { background: var(--grey-soft); padding: 1px 5px; border-radius: 3px; font-size: 13px; }
+  .docinfo { border-collapse: collapse; font-size: 13px; width: auto; border: none; background: none; margin: 0; }
+  .docinfo td { padding: 3px 18px 3px 0; border: none; }
+  .docinfo td:first-child { color: var(--muted); font-weight: 600; }
+  nav { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; margin-bottom: 8px; font-size: 13px; }
+  nav a { color: var(--accent); text-decoration: none; margin-right: 14px; white-space: nowrap; }
+  .note { background: var(--warn-soft); border-left: 5px solid var(--warn); padding: 12px 16px; border-radius: 6px; font-size: 14px; margin: 14px 0; }
+  .callout { background: var(--accent-soft); border-left: 5px solid var(--accent); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); font-size: 13.5px; margin: 8px 0 16px; }
+  th { text-align: left; background: var(--grey-soft); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .wide { overflow-x: auto; margin: 8px 0 16px; }
+  .wide table.iface { min-width: 1500px; font-size: 12.5px; margin: 0; }
+  .wide table.iface th { white-space: nowrap; }
+  .tbc { color: var(--warn); font-weight: 600; }
+  .pill { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; font-weight: 600; }
+  .pill.h { background: var(--bad-soft); color: var(--bad); }
+  .pill.m { background: var(--warn-soft); color: var(--warn); }
+  .pill.l { background: var(--good-soft); color: var(--good); }
+  .pill.open { background: var(--accent-soft); color: var(--accent); }
+
+  /* Diagrams */
+  figure { margin: 12px 0 6px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+  figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  svg { width: 100%; height: auto; display: block; font-family: inherit; font-size: 13px; }
+  svg text { fill: #1f2933; }
+  svg .sub { font-size: 11px; fill: #52606d; }
+  svg .gl { font-weight: 700; font-size: 13px; }
+  svg .grp { fill: #f3f5f7; stroke: #c5ced8; stroke-width: 1.5; }
+  svg .ten { fill: #fbfcfd; stroke: #7a8794; stroke-width: 1.3; stroke-dasharray: 6 4; }
+  svg .box { fill: #fff; stroke: #1f2933; stroke-width: 1.5; }
+  svg .new { fill: #e3f4ea; stroke: #1e7b4f; stroke-width: 1.8; }
+  svg .modify { fill: #e6eef8; stroke: #1f5fa8; stroke-width: 1.8; }
+  svg .decom { fill: #fff; stroke: #8a94a0; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  svg .tbl { fill: #e3f4ea; stroke: #1e7b4f; stroke-width: 1.2; }
+  svg .proxy { fill: #fdf1df; stroke: #a35a00; stroke-width: 1.4; stroke-dasharray: 4 3; }
+  svg .gone { fill: #fbe7e7; stroke: #a82a2a; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  svg .ln { stroke: #52606d; stroke-width: 1.8; fill: none; }
+  svg .ln.red { stroke: #a82a2a; stroke-dasharray: 6 4; }
+  .legend { font-size: 12px; color: var(--muted); margin-top: 10px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--ink); display: inline-block; }
+  .sw.new { border-color: var(--good); background: var(--good-soft); }
+  .sw.modify { border-color: var(--accent); background: var(--accent-soft); }
+  .sw.decom { border-color: var(--retire); border-style: dashed; }
+  .sw.tbd { border-color: var(--warn); background: var(--warn-soft); border-style: dashed; }
+  .sw.gone { border-color: var(--bad); background: var(--bad-soft); border-style: dashed; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="eyebrow">High Level Design &middot; WS1 Task 1</div>
+  <h1>Amperity Writeback</h1>
+  <table class="docinfo">
+    <tr><td>Version</td><td>0.1</td></tr>
+    <tr><td>Status</td><td>Draft</td></tr>
+    <tr><td>Author</td><td class="tbc">TBC</td></tr>
+    <tr><td>Last updated</td><td>2026-11-20</td></tr>
+  </table>
+</header>
+
+<nav>
+  <a href="#overview">1. Overview</a>
+  <a href="#current">2. Current State</a>
+  <a href="#target">3. Target State</a>
+  <a href="#debt">4. Technical Debt</a>
+  <a href="#raid">5. RAID Log</a>
+</nav>
+
+<div class="note">Built from WS1 Task 1 (Amperity Writeback), the table architecture diagram, and the integration register (F-11). Items marked <span class="tbc">TBC</span> are open in those sources. Nothing here has been confirmed with the teams named.</div>
+
+<!-- ============ 1. OVERVIEW ============ -->
+<h2 id="overview">1. Overview</h2>
+
+<h3>1.1 Business Objective</h3>
+<p><strong>Problem / opportunity:</strong> Customer data flows from Coles to Amperity, but nothing comes back. The Amperity ID, Amperity-calculated attributes and audience membership are not in the Coles data warehouse (EDP). EDP is the system of record and Amperity is the system of action. If Amperity's calculations never return to the hub, Amperity becomes another spoke, which is the fragmentation problem WS5 is fixing.</p>
+<p><strong>Desired outcome:</strong> Amperity shares selected tables back to Coles Snowflake as a secure data share. EDP lands them in DB_CORE_AMPERITY with load history, ready for downstream use. Modelling the landed data into the Unified Customer Data Store (UCDS) is a separate task. Together with the inbound share (Task 2) this makes the bidirectional bridge described in WS1 and WS5.</p>
+<p><strong>Success measures:</strong></p>
+<ul>
+  <li>Seven required tables visible in Coles Snowflake as DB_CORE_SHARE_IN_AMPERITY (EDP - Share In), in sandbox and production</li>
+  <li>Landing job runs automatically after each Amperity run, with row counts matching the share</li>
+  <li>Coles IDs and Flybuys IDs in Unified Coalesced match EDP customer keys at an agreed rate</li>
+  <li>PII classification and masking applied before any consumer gets access</li>
+  <li>Broken shares, late or failed Amperity runs and failed loads alert an owner</li>
+</ul>
+
+<h3>1.2 High Level Business Requirements</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>BR-01</td><td>Write Amperity-calculated data back to EDP: identity crosswalk, customer attributes, campaign membership</td><td>Must</td></tr>
+  <tr><td>BR-02</td><td>EDP joins writeback data to its own customers on Coles ID and Flybuys ID. The Amperity ID is not a durable key and not Coles' primary customer key</td><td>Must</td></tr>
+  <tr><td>BR-03</td><td>Keep load history in EDP so changes and ID churn can be analysed over time</td><td>Must</td></tr>
+  <tr><td>BR-04</td><td>Campaign and audience membership available for reconciliation and measurement (Tasks 3, 4, 5, WS1 holdout and strata)</td><td>Must</td></tr>
+  <tr><td>BR-05</td><td>PII minimised: share IDs and attributes, plus only PII columns with a named use</td><td>Must</td></tr>
+  <tr><td>BR-06</td><td>Profiles stay separate for activation. A merged Customer 360 must not lead to golden ID dedupe downstream</td><td>Must</td></tr>
+  <tr><td>BR-07</td><td>Data contract, monitoring and alerting for every shared table</td><td>Must</td></tr>
+  <tr><td>BR-08</td><td>Provide a platform-neutral customer identifier (Proxy_Id table) so Coles doesn't depend on Amperity's code as its primary key</td><td>Should</td></tr>
+  <tr><td>BR-09</td><td>Monitor Amperity ID churn (Unified Changes) during the Task 2 migration</td><td class="tbc">Could (to confirm)</td></tr>
+</table>
+
+<h4>Out of Scope</h4>
+<ul>
+  <li>The inbound share, EDP to Amperity (Task 2)</li>
+  <li>Defining the audiences themselves. Each use case (Tasks 3, 4, 5, 7) owns its audiences</li>
+  <li>Analytics and reporting data marts built on the writeback data (WS5)</li>
+  <li>Where holdout groups and strata numbers are calculated (WS1 decision; current lean is Snowflake, which flows EDP to Amperity, not back)</li>
+  <li>Real-time use of writeback data (e.g. RNS, Task 7). It's at least one run behind</li>
+  <li>Using EDP as the consent system of record (opt-in flags are analytical only)</li>
+</ul>
+
+<h3>1.3 Key Stakeholders</h3>
+<table>
+  <tr><th>Name</th><th>Role / Team</th><th>Involvement</th></tr>
+  <tr><td class="tbc">TBC</td><td>Amperity platform team</td><td>Owner of the bridge and the source tables</td></tr>
+  <tr><td class="tbc">TBC</td><td>Data team (Snowflake)</td><td>Owner of DB_CORE_SHARE_IN_AMPERITY, the landing pipeline (DB_CORE_AMPERITY)</td></tr>
+  <tr><td class="tbc">TBC</td><td>Coles Snowflake admin</td><td>Creates the database from the share (ACCOUNTADMIN or delegated)</td></tr>
+  <tr><td class="tbc">TBC</td><td>Privacy</td><td>Approver: classification of PII columns shared back</td></tr>
+  <tr><td class="tbc">TBC</td><td>Use case owners (Tasks 3, 4, 5)</td><td>Consumers of campaign and audience membership</td></tr>
+  <tr><td class="tbc">TBC</td><td>Analytics and reporting (WS5)</td><td>Consumers of attributes</td></tr>
+  <tr><td class="tbc">TBC</td><td>Customer Insights spoke owner</td><td>Consumer: join between spoke customer ID and Amperity IDs</td></tr>
+</table>
+
+<!-- ============ 2. CURRENT STATE ============ -->
+<h2 id="current">2. Current State</h2>
+<p><strong>Summary:</strong> EDP is the hub. The Customer Data Hub (CDH) is a spoke, and it feeds a small share database of views (CDH - Share Out). A secure data share carries the customer profile and transaction data to a small inbound database in Amperity's own Snowflake environment, which the Amperity platform picks up. Nothing comes back.</p>
+
+<h3>2.1 Current State Diagram</h3>
+<figure>
+<svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Current state: one-way share from Coles to Amperity">
+  <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker>
+  <marker id="a1r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a82a2a"/></marker></defs>
+  <rect class="grp" x="10" y="20" width="470" height="260" rx="8"/><text class="gl" x="24" y="44">Coles Snowflake</text>
+  <rect class="box" x="30" y="70" width="120" height="56" rx="6"/><text x="90" y="95" text-anchor="middle" font-weight="600">EDP</text><text class="sub" x="90" y="113" text-anchor="middle">hub</text>
+  <rect class="box" x="180" y="70" width="120" height="56" rx="6"/><text x="240" y="95" text-anchor="middle" font-weight="600">CDH</text><text class="sub" x="240" y="113" text-anchor="middle">spoke</text>
+  <rect class="box" x="330" y="70" width="130" height="56" rx="6"/><text x="395" y="95" text-anchor="middle" font-weight="600">CDH - Share Out</text><text class="sub" x="395" y="113" text-anchor="middle">views over CDH</text>
+  <line class="ln" x1="150" y1="98" x2="180" y2="98" marker-end="url(#a1)"/>
+  <line class="ln" x1="300" y1="98" x2="330" y2="98" marker-end="url(#a1)"/>
+  <rect class="gone" x="30" y="170" width="430" height="80" rx="6"/>
+  <text x="245" y="200" text-anchor="middle" font-weight="700" style="fill:#a82a2a">Nothing comes back from Amperity</text>
+  <text class="sub" x="245" y="222" text-anchor="middle">Amperity ID, calculated attributes and audience membership are not in EDP</text>
+  <rect class="grp" x="540" y="20" width="450" height="260" rx="8"/><text class="gl" x="554" y="44">Amperity</text>
+  <rect class="box" x="560" y="70" width="150" height="56" rx="6"/><text x="635" y="95" text-anchor="middle" font-weight="600">DB - Share In</text><text class="sub" x="635" y="113" text-anchor="middle">Amperity Snowflake</text>
+  <rect class="box" x="780" y="70" width="190" height="56" rx="6"/><text x="875" y="95" text-anchor="middle" font-weight="600">Amperity Platform</text><text class="sub" x="875" y="113" text-anchor="middle">Stitch, Customer 360</text>
+  <line class="ln" x1="460" y1="98" x2="560" y2="98" marker-end="url(#a1)"/><text class="sub" x="510" y="88" text-anchor="middle">secure share</text>
+  <line class="ln" x1="710" y1="98" x2="780" y2="98" marker-end="url(#a1)"/>
+  <line class="ln red" x1="875" y1="126" x2="875" y2="205"/><line class="ln red" x1="875" y1="205" x2="465" y2="205" marker-end="url(#a1r)"/>
+  <text class="sub" x="670" y="198" text-anchor="middle" style="fill:#a82a2a">no return path today</text>
+</svg>
+<figcaption>Current state: one-way share, Coles to Amperity (profiles and transactions).</figcaption>
+</figure>
+<div class="legend">
+  <span><i class="sw"></i>Existing</span>
+  <span><i class="sw gone"></i>Missing today</span>
+</div>
+
+<h3>2.2 Known Constraints</h3>
+<table>
+  <tr><th>ID</th><th>Constraint</th><th>Type</th><th>Source / Owner</th></tr>
+  <tr><td>C-01</td><td>The Amperity ID is not a durable key. IDs can change between Stitch runs</td><td>Technical</td><td>Amperity</td></tr>
+  <tr><td>C-02</td><td>Coles won't use a platform-specific ID as its primary customer key</td><td>Commercial / design</td><td>Coles</td></tr>
+  <tr><td>C-03</td><td>The share is live (no copy), but data only changes when Amperity updates the shared tables, which follows its database run. Exact timing is not documented (see Questions for Amperity). Campaign Recipients is a further run behind. Not suitable for real time</td><td>Technical</td><td>Amperity</td></tr>
+  <tr><td>C-04</td><td>Bridge doesn't support semi-structured columns (ARRAY, OBJECT, VARIANT, MAP) unless fully structured</td><td>Technical</td><td>Amperity Bridge</td></tr>
+  <tr><td>C-05</td><td>Selecting a schema shares every table in it, including future ones. Tables must be selected individually</td><td>Technical</td><td>Amperity Bridge</td></tr>
+  <tr><td>C-06</td><td>A column type change in Amperity needs the bridge edited, accepted and re-synced. Customer 360 summary attributes vary by tenant, so the schema can change without warning</td><td>Technical</td><td>Amperity platform team</td></tr>
+  <tr><td>C-07</td><td>Unified Scores is a Stitch QA table. Amperity says it shouldn't be used outside the Customer 360 page or in downstream workflows</td><td>Technical</td><td>Amperity docs</td></tr>
+  <tr><td>C-08</td><td>Outbound bridge configuration isn't copied from production to sandbox</td><td>Technical</td><td>Amperity platform team</td></tr>
+  <tr><td>C-09</td><td>Customer 360 and Proxy_Id don't exist by default and must be added to the database</td><td>Technical</td><td>Amperity platform team</td></tr>
+  <tr><td>C-10</td><td>Not on the critical path for RT CDP decommission (17 March 2027), but Tasks 4 and 5 rely on it for reconciliation after cutover</td><td>Timeline</td><td>Programme</td></tr>
+  <tr><td>C-11</td><td>Share region should match the Amperity tenant storage region</td><td>Technical</td><td>Amperity Support</td></tr>
+</table>
+
+<h3>2.3 Impact Analysis</h3>
+<table>
+  <tr><th>Area affected</th><th>Description of impact</th><th>Impact</th><th>Mitigation / Action</th></tr>
+  <tr><td>Amperity</td><td>New outbound database (DB - Share Out), bridge configuration, Customer 360 and Proxy_Id tables added, in sandbox and production</td><td><span class="pill m">Medium</span></td><td>Amperity platform team plans and schedules</td></tr>
+  <tr><td>EDP (Snowflake)</td><td>New share database, landing pipeline, load history, PII policies</td><td><span class="pill h">High</span></td><td>Data team owns. UCDS modelling is a separate task</td></tr>
+  <tr><td>Task 2 migration</td><td>Moving profile sources from CDH to EDP can change Stitch clusters and Amperity IDs</td><td><span class="pill m">Medium</span></td><td>Join on source keys only. Monitor churn with Unified Changes</td></tr>
+  <tr><td>Privacy</td><td>Merged PII returns to EDP as a second version of contact details</td><td><span class="pill h">High</span></td><td>Minimise, label clearly, mask before access</td></tr>
+  <tr><td>Reconciliation consumers (Tasks 3, 4, 5)</td><td>Gain campaign and audience membership data</td><td><span class="pill l">Low</span></td><td>Consume once the UCDS modelling task delivers. Nothing reads the share directly</td></tr>
+  <tr><td>Task 2 inbound share</td><td>Writeback data must not flow back to Amperity as source data (loop)</td><td><span class="pill m">Medium</span></td><td>Attribute ownership framework decides the owner</td></tr>
+</table>
+
+<!-- ============ 3. TARGET STATE ============ -->
+<h2 id="target">3. Target State</h2>
+<p><strong>Summary:</strong> Amperity runs its database on its normal schedule. The Amperity Bridge for Snowflake shares seven selected tables through a new outbound database (DB - Share Out), with Amperity as provider and Coles as consumer. Coles mounts the share read-only as the database DB_CORE_SHARE_IN_AMPERITY (EDP - Share In) in the Inbound Share schema. An EDP pipeline copies the tables into landing tables in DB_CORE_AMPERITY, the Coles core Amperity database in the Core Data Tenant, after each Amperity run with a load timestamp and run ID, keeping history. Modelling the landed data into the Unified Customer Data Store (UCDS) is a separate task. Consumers never read the share directly.</p>
+<p>The writeback is the same in the interim and target states. It doesn't depend on the CDH migration, so it can be built early. The only interim effect is Amperity ID churn while Task 2 moves profile sources from CDH to EDP, and the CDH share keeps running until Task 2 completes.</p>
+
+<h3>3.1 Target State Diagram</h3>
+<h4>Platform architecture</h4>
+<figure>
+<svg viewBox="0 0 1000 590" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Target state: bidirectional share between Coles Snowflake and Amperity, grouped by schema">
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
+
+  <rect class="grp" x="10" y="20" width="480" height="560" rx="8"/><text class="gl" x="24" y="44">Coles Snowflake</text>
+
+  <rect class="ten" x="25" y="52" width="450" height="96" rx="8"/><text class="gl" x="39" y="74">Schema: Outbound Share</text>
+  <rect class="modify" x="290" y="70" width="170" height="62" rx="6"/><text x="375" y="95" text-anchor="middle" font-weight="600">EDP - Share Out</text><text class="sub" x="375" y="113" text-anchor="middle">Task 2</text><text class="sub" x="375" y="126" text-anchor="middle">database name TBC</text>
+
+  <rect class="ten" x="25" y="200" width="450" height="120" rx="8"/><text class="gl" x="39" y="222">Schema: Inbound Share</text>
+  <rect class="new" x="250" y="236" width="210" height="62" rx="6"/><text x="355" y="260" text-anchor="middle" font-weight="600" style="font-size:12px">DB_CORE_SHARE_IN_AMPERITY</text><text class="sub" x="355" y="278" text-anchor="middle">EDP - Share In, read-only</text><text class="sub" x="355" y="292" text-anchor="middle">this task</text>
+
+  <rect class="ten" x="25" y="350" width="450" height="215" rx="8"/><text class="gl" x="39" y="372">Schema: Core Data Tenant</text>
+  <rect class="new" x="250" y="392" width="210" height="62" rx="6"/><text x="355" y="416" text-anchor="middle" font-weight="600" style="font-size:12px">DB_CORE_AMPERITY</text><text class="sub" x="355" y="434" text-anchor="middle">Coles core Amperity database</text><text class="sub" x="355" y="448" text-anchor="middle">landing tables, load history</text>
+  <rect class="proxy" x="250" y="480" width="210" height="62" rx="6"/><text x="355" y="504" text-anchor="middle" font-weight="600">Unified Customer Data Store</text><text class="sub" x="355" y="522" text-anchor="middle">modelling is a separate task</text><text class="sub" x="355" y="536" text-anchor="middle">out of scope</text>
+
+  <line class="ln" x1="355" y1="298" x2="355" y2="392" marker-end="url(#a2)"/><text class="sub" x="365" y="350">EDP pipeline copy (load timestamp, run ID)</text>
+
+  <rect class="grp" x="540" y="20" width="450" height="560" rx="8"/><text class="gl" x="554" y="44">Amperity</text>
+  <rect class="box" x="560" y="70" width="170" height="56" rx="6"/><text x="645" y="95" text-anchor="middle" font-weight="600">DB - Share In</text><text class="sub" x="645" y="113" text-anchor="middle">Amperity Snowflake</text>
+  <rect class="box" x="560" y="150" width="170" height="56" rx="6"/><text x="645" y="175" text-anchor="middle" font-weight="600">Amperity Platform</text><text class="sub" x="645" y="193" text-anchor="middle">Stitch, Customer 360 database</text>
+  <rect class="new" x="560" y="236" width="170" height="62" rx="6"/><text x="645" y="262" text-anchor="middle" font-weight="600">DB - Share Out</text><text class="sub" x="645" y="280" text-anchor="middle">Amperity Bridge, this task</text>
+  <rect class="decom" x="780" y="70" width="190" height="56" rx="6"/><text x="875" y="95" text-anchor="middle" font-weight="600" style="fill:#8a94a0">CDH - Share Out</text><text class="sub" x="875" y="113" text-anchor="middle">disconnected under Task 2</text>
+
+  <line class="ln" x1="460" y1="98" x2="560" y2="98" marker-end="url(#a2)"/><text class="sub" x="510" y="88" text-anchor="middle">Task 2 share</text>
+  <line class="ln" x1="645" y1="126" x2="645" y2="150" marker-end="url(#a2)"/>
+  <line class="ln" x1="645" y1="206" x2="645" y2="236" marker-end="url(#a2)"/><text class="sub" x="655" y="226">7 tables</text>
+  <line class="ln" x1="560" y1="267" x2="460" y2="267" marker-end="url(#a2)"/><text class="sub" x="510" y="257" text-anchor="middle">live secure share</text>
+</svg>
+<figcaption>Target state: bidirectional bridge. The writeback is the lower path (Amperity to Coles).</figcaption>
+</figure>
+
+<h4>Tables by database</h4>
+<figure>
+<svg viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Writeback tables by database">
+  <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker></defs>
+  <rect class="grp" x="10" y="20" width="270" height="360" rx="8"/><text class="gl" x="24" y="44">Amperity: Customer 360 database</text><text class="sub" x="24" y="64">Builds tables each run</text>
+  <rect class="tbl" x="30" y="100" width="230" height="28" rx="4"/><text x="145" y="118" text-anchor="middle">Customer 360</text>
+  <rect class="tbl" x="30" y="136" width="230" height="28" rx="4"/><text x="145" y="154" text-anchor="middle">Customer Attributes</text>
+  <rect class="tbl" x="30" y="172" width="230" height="28" rx="4"/><text x="145" y="190" text-anchor="middle">Unified Coalesced</text>
+  <rect class="tbl" x="30" y="208" width="230" height="28" rx="4"/><text x="145" y="226" text-anchor="middle">Campaign Recipients</text>
+  <rect class="tbl" x="30" y="244" width="230" height="28" rx="4"/><text x="145" y="262" text-anchor="middle">Unified Scores</text>
+  <rect class="tbl" x="30" y="280" width="230" height="28" rx="4"/><text x="145" y="298" text-anchor="middle">Identity Graph</text>
+  <rect class="proxy" x="30" y="316" width="230" height="28" rx="4"/><text x="145" y="334" text-anchor="middle">Proxy_Id (custom)</text>
+  <rect class="ten" x="360" y="20" width="270" height="360" rx="8"/><text class="gl" x="374" y="44">Schema: Inbound Share</text><text class="sub" x="374" y="64">DB_CORE_SHARE_IN_AMPERITY, read-only</text>
+  <rect class="tbl" x="380" y="100" width="230" height="28" rx="4"/><text x="495" y="118" text-anchor="middle">Customer 360</text>
+  <rect class="tbl" x="380" y="136" width="230" height="28" rx="4"/><text x="495" y="154" text-anchor="middle">Customer Attributes</text>
+  <rect class="tbl" x="380" y="172" width="230" height="28" rx="4"/><text x="495" y="190" text-anchor="middle">Unified Coalesced</text>
+  <rect class="tbl" x="380" y="208" width="230" height="28" rx="4"/><text x="495" y="226" text-anchor="middle">Campaign Recipients</text>
+  <rect class="tbl" x="380" y="244" width="230" height="28" rx="4"/><text x="495" y="262" text-anchor="middle">Unified Scores</text>
+  <rect class="tbl" x="380" y="280" width="230" height="28" rx="4"/><text x="495" y="298" text-anchor="middle">Identity Graph</text>
+  <rect class="proxy" x="380" y="316" width="230" height="28" rx="4"/><text x="495" y="334" text-anchor="middle">Proxy_Id (custom)</text>
+  <line class="ln" x1="280" y1="200" x2="360" y2="200" marker-end="url(#a3)"/><text class="sub" x="320" y="190" text-anchor="middle">Live share</text>
+  <rect class="ten" x="710" y="20" width="280" height="360" rx="8"/><text class="gl" x="724" y="44">Schema: Core Data Tenant</text>
+  <rect class="new" x="730" y="100" width="240" height="90" rx="6"/><text x="850" y="130" text-anchor="middle" font-weight="600" style="font-size:12px">DB_CORE_AMPERITY: landing tables</text><text class="sub" x="850" y="152" text-anchor="middle">+ load timestamp, Amperity run ID</text><text class="sub" x="850" y="170" text-anchor="middle">history kept for agreed retention</text>
+  <rect class="proxy" x="730" y="230" width="240" height="70" rx="6"/><text x="850" y="258" text-anchor="middle" font-weight="600">Unified Customer Data Store</text><text class="sub" x="850" y="278" text-anchor="middle">modelling is a separate task</text>
+  <line class="ln" x1="630" y1="145" x2="730" y2="145" marker-end="url(#a3)"/><text class="sub" x="680" y="135" text-anchor="middle">Copy</text>
+</svg>
+<figcaption>The seven tables selected individually and landed into DB_CORE_AMPERITY. Modelling into UCDS is a separate task.</figcaption>
+</figure>
+<div class="legend">
+  <span><i class="sw"></i>Existing</span>
+  <span><i class="sw new"></i>New</span>
+  <span><i class="sw modify"></i>Modify (Task 2)</span>
+  <span><i class="sw decom"></i>Decommission</span>
+  <span><i class="sw tbd"></i>To confirm / separate task</span>
+</div>
+<p><strong>Diagram source:</strong> The table-level view is also in <code>01_TSK1_Amperity_Writeback_Table_Architecture.drawio</code>. Note that file still shows six tables and doesn't include Proxy_Id yet.</p>
+
+<h3>3.2 Interface Details</h3>
+<p>One interface in scope for this HLD: landing the shared Amperity data into DB_CORE_AMPERITY. The share itself (Amperity to DB_CORE_SHARE_IN_AMPERITY) is described under Share design below.</p>
+<h4>Inbound</h4>
+<div class="wide">
+<table class="iface">
+  <tr><th>ID</th><th>Source &gt; Destination</th><th>Data / payload</th><th>Method</th><th>Push / Pull</th><th>Trigger mechanism</th><th>Frequency</th><th>Delta / Full</th><th>Data volumes</th><th>Data classification</th><th>History required</th><th>Owner</th></tr>
+  <tr><td>IN-01</td><td>DB_CORE_SHARE_IN_AMPERITY &gt; DB_CORE_AMPERITY landing tables (Core Data Tenant)</td><td>Copy of each shared table plus load timestamp and Amperity run ID</td><td>EDP pipeline copy within Coles Snowflake</td><td>Pull. The EDP pipeline reads the share</td><td>Run timestamp or completion flag from Amperity, not a fixed time. Signal is <span class="tbc">TBC</span></td><td>Daily, after the Amperity run completes</td><td>Full snapshot per table per load <span class="tbc">TBC</span></td><td><span class="tbc">TBC</span></td><td>Contains PII, minimised to columns with a named use</td><td>Yes. Snapshots kept for an agreed retention (<span class="tbc">TBC</span>)</td><td>Data team</td></tr>
+</table>
+</div>
+<h4>Outbound</h4>
+<p>None in scope.</p>
+
+<h4>Share design</h4>
+<table>
+  <tr><th>Item</th><th>Proposal</th><th>To confirm</th></tr>
+  <tr><td>Mechanism</td><td>Amperity Bridge for Snowflake (outbound). Secure data share</td><td class="tbc">Bridge enabled on the Coles tenant; volume or frequency limits</td></tr>
+  <tr><td>Provider</td><td>Amperity's Snowflake account (DB - Share Out)</td><td class="tbc">Who configures the bridge</td></tr>
+  <tr><td>Consumer</td><td>Coles Snowflake, mounted read-only as DB_CORE_SHARE_IN_AMPERITY (EDP - Share In) in the Inbound Share schema</td><td class="tbc">Org and account name; role to create the database</td></tr>
+  <tr><td>Objects</td><td>Seven tables, selected individually (not a whole schema)</td><td>Table list approval (open question on ownership)</td></tr>
+  <tr><td>Region</td><td>Same cloud and region as Amperity tenant storage</td><td class="tbc">Amperity Support must confirm the account/region pair</td></tr>
+  <tr><td>Refresh</td><td>Live share, no copy: Coles sees a table as soon as Amperity updates it. The bridge can run as part of a scheduled workflow (Amperity docs)</td><td class="tbc">When tables update after a run; replaced or updated in place; completion signal or run timestamp exposed?</td></tr>
+  <tr><td>Environments</td><td>Sandbox and production configured separately</td><td>Outbound config isn't copied from production to sandbox</td></tr>
+  <tr><td>Cost</td><td>Amperity storage, Coles compute for queries and the landing pipeline (assumed, the bridge docs don't state who pays)</td><td class="tbc">Who pays for what. Expected query volumes</td></tr>
+</table>
+
+<h3>3.3 Data Flow</h3>
+<table>
+  <tr><th>Step</th><th>From</th><th>To</th><th>Description</th><th>Trigger / schedule</th></tr>
+  <tr><td>1</td><td>Amperity Platform</td><td>Customer 360 database</td><td>Stitch then Customer 360 database build, producing the seven tables</td><td>Normal Amperity schedule</td></tr>
+  <tr><td>2</td><td>Customer 360 database</td><td>DB - Share Out</td><td>Selected tables are updated in the outbound share. Exact timing, and whether tables are replaced or updated in place, is not documented</td><td class="tbc">After the database run (TBC)</td></tr>
+  <tr><td>3</td><td>DB - Share Out</td><td>DB_CORE_SHARE_IN_AMPERITY (Inbound Share schema)</td><td>Live secure data share, read-only in Coles Snowflake. No copy, so Coles sees changes as soon as they happen</td><td>Continuous</td></tr>
+  <tr><td>4</td><td>Landing job</td><td>DB_CORE_AMPERITY landing tables (Core Data Tenant)</td><td>Waits for a run timestamp or completion flag (not a fixed time), so it doesn't read mid-update. Then copies each table with load timestamp and run ID</td><td>After Amperity run completes (signal TBC)</td></tr>
+  <tr><td>5</td><td>Landing tables</td><td>Snapshot history</td><td>Snapshots kept for agreed retention so changes and ID churn can be traced</td><td>Each load</td></tr>
+  <tr><td>6</td><td>Landing tables</td><td colspan="3">Handed over to the separate UCDS modelling task. Nothing reads DB_CORE_SHARE_IN_AMPERITY directly</td></tr>
+</table>
+<p><strong>Why land it, not read the share:</strong> the share only shows Amperity's current state so history is lost without a copy, a live share can be read mid-update, and a share outage or revoke would break every consumer.</p>
+<p><strong>No loops:</strong> Amperity-calculated data written back to EDP must not flow back to Amperity through EDP Share Out (Task 2) as if it were source data. If an attribute is needed in both, the attribute ownership framework (WS1/WS5) decides which system owns it, and only the owner calculates it.</p>
+
+<h3>3.4 Data Model</h3>
+<table>
+  <tr><th>Entity / table</th><th>Grain</th><th>Key</th><th>What it gives EDP</th><th>PII</th></tr>
+  <tr><td>Customer 360</td><td>One row per Amperity ID (merged individual)</td><td>Amperity ID</td><td>Merged PII and summary attributes (LTV, frequency, recency, predictions; varies by tenant). Doesn't exist by default, must be added</td><td>Y</td></tr>
+  <tr><td>Customer Attributes</td><td>One row per Amperity ID</td><td>Amperity ID</td><td>Contactable flags, opt-in flags, employee, test account, purchaser and prospect flags, churn trigger, lifecycle status. EDP doesn't treat opt-ins as consent system of record</td><td>N (flags)</td></tr>
+  <tr><td>Unified Coalesced</td><td>One row per source record</td><td>Datasource + PK</td><td>Crosswalk between each source record (Coles ID, Flybuys ID) and its Amperity ID. Contains contact fields</td><td>Y</td></tr>
+  <tr><td>Campaign Recipients</td><td>One row per Amperity ID per campaign send</td><td class="tbc">Not documented</td><td>Campaign, treatment, control flag, sub audience, segment, destination, launch and delivery time. Only campaigns sent from Amperity. One run behind</td><td>N</td></tr>
+  <tr><td>Unified Scores</td><td>One row per scored pair of source records (inferred)</td><td class="tbc">Not documented (Source1 + PK1 + Source2 + PK2)</td><td>Stitch match scores (0.0 to 5.0), match category and type. Explains clustering. Stitch QA table. Confirm with Amperity that sharing it is supported</td><td>N (carries source record keys)</td></tr>
+  <tr><td>Identity Graph</td><td>One row per source record (inferred)</td><td class="tbc">Not documented (Amperity ID + Datasource + Customer Key)</td><td>Lighter crosswalk: three columns, no contact fields. Added by the Customer 360 template</td><td>N</td></tr>
+  <tr><td>Proxy_Id</td><td>One row per Amperity ID per Stitch job (inferred from columns, to confirm)</td><td class="tbc">Not documented (Amperity ID + Stitch job ID likely)</td><td>Custom Amperity-built table for Coles. Maps Amperity ID to a Coles-facing proxy ID that is not the Amperity ID, tagged with the producing Stitch job. Columns: amperity_id, proxy_id, stitch_job_id (all string). stitch_job_id helps trace ID churn and may serve as a run marker</td><td>N (IDs only)</td></tr>
+</table>
+<p><strong>Possible additions (to confirm):</strong> an audience membership table (audiences sent as orchestrations, e.g. to Adobe in Task 4, may not appear in Campaign Recipients); Unified Changes (PKs and Clusters), to monitor ID churn; Amperity-calculated attributes in custom tables, once ownership is agreed.</p>
+
+<h4>Identity and keys</h4>
+<ul>
+  <li><strong>The Amperity ID is not a durable key.</strong> EDP must not use it as its primary customer key or store it as a long-term reference</li>
+  <li><strong>Join on source keys.</strong> EDP joins writeback data to its own customers through Unified Coalesced, on Coles ID and Flybuys ID. Formats must match EDP's exactly (leading zeros, case, hashing)</li>
+  <li><strong>Profiles are not merged for activation.</strong> Customer 360 is for analytics only. Each Flybuys and Coles ID profile is contacted on its own</li>
+</ul>
+
+<h4>PII</h4>
+<ul>
+  <li>Customer 360 and Unified Coalesced carry PII. The default is minimisation: share IDs and attributes, and only PII columns with a named use</li>
+  <li>If Amperity's merged PII is shared it's a second version of the customer's contact details. Label it so it isn't mistaken for the system of record</li>
+  <li>Column-level PII classification and masking policies are applied in EDP before any consumer gets access</li>
+</ul>
+
+<h3>3.5 Non-Functional Requirements</h3>
+<h4>SLA / OLA</h4>
+<table>
+  <tr><th>ID</th><th>Type</th><th>Measure</th><th>Target</th><th>Owner</th></tr>
+  <tr><td>NFR-01</td><td>OLA</td><td>Shared tables updated after each Amperity database run</td><td class="tbc">TBC</td><td>Amperity platform team</td></tr>
+  <tr><td>NFR-02</td><td>OLA</td><td>Landing load completes after the Amperity run completes</td><td class="tbc">TBC</td><td>Data team</td></tr>
+  <tr><td>NFR-03</td><td>SLA</td><td>Freshness for consumers: at least one Amperity run behind (Campaign Recipients two). Not for real time</td><td class="tbc">Agree with consumers</td><td>Data team</td></tr>
+  <tr><td>NFR-04</td><td>OLA</td><td>History retention in landing tables</td><td class="tbc">TBC</td><td>Data team</td></tr>
+</table>
+<h4>Observability</h4>
+<table>
+  <tr><th>Area</th><th>Approach</th><th>Alert / threshold</th><th>Owner</th></tr>
+  <tr><td>Logging</td><td>Load timestamp and Amperity run ID on every landed row</td><td>n/a</td><td>Data team</td></tr>
+  <tr><td>Monitoring</td><td>Share availability, Amperity run completion, landing load status, row counts</td><td>Late run, broken share, count mismatch</td><td>Amperity platform team, Data team</td></tr>
+  <tr><td>Alerting</td><td>Broken share, late or failed Amperity run or failed landing load alerts an owner</td><td class="tbc">TBC</td><td>Named owner per stage</td></tr>
+  <tr><td>ID churn</td><td>Optionally share Unified Changes to track Amperity ID changes, esp. during Task 2</td><td class="tbc">TBC</td><td>Data team</td></tr>
+</table>
+<h4>Data Quality</h4>
+<table>
+  <tr><th>Check</th><th>Where applied</th><th>Threshold</th><th>Action on failure</th></tr>
+  <tr><td>Completeness: row counts in EDP match the shared tables</td><td>Landing job</td><td>100% each load</td><td>Fail load, alert</td></tr>
+  <tr><td>Consistency: Coles ID and Flybuys ID in Unified Coalesced match EDP keys</td><td>Landing job (or UCDS modelling task)</td><td class="tbc">Agreed match rate</td><td>Investigate formats</td></tr>
+  <tr><td>Schema: column or type changes in shared tables</td><td>Landing job (schema-change check) and data contract</td><td>No unplanned change</td><td>Alert, edit and re-accept the bridge</td></tr>
+  <tr><td>Timeliness: landing waits for Amperity completion, not a fixed time</td><td>Landing job</td><td>Run timestamp or completion flag</td><td>Hold load, alert</td></tr>
+  <tr><td>Data types: no semi-structured columns</td><td>Bridge design</td><td>None unless fully structured</td><td>Exclude or flatten</td></tr>
+</table>
+
+<h3>3.6 Established Patterns</h3>
+<table>
+  <tr><th>Pattern / standard</th><th>How it is applied</th><th>Deviation</th></tr>
+  <tr><td>EDP hub, Amperity as system of action</td><td>Everything Amperity calculates returns to EDP</td><td>N</td></tr>
+  <tr><td>Secure data share (Snowflake)</td><td>Same pattern as Task 2 in the reverse direction</td><td>N</td></tr>
+  <tr><td>Land first</td><td>Consumers read landed (and later modelled) EDP tables, never the share</td><td>N</td></tr>
+  <tr><td>Per-profile activation (no golden ID)</td><td>Customer 360 is analytics only. Each profile contacted on its own</td><td>N</td></tr>
+  <tr><td>Capability vs use case split</td><td>This task covers the pipe and landing. Audiences belong to use case tasks</td><td>N</td></tr>
+  <tr><td>Single attribute owner (no loops)</td><td>Attribute ownership framework decides which system calculates each attribute</td><td>N</td></tr>
+</table>
+
+<!-- ============ 4. TECHNICAL DEBT ============ -->
+<h2 id="debt">4. Technical Debt</h2>
+<table>
+  <tr><th>ID</th><th>Description</th><th>Origin</th><th>Impact if not addressed</th><th>Remediation</th><th>Owner</th><th>Target date</th></tr>
+  <tr><td>TD-01</td><td>Amperity ID in Customer 360, Customer Attributes and Campaign Recipients is the join key within the share</td><td>Introduced</td><td>Consumers may treat it as a durable key</td><td>Join through Unified Coalesced to source keys, document in the data contract</td><td>Data team</td><td class="tbc">TBC</td></tr>
+  <tr><td>TD-02</td><td>Unified Scores shared despite Amperity guidance (Stitch QA only)</td><td>Introduced (if kept)</td><td>Unsupported use, possible breakage</td><td>Confirm with Amperity, or drop from the share</td><td>Amperity platform team</td><td class="tbc">TBC</td></tr>
+  <tr><td>TD-03</td><td>Proxy_Id table is custom; columns known (amperity_id, proxy_id, stitch_job_id) but grain, key and refresh undocumented</td><td>Introduced</td><td>Contract and ownership unclear</td><td>Document grain, key, refresh and owner</td><td>Amperity platform team, Data team</td><td class="tbc">TBC</td></tr>
+  <tr><td>TD-04</td><td>Two versions of contact PII in EDP (source and Amperity merged)</td><td>Introduced</td><td>Mistaken for system of record</td><td>Label, minimise, mask</td><td>Data team, Privacy</td><td class="tbc">TBC</td></tr>
+  <tr><td>TD-05</td><td>CDH share still running until Task 2 completes</td><td>Inherited</td><td>Two share paths to Amperity in the interim</td><td>Disconnect under Task 2</td><td>Data team</td><td class="tbc">Task 2</td></tr>
+</table>
+
+<!-- ============ 5. RAID ============ -->
+<h2 id="raid">5. RAID Log</h2>
+
+<h3>5.1 Risks</h3>
+<table>
+  <tr><th>ID</th><th>Risk</th><th>L</th><th>I</th><th>Mitigation</th><th>Owner</th><th>Status</th></tr>
+  <tr><td>R-01</td><td>Amperity ID churn during Task 2 breaks anything keyed on it</td><td>H</td><td>M</td><td>Join on source keys only, monitor with Unified Changes</td><td>Data team</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-02</td><td>Schema changes in Amperity (e.g. Customer 360 attributes) change the share without warning</td><td>M</td><td>M</td><td>Data contract and schema-change check on landing</td><td>Data team, Amperity platform team</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-03</td><td>Merged PII exposes more than needed</td><td>M</td><td>H</td><td>Minimise, classify and mask before access, Privacy approval</td><td>Privacy, Data team</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-04</td><td>Writeback is mistaken for real-time or golden ID dedupe is introduced downstream</td><td>L</td><td>H</td><td>Document freshness, keep activation per profile</td><td>Data team</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-05</td><td>Circular dependency if written-back data re-enters Amperity as source</td><td>L</td><td>H</td><td>Attribute ownership framework, no loop rule</td><td>WS1, WS5</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-06</td><td>Key formats differ between Amperity and EDP (leading zeros, case, hashing)</td><td>M</td><td>M</td><td>Test match rate early, same assumption as Task 2</td><td>Data team</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-07</td><td>Writeback late, so Tasks 4 and 5 reconcile without it after cutover</td><td>M</td><td>M</td><td>Build early (independent of CDH migration)</td><td>Amperity platform team</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-08</td><td>Bridge not enabled on the tenant or region mismatch</td><td>L</td><td>H</td><td>Confirm with Amperity early</td><td>Amperity platform team</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-09</td><td>Proxy_Id turns out to be Amperity-generated, so Coles remains tied to a platform-specific code, or proxy_id changes between Stitch runs</td><td class="tbc">TBC</td><td>M</td><td>Confirm who generates and owns it, and its stability across stitch_job_id values</td><td>Amperity platform team, Data team</td><td><span class="pill open">Open</span></td></tr>
+</table>
+
+<h3>5.2 Assumptions</h3>
+<table>
+  <tr><th>ID</th><th>Assumption</th><th>Validated by</th><th>Status</th></tr>
+  <tr><td>A-01</td><td>Amperity Bridge for Snowflake (outbound) can be enabled on the Coles tenant</td><td>Amperity</td><td>Unvalidated</td></tr>
+  <tr><td>A-02</td><td>Coles Snowflake and Amperity tenant storage are in the same cloud and region</td><td>Amperity Support</td><td>Unvalidated</td></tr>
+  <tr><td>A-03</td><td>Coles ID and Flybuys ID in Unified Coalesced match EDP keys in format</td><td>Data team</td><td>Unvalidated</td></tr>
+  <tr><td>A-04</td><td>Amperity exposes a run timestamp or completion signal the landing job can wait on</td><td>Amperity</td><td>Unvalidated</td></tr>
+  <tr><td>A-05</td><td>Customer 360 and Proxy_Id can be added to the Amperity database</td><td>Amperity platform team</td><td>Unvalidated</td></tr>
+  <tr><td>A-06</td><td>Campaign Recipients is populated once at least one campaign is sent</td><td>Amperity</td><td>Unvalidated</td></tr>
+</table>
+
+<h3>5.3 Issues</h3>
+<table>
+  <tr><th>ID</th><th>Issue</th><th>Impact</th><th>Action</th><th>Owner</th><th>Status</th></tr>
+  <tr><td>I-01</td><td>Proxy_Id grain (one row per Amperity ID, or history per stitch_job_id), key and refresh undocumented</td><td>Can't write its contract or confirm use</td><td>Get specification from Amperity</td><td class="tbc">TBC</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>I-02</td><td>Which PII columns EDP needs from Customer 360 and Unified Coalesced not agreed</td><td>Blocks PII classification</td><td>Agree with Privacy and consumers</td><td class="tbc">TBC</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>I-03</td><td>Audience membership for orchestrations (not campaigns) may not be recorded anywhere shareable</td><td>Task 4 reconciliation gap</td><td>Confirm; add audience membership table if needed</td><td class="tbc">TBC</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>I-04</td><td>Which Amperity-calculated attributes are in scope not agreed</td><td>Scope of Customer 360 summary attributes unclear</td><td>Attribute ownership framework (WS1/WS5)</td><td class="tbc">TBC</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>I-05</td><td>Table architecture diagram (draw.io) still shows six tables</td><td>Out of date</td><td>Add Proxy_Id (amperity_id, proxy_id, stitch_job_id)</td><td class="tbc">TBC</td><td><span class="pill open">Open</span></td></tr>
+</table>
+
+<h3>5.4 Dependencies</h3>
+<table>
+  <tr><th>ID</th><th>Dependency</th><th>Direction</th><th>Owner</th><th>Needed by</th><th>Status</th></tr>
+  <tr><td>D-01</td><td>Amperity: Bridge for Snowflake enabled, outbound bridge configured, Customer 360 and Proxy_Id added</td><td>Depends on</td><td>Amperity platform team</td><td>Before build</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-02</td><td>Coles Snowflake admin: create DB_CORE_SHARE_IN_AMPERITY (EDP - Share In) from the share</td><td>Depends on</td><td>Snowflake admin</td><td>Before landing</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-03</td><td>Data team: landing pipeline into DB_CORE_AMPERITY</td><td>Depends on</td><td>Data team</td><td>Before consumers</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-04</td><td>Privacy: classification and approval of PII columns</td><td>Depends on</td><td>Privacy</td><td>Before any consumer access</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-05</td><td>At least one campaign sent so Campaign Recipients is populated</td><td>Depends on</td><td>Amperity platform team</td><td>For testing</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-06</td><td>Task 2 (inbound share): source changes affect Amperity IDs</td><td>Related</td><td>WS1</td><td>Ongoing</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-07</td><td>WS1/WS5 attribute ownership framework (decides which attributes come back)</td><td>Depends on</td><td>WS1, WS5</td><td>Before attribute scope</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-08</td><td>Tasks 3, 4, 5 consume campaign and audience membership</td><td>Depended on by</td><td>Use case owners</td><td>After audience cutover</td><td><span class="pill open">Open</span></td></tr>
+</table>
+
+<h3>Open Questions</h3>
+<ul>
+  <li>Is Amperity Bridge for Snowflake (outbound) enabled on the Coles tenant? Any volume or frequency limits?</li>
+  <li>Are the Coles Snowflake account and Amperity tenant storage in the same cloud and region?</li>
+  <li>Does Amperity expose a run timestamp or completion signal the landing job can wait on?</li>
+  <li>When do shared tables update relative to the database run, and are they replaced or updated in place? Could EDP read partial data mid-refresh?</li>
+  <li>Proxy_Id has three columns (amperity_id, proxy_id, stitch_job_id). What is its grain, key and refresh, is proxy_id stable across Stitch runs, and who generates and owns it?</li>
+  <li>Are audiences sent as orchestrations recorded anywhere Amperity can share? If not, how is audience membership written back?</li>
+  <li>Which PII columns from Customer 360 and Unified Coalesced does EDP need?</li>
+  <li>Which Amperity-calculated attributes are in scope, and do any sit outside the seven tables?</li>
+  <li>What history retention does EDP need for the landing tables?</li>
+  <li>Should Unified Changes be shared to monitor Amperity ID churn?</li>
+  <li>Is sharing Unified Scores supported, and for what purpose?</li>
+  <li>Is Identity Graph needed alongside Unified Coalesced?</li>
+  <li>Do the landing tables go in DB_CORE_AMPERITY (Core Data Tenant)?</li>
+  <li>Who owns DB_CORE_SHARE_IN_AMPERITY (EDP - Share In) and approves new tables in the writeback?</li>
+</ul>
+
+<h3>Questions for Amperity</h3>
+<p>The outbound bridge page doesn't state refresh timing, completion signals or rebuild behaviour. These need an answer from Amperity before the landing job is designed.</p>
+
+<h4>Refresh timing</h4>
+<ol>
+  <li>After Amperity's Customer 360 database run finishes, when do the shared tables show the new data to Coles? Immediately as each table updates, or only after a separate step?</li>
+  <li>Is the outbound bridge a step in a scheduled workflow, or does it run on its own? How do we order it relative to the database run, orchestrations and campaigns?</li>
+  <li>The docs show "Save and sync" and a manual Sync for inbound bridges. Does anything equivalent apply to outbound, and what does it do?</li>
+  <li>Is there a typical or guaranteed run duration for Coles' database, and what is the schedule (daily)?</li>
+</ol>
+<h4>Rebuild behaviour</h4>
+<ol start="5">
+  <li>On each run, are shared tables replaced, truncated and reloaded, or updated in place?</li>
+  <li>Could Coles read an empty or partial table while a table is being refreshed? Is the swap atomic?</li>
+  <li>Are all tables updated together as one consistent set, or one at a time? Could Customer Attributes be a run ahead of Unified Coalesced?</li>
+  <li>Is there a way for a consumer to read a consistent snapshot across the seven tables?</li>
+</ol>
+<h4>Completion signal</h4>
+<ol start="9">
+  <li>Does Amperity expose a run ID, run timestamp or last-updated value per run or per shared table? Where (a table in the share, a metadata table, an API)?</li>
+  <li>Can a small control table (run ID, completion time, row counts) be built in the Customer 360 database and shared, refreshed last, so EDP can wait on it?</li>
+  <li>Is there an API, webhook or notification for database run and workflow completion or failure that could trigger the landing job?</li>
+</ol>
+<h4>Failure and lateness</h4>
+<ol start="12">
+  <li>If a database run fails or runs late, what do shared tables show: the previous run's data, or something partial? How is Coles told?</li>
+  <li>If the share is broken or revoked, how does Coles find out, and how is it restored?</li>
+</ol>
+<h4>Schema changes</h4>
+<ol start="14">
+  <li>When a column type changes, does the share break until the bridge is edited and accepted? Does the "edit, accept, save and sync" process apply to outbound, and how is Coles told?</li>
+  <li>Customer 360 summary attributes vary by tenant. Does adding or removing an attribute change the shared schema automatically?</li>
+</ol>
+<h4>Scope and limits</h4>
+<ol start="16">
+  <li>Is sharing Unified Scores supported, given the guidance that it is for Stitch QA only?</li>
+  <li>Proxy_Id (amperity_id, proxy_id, stitch_job_id): who builds and maintains it, is proxy_id stable across Stitch runs, does it keep one row per Amperity ID or history per stitch_job_id, and can it be shared like the standard tables? Can stitch_job_id double as the run marker for the landing job?</li>
+  <li>Amperity recommends sharing secure views for inbound data. Does that apply to outbound, or are tables shared directly?</li>
+  <li>Are there volume or frequency limits on the outbound bridge?</li>
+  <li>Who pays for storage and for compute on the outbound share?</li>
+  <li>Confirm the Amperity account and region pair for Coles' Snowflake account, and that the outbound bridge is enabled on the tenant.</li>
+</ol>
+
+<p style="margin-top:36px;color:var(--muted);font-size:13px;">References: <a href="https://docs.amperity.com/reference/data_tables.html">Amperity data tables</a> &middot; <a href="https://docs.amperity.com/operator/bridge_snowflake.html">Amperity Bridge for Snowflake</a> &middot; <a href="https://docs.amperity.com/operator/bridge_snowflake.html#add-outbound-bridge">Add an outbound bridge</a> &middot; <a href="https://docs.amperity.com/reference/bridge.html">Bridge overview</a></p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "_help": "Teams named in the project documents. kind: platform (tool-specific team), data, dev (delivery team), governance, external (outside Coles), unknown. 'people' is for named individuals once known (none are named in the source documents yet, except the lead enterprise architect).",
+  "teams": [
+    {"id": "amperity_team", "name": "Amperity platform team", "kind": "platform", "people": [], "source": "Platform_vs_Data_Team_Scope_Matrix.md"},
+    {"id": "data_team", "name": "Data team (Snowflake)", "kind": "data", "people": [], "source": "Platform_vs_Data_Team_Scope_Matrix.md"},
+    {"id": "adobe_team", "name": "Adobe platform team (RT CDP, Target)", "kind": "platform", "people": [], "source": "Platform_vs_Data_Team_Scope_Matrix.md"},
+    {"id": "ci_team", "name": "Customer Insights team", "kind": "data", "people": [], "source": "05_WS5_Data_Uplift.md"},
+    {"id": "braze_team", "name": "Braze platform team", "kind": "platform", "people": [], "source": "Platform_vs_Data_Team_Scope_Matrix.md"},
+    {"id": "responsys_team", "name": "Responsys team", "kind": "platform", "people": [], "source": "01_WS1_CDP_Consolidation/05_TSK5_Amperity_Responsys_Integration.md"},
+    {"id": "eagle_team", "name": "Eagle Eye platform team", "kind": "platform", "people": [], "source": "Platform_vs_Data_Team_Scope_Matrix.md"},
+    {"id": "event_collection", "name": "Event Collection team (lead)", "kind": "platform", "people": [], "source": "03_WS3_Event_Collection.md"},
+    {"id": "integrations", "name": "Integrations / API Management team", "kind": "platform", "people": [], "source": "Platform_vs_Data_Team_Scope_Matrix.md"},
+    {"id": "aem_dev", "name": "AEM development team", "kind": "dev", "people": [], "source": "03_WS3_Event_Collection/04_TSK4_Supermarket_Data_Layer.md"},
+    {"id": "sitecore_dev", "name": "Sitecore development team", "kind": "dev", "people": [], "source": "03_WS3_Event_Collection/05_TSK5_Liquorland_Data_Layer.md"},
+    {"id": "ios_dev", "name": "iOS development team", "kind": "dev", "people": [], "source": "03_WS3_Event_Collection/10_TSK10_iOS_App_Implementation.md"},
+    {"id": "android_dev", "name": "Android development team", "kind": "dev", "people": [], "source": "03_WS3_Event_Collection/11_TSK11_Android_App_Implementation.md"},
+    {"id": "launch_owner", "name": "Adobe Launch owner", "kind": "dev", "people": [], "source": "03_WS3_Event_Collection/08_TSK8_Supermarket_Web_Implementation.md"},
+    {"id": "gtm_owner", "name": "Google Tag Manager owner", "kind": "dev", "people": [], "source": "03_WS3_Event_Collection/09_TSK9_Liquorland_Web_Implementation.md"},
+    {"id": "coles_id_team", "name": "Coles ID platform team", "kind": "dev", "people": [], "source": "03_WS3_Event_Collection/17_TSK17_Coles_ID_Kafka_Producer.md"},
+    {"id": "receipts_team", "name": "Digital receipts team", "kind": "dev", "people": [], "source": "03_WS3_Event_Collection/18_TSK18_Digital_Receipts_Kafka_Producer.md"},
+    {"id": "paid_social", "name": "Paid Social team", "kind": "platform", "people": [], "source": "Platform_vs_Data_Team_Scope_Matrix.md"},
+    {"id": "clc_team", "name": "CLC team", "kind": "data", "people": [], "source": "01_WS1_CDP_Consolidation/06_TSK6_PeakAI_Process.md"},
+    {"id": "privacy", "name": "Privacy", "kind": "governance", "people": [], "source": "01_WS1_CDP_Consolidation/01_TSK1_Amperity_Writeback.md"},
+    {"id": "security", "name": "Security", "kind": "governance", "people": [], "source": "03_WS3_Event_Collection/06_TSK6_Event_Collection_Tool_Setup.md"},
+    {"id": "architecture", "name": "Architecture", "kind": "governance", "people": ["Luke Higgins (Accenture Level 2 MD, Lead Enterprise Architect)"], "source": "00_Project_Overview.md"},
+    {"id": "flybuys_partner", "name": "Flybuys (external partner)", "kind": "external", "people": [], "source": "00_Project_Overview.md"}
+  ]
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta CAPI: Source and Route Decision</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --muted: #52606d;
+    --line: #d9e2ec;
+    --bg: #f7f9fb;
+    --card: #ffffff;
+    --accent: #1f5fa8;
+    --accent-soft: #e6eef8;
+    --good: #1e7b4f;
+    --good-soft: #e3f4ea;
+    --warn: #a35a00;
+    --warn-soft: #fdf1df;
+    --bad: #a82a2a;
+    --bad-soft: #fbe7e7;
+    --retire: #8a94a0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  .page { max-width: 1040px; margin: 0 auto; padding: 40px 32px 64px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--accent); font-weight: 600; }
+  h1 { font-size: 28px; margin: 6px 0 8px; line-height: 1.25; }
+  .meta { color: var(--muted); font-size: 13px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+
+  .question {
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    padding: 18px 22px;
+    border-radius: 6px;
+    font-size: 17px;
+    margin-bottom: 18px;
+  }
+  .question strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 6px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .card h4 { margin: 0 0 6px; font-size: 14px; }
+  .card p, .card li { font-size: 14px; color: var(--muted); }
+  .card.good { border-top: 4px solid var(--good); }
+  .card.warn { border-top: 4px solid var(--warn); }
+  .card.accent { border-top: 4px solid var(--accent); }
+
+  /* Flow diagrams */
+  .flow { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin: 12px 0; }
+  .flow-title { font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+  .lane { display: flex; align-items: center; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+  .lane-label { width: 150px; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .node { border: 1.5px solid var(--ink); border-radius: 6px; padding: 7px 12px; font-size: 13px; background: #fff; white-space: nowrap; }
+  .node.meta-node { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .node.retire { border-color: var(--retire); color: var(--retire); border-style: dashed; text-decoration: line-through; }
+  .node.new { border-color: var(--good); background: var(--good-soft); font-weight: 600; }
+  .arrow { color: var(--muted); font-size: 18px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-left: 6px; font-weight: 600; vertical-align: middle; }
+  .tag.rt { background: var(--accent-soft); color: var(--accent); }
+  .tag.batch { background: var(--warn-soft); color: var(--warn); }
+  .tag.end { background: var(--bad-soft); color: var(--bad); }
+  .flow-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 13.5px; margin: 12px 0; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef2f6; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  th.proposed, td.proposed { background: var(--good-soft); }
+  th.proposed { color: var(--good); }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 600; width: 19%; }
+  .yes { color: var(--good); font-weight: 600; }
+  .no { color: var(--bad); font-weight: 600; }
+  .part { color: var(--warn); font-weight: 600; }
+
+  .risk { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 12px 0; font-size: 13.5px; }
+  .risk > div { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .risk .h { background: #eef2f6; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  .risk .name { font-weight: 600; }
+  .risk > div:nth-last-child(-n+3) { border-bottom: none; }
+
+  ol.qs { padding-left: 22px; }
+  ol.qs li { margin-bottom: 8px; }
+  .owner { display: inline-block; font-size: 11px; background: #eef2f6; color: var(--muted); padding: 1px 8px; border-radius: 10px; margin-left: 6px; font-weight: 600; }
+
+  .callout { background: var(--warn-soft); border-left: 5px solid var(--warn); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+
+  footer { margin-top: 48px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+  @media (max-width: 800px) {
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .risk { grid-template-columns: 1fr; }
+    .lane-label { width: 100%; }
+  }
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .page { padding: 0; max-width: none; }
+    h2 { break-after: avoid; }
+    .flow, table, .risk, .card, svg.arch { break-inside: avoid; }
+  }
+
+  /* Architecture diagrams */
+  svg.arch { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); margin: 8px 0; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .ln { width: 22px; height: 0; border-top: 2px solid var(--muted); display: inline-block; }
+  .legend .ln.rt { border-color: var(--accent); } .legend .ln.batch { border-color: var(--warn); } .legend .ln.end { border-color: var(--bad); }
+  .legend .ln.tbc { border-top-style: dashed; border-color: var(--retire); }
+  .legend .bx { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--ink); display: inline-block; }
+  .legend .bx.new { border-color: var(--good); background: var(--good-soft); }
+  .legend .bx.ret { border-color: var(--retire); border-style: dashed; }
+  .legend .bx.out { border-color: var(--retire); border-style: dashed; background: #f2f4f7; }
+  .pref { background: var(--good-soft); border-left: 5px solid var(--good); padding: 16px 22px; border-radius: 6px; margin: 14px 0; }
+  .pref strong.l { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--good); margin-bottom:4px; }
+  .pref ul { margin: 8px 0 0; }
+  .optcard { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin: 12px 0; }
+  .optcard.pri { border-left: 5px solid var(--good); }
+  .optcard.int { border-left: 5px solid var(--accent); }
+  .optcard.bk { border-left: 5px solid var(--warn); }
+  .optcard h3 { margin: 0 0 4px; font-size: 15px; }
+  .optcard .role { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 10px; margin-left: 8px; vertical-align: middle; }
+  .role.t { background: var(--good-soft); color: var(--good); } .role.i { background: var(--accent-soft); color: var(--accent); } .role.b { background: var(--warn-soft); color: var(--warn); } .role.n { background: #eef2f6; color: var(--muted); }
+  .optcard p.note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+  .grp { text-transform: uppercase; letter-spacing: .06em; font-size: 12px; color: var(--muted); font-weight: 700; margin: 22px 0 -4px; }
+  .tablewrap { overflow-x: auto; margin: 12px 0; }
+  .tablewrap table { min-width: 1060px; font-size: 12.5px; margin: 0; }
+  .tablewrap td:first-child { width: 14%; }
+  .tablewrap th.c1, .tablewrap td.c1 { background: var(--good-soft); }
+  .tablewrap th.c2, .tablewrap td.c2 { background: var(--accent-soft); }
+  .tablewrap th.c7, .tablewrap td.c7 { background: var(--warn-soft); }
+  .tablewrap th.c1 { color: var(--good); } .tablewrap th.c2 { color: var(--accent); } .tablewrap th.c7 { color: var(--warn); }
+  .small { font-size: 12.5px; color: var(--muted); }
+  .tbc { color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="eyebrow">Workstream 1: CDP Consolidation · Task 8: Meta CAPI Migration</div>
+  <h1>How should server-side events for Meta CAPI be produced and routed once the Adobe Web SDK feed stops?</h1>
+  <div class="meta">Decision paper · Status: <strong>Preferred option identified, for sign-off</strong> · Deadline driver: Adobe Web SDK decommissioned on 17 March 2027 · Scope: supermarket website (AEM), iOS and Android apps (Liquorland is Phase 2)</div>
+</header>
+
+<div class="question">
+  <strong>The question</strong>
+  Where should the server-side events for Meta Conversions API (CAPI) originate, and by which route should they reach Meta? Seven options are compared. The primary requirement is <b>non-degradation</b>: Meta measurement, optimisation and audience performance must stay the same or improve.
+</div>
+
+<div class="pref">
+  <strong class="l">Preferred solution</strong>
+  <b>Option 1 (Client side → Event Collection → Kafka → Meta CAPI)</b> is the Coles preferred solution and the target architecture.
+  <ul>
+    <li><b>Option 2</b> (native destination, bypassing APIM and Kafka) is the interim and contingency route if APIM and Kafka aren't ready for a parallel run before 17 March 2027. Same events and schema, so moving to option 1 later needs no schema change.</li>
+    <li><b>Option 7</b> (Amperity batch) can run alongside as a server-side backstop for orders the client-side route misses. Meta deduplicates on event_id. Optional, and still needs the order number as event_id and consent applied for online orders.</li>
+    <li>Options 3, 4, 5 and 6 are not preferred. Their trade-offs are below.</li>
+  </ul>
+</div>
+
+<h2>1. Why this question comes up</h2>
+<p>Today the same events are captured <b>in the browser twice</b>: once by the Meta pixel, and once by the Adobe Web SDK, which forwards them through Edge Network event forwarding to Meta CAPI. The Web SDK is part of the Adobe RTCDP licence, so this server-side feed <b>stops on 17 March 2027</b>.</p>
+<p>The choice is between keeping the client-side capture point (closest like-for-like) and moving to a server-side source (a guaranteed record of every order, but fewer events and identifiers). A combination of the two may be a better answer than a single option.</p>
+
+<div class="grid-3">
+  <div class="card accent">
+    <h4>Client-side capture: options 1 to 3</h4>
+    <p>Same capture point as today. Carries funnel events, product data and the browser identifiers (fbp/fbc, IP, user agent). Exposed to ad blockers, tracking prevention and lost consent.</p>
+  </div>
+  <div class="card good">
+    <h4>Server-side capture: options 4 to 7</h4>
+    <p>Every order exists in Coles' systems whatever happened in the browser. Escapes blockers, but loses funnel events and, unless passed through, the browser identifiers.</p>
+  </div>
+  <div class="card warn">
+    <h4>Combination</h4>
+    <p>A server-side option (4, 5 or 7) can run alongside a client-side one (1 or 2). Meta deduplicates on event_id, so the server-side event acts as a backstop for purchases the pixel and client-side route miss.</p>
+  </div>
+</div>
+
+<h2>2. Architecture</h2>
+<p>Colour shows status, and arrows show the way data moves. Where a link depends on an open decision, it is marked as pending.</p>
+<div class="legend"><span><i class="ln rt"></i>Real-time</span><span><i class="ln batch"></i>Batch</span><span><i class="ln end"></i>Ends 17 Mar 2027</span><span><i class="ln tbc"></i>Pending decision</span><span><i class="bx new"></i>New</span><span><i class="bx ret"></i>Retired</span><span><i class="bx out"></i>Not affected</span></div>
+<div class="flow"><div class="flow-title">Current architecture</div><svg class="arch" viewBox="0 0 980 460" role="img" aria-label="Current architecture" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><defs><marker id="c-plain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker><marker id="c-rt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><marker id="c-batch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a35a00"/></marker><marker id="c-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a82a2a"/></marker><marker id="c-tbc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a0"/></marker></defs><rect x="20" y="20" width="170" height="150" rx="8" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1.5"/><text x="30" y="36" font-size="11" font-weight="700" fill="#52606d" letter-spacing=".05em">SUPERMARKET WEB (AEM) AND APPS</text><rect x="35" y="50" width="140" height="46" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="105.0" y="69.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Adobe Launch</text><text x="105.0" y="85.0" text-anchor="middle" font-size="10.5" fill="#52606d">tag manager</text><rect x="35" y="108" width="140" height="46" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="105.0" y="127.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Data layer</text><text x="105.0" y="143.0" text-anchor="middle" font-size="10.5" fill="#52606d">web / app</text><rect x="250" y="150" width="420" height="130" rx="8" fill="#fbe7e7" stroke="#a82a2a" stroke-width="1.5" stroke-dasharray="6 4"/><text x="260" y="166" font-size="11" font-weight="700" fill="#a82a2a" letter-spacing=".05em">ADOBE RTCDP LICENCE</text><rect x="265" y="185" width="150" height="60" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="340.0" y="219.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Adobe Web SDK</text><rect x="495" y="185" width="160" height="60" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="575.0" y="211.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Adobe Edge Network</text><text x="575.0" y="227.0" text-anchor="middle" font-size="10.5" fill="#52606d">event forwarding</text><rect x="265" y="30" width="150" height="56" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="340.0" y="54.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Meta pixel</text><text x="340.0" y="70.0" text-anchor="middle" font-size="10.5" fill="#52606d">browser</text><rect x="740" y="20" width="220" height="300" rx="8" fill="#e6eef8" stroke="#1f5fa8" stroke-width="1.5"/><text x="750" y="36" font-size="11" font-weight="700" fill="#1f5fa8" letter-spacing=".05em">META</text><rect x="752" y="50" width="196" height="150" rx="6" fill="#e6eef8" stroke="#1f5fa8" stroke-width="1.5"/><text x="850.0" y="121.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Events Manager</text><text x="850.0" y="137.0" text-anchor="middle" font-size="10.5" fill="#52606d">dedup on event_name + event_id</text><rect x="752" y="224" width="196" height="60" rx="6" fill="#e6eef8" stroke="#1f5fa8" stroke-width="1.5"/><text x="850.0" y="250.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Ads Manager</text><text x="850.0" y="266.0" text-anchor="middle" font-size="10.5" fill="#52606d">optimisation, attribution</text><polyline points="850.0,200 850.0,224" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#c-plain)"/><polyline points="175,73 265,58" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#c-plain)"/><text x="222" y="88" text-anchor="middle" font-size="10.5" fill="#52606d" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Events</text><polyline points="175,130 265,205" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#c-plain)"/><text x="212" y="178" text-anchor="middle" font-size="10.5" fill="#52606d" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Same events</text><polyline points="415,58 752,80" fill="none" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#c-rt)"/><text x="580" y="62" text-anchor="middle" font-size="10.5" fill="#1f5fa8" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Pixel events (real time)</text><polyline points="415,215 495,215" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#c-plain)"/><polyline points="655,215 752,160" fill="none" stroke="#a82a2a" stroke-width="1.8" marker-end="url(#c-end)"/><text x="736" y="136" text-anchor="end" font-size="10.5" fill="#a82a2a" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">CAPI (server-side)</text><text x="736" y="148" text-anchor="end" font-size="10.5" fill="#a82a2a" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">ends 17 Mar 2027</text><rect x="20" y="330" width="950" height="115" rx="8" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1.5"/><text x="30" y="346" font-size="11" font-weight="700" fill="#52606d" letter-spacing=".05em">AMPERITY (NOT AFFECTED BY THIS TASK)</text><rect x="40" y="358" width="180" height="44" rx="6" fill="#f2f4f7" stroke="#8a94a0" stroke-width="1.5" stroke-dasharray="5 3"/><text x="130" y="385" text-anchor="middle" font-size="12.5" font-weight="500" fill="#52606d">Amperity Platform</text><rect x="270" y="358" width="200" height="44" rx="6" fill="#f2f4f7" stroke="#8a94a0" stroke-width="1.5" stroke-dasharray="5 3"/><text x="370" y="376" text-anchor="middle" font-size="12.5" font-weight="500" fill="#52606d">MetaCAPI destination</text><text x="370" y="392" text-anchor="middle" font-size="10.5" fill="#52606d">in-store purchases, daily</text><rect x="510" y="358" width="210" height="44" rx="6" fill="#f2f4f7" stroke="#8a94a0" stroke-width="1.5" stroke-dasharray="5 3"/><text x="615" y="376" text-anchor="middle" font-size="12.5" font-weight="500" fill="#52606d">Meta (Facebook) destination</text><text x="615" y="392" text-anchor="middle" font-size="10.5" fill="#52606d">audiences</text><polyline points="220,380 270,380" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#c-plain)"/><polyline points="130,402 130,428 615,428 615,402" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#c-plain)"/><polyline points="720,380 850,380 850,320" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#c-plain)"/><text x="790" y="371" text-anchor="middle" font-size="10.5" fill="#52606d" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Audiences (unchanged)</text><polyline points="470,380 490,380 490,415 905,415 905,320" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#c-plain)"/><text x="800" y="410" text-anchor="middle" font-size="10.5" fill="#52606d" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">In-store purchases (unchanged)</text></svg>
+<div class="flow"><div class="flow-title">Target architecture: Event Collection → Kafka → Meta CAPI (option 1)</div><svg class="arch" viewBox="0 0 980 560" role="img" aria-label="Target architecture" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><defs><marker id="t-plain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker><marker id="t-rt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><marker id="t-batch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a35a00"/></marker><marker id="t-tbc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a0"/></marker></defs><rect x="20" y="20" width="170" height="150" rx="8" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1.5"/><text x="30" y="36" font-size="11" font-weight="700" fill="#52606d" letter-spacing=".05em">SUPERMARKET WEB AND APPS</text><rect x="35" y="50" width="140" height="36" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="105.0" y="65.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Meta pixel</text><text x="105.0" y="81.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#52606d">web, stays in place</text><rect x="35" y="96" width="140" height="32" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="105.0" y="116.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Data layer (canonical)</text><rect x="35" y="132" width="140" height="30" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="105.0" y="151.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Mobile SDKs</text><rect x="760" y="20" width="200" height="500" rx="8" fill="#e6eef8" stroke="#1f5fa8" stroke-width="1.5"/><text x="770" y="36" font-size="11" font-weight="700" fill="#1f5fa8" letter-spacing=".05em">META</text><rect x="772" y="50" width="176" height="190" rx="6" fill="#e6eef8" stroke="#1f5fa8" stroke-width="1.5"/><text x="860" y="141" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Events Manager</text><text x="860" y="157" text-anchor="middle" font-size="10.5" font-weight="400" fill="#52606d">dedup on event_name + event_id</text><rect x="772" y="264" width="176" height="60" rx="6" fill="#e6eef8" stroke="#1f5fa8" stroke-width="1.5"/><text x="860" y="290" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Ads Manager</text><text x="860" y="306" text-anchor="middle" font-size="10.5" font-weight="400" fill="#52606d">optimisation, attribution</text><polyline points="860,240 860,264" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#t-plain)"/><polyline points="175,68 772,68" fill="none" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#t-rt)"/><text x="470" y="58" text-anchor="middle" font-size="10.5" fill="#1f5fa8" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Pixel events: view, cart, checkout, purchase (real time)</text><rect x="20" y="185" width="700" height="115" rx="8" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1.5"/><text x="30" y="201" font-size="11" font-weight="700" fill="#52606d" letter-spacing=".05em">OPTION 1: EVENT COLLECTION (WS3: SNOWPLOW OR RUDDERSTACK) → APIM → KAFKA</text><rect x="40" y="215" width="150" height="56" rx="6" fill="#e3f4ea" stroke="#1e7b4f" stroke-width="1.5"/><text x="115.0" y="240.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Event collection tool</text><text x="115.0" y="256.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#52606d">web + app SDK</text><rect x="260" y="215" width="150" height="56" rx="6" fill="#e3f4ea" stroke="#1e7b4f" stroke-width="1.5"/><text x="335.0" y="247.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">APIM</text><rect x="480" y="215" width="150" height="56" rx="6" fill="#e3f4ea" stroke="#1e7b4f" stroke-width="1.5"/><text x="555.0" y="240.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Kafka</text><text x="555.0" y="256.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#52606d">canonical event</text><polyline points="105,128 105,215" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#t-plain)"/><text x="114" y="175" text-anchor="start" font-size="10.5" fill="#52606d" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Events</text><polyline points="190,243 260,243" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#t-plain)"/><polyline points="410,243 480,243" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#t-plain)"/><polyline points="630,243 772,243" fill="none" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#t-rt)"/><text x="700" y="232" text-anchor="middle" font-size="10.5" fill="#1f5fa8" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">CAPI, server-side</text><text x="700" y="222" text-anchor="middle" font-size="10.5" fill="#1f5fa8" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">same event_id</text><rect x="20" y="325" width="700" height="75" rx="8" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1.5"/><text x="30" y="341" font-size="11" font-weight="700" fill="#52606d" letter-spacing=".05em">INTERIM / CONTINGENCY (OPTION 2)</text><rect x="40" y="345" width="150" height="44" rx="6" fill="#e3f4ea" stroke="#1e7b4f" stroke-width="1.5"/><text x="115.0" y="371.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Event collection tool</text><rect x="260" y="345" width="200" height="44" rx="6" fill="#e3f4ea" stroke="#1e7b4f" stroke-width="1.5"/><text x="360.0" y="364.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Native Meta CAPI destination</text><text x="360.0" y="380.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#52606d">bypasses APIM + Kafka</text><polyline points="190,367 260,367" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#t-plain)"/><polyline points="460,367 772,300" fill="none" stroke="#8a94a0" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#t-tbc)"/><text x="620" y="327" text-anchor="middle" font-size="10.5" fill="#8a94a0" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Only if APIM / Kafka late</text><rect x="500" y="345" width="150" height="44" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="575.0" y="364.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">EDP (Snowflake)</text><text x="575.0" y="380.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#52606d">also fed from Kafka</text><polyline points="555,271 555,325" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#t-plain)"/><rect x="20" y="415" width="700" height="100" rx="8" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1.5"/><text x="30" y="431" font-size="11" font-weight="700" fill="#52606d" letter-spacing=".05em">OPTIONAL SERVER-SIDE BACKSTOP (OPTION 7)</text><rect x="35" y="447" width="170" height="46" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="120.0" y="467.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Order / transaction data</text><text x="120.0" y="483.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#52606d">EDP / CDH (Snowflake)</text><rect x="250" y="447" width="150" height="46" rx="6" fill="#e3f4ea" stroke="#1e7b4f" stroke-width="1.5"/><text x="325.0" y="467.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Amperity</text><text x="325.0" y="483.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#52606d">consent: Opted_In_HEMs</text><rect x="445" y="447" width="160" height="46" rx="6" fill="#e3f4ea" stroke="#1e7b4f" stroke-width="1.5"/><text x="525.0" y="467.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">MetaCAPI destination</text><text x="525.0" y="483.0" text-anchor="middle" font-size="10.5" font-weight="400" fill="#52606d">exists for in-store</text><polyline points="205,470 250,470" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#t-plain)"/><polyline points="400,470 445,470" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#t-plain)"/><polyline points="605,470 772,470" fill="none" stroke="#a35a00" stroke-width="1.8" marker-end="url(#t-batch)"/><text x="690" y="460" text-anchor="middle" font-size="10.5" fill="#a35a00" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Batch, event_id = order no.</text></svg><div class="flow-note">The pixel keeps firing. Option 1 sends the same events server-side via APIM and Kafka, and Meta deduplicates them against the pixel on event name and event_id (order number for purchases). Kafka also feeds EDP and other destinations. Option 2 is the contingency path. Option 7 is an optional batch backstop for orders the client-side route misses, and still needs the order number as event_id and consent applied for online orders. Mobile: Meta SDK decision follows mobile discovery.</div></div>
+<div class="flow"><div class="flow-title">Interim architecture: parallel run before cutover</div><svg class="arch" viewBox="0 0 980 470" role="img" aria-label="Interim architecture" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif"><defs><marker id="i-plain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52606d"/></marker><marker id="i-rt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker><marker id="i-batch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a35a00"/></marker><marker id="i-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a82a2a"/></marker><marker id="i-tbc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a0"/></marker></defs><rect x="20" y="20" width="170" height="160" rx="8" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1.5"/><text x="30" y="36" font-size="11" font-weight="700" fill="#52606d" letter-spacing=".05em">SUPERMARKET WEB (AEM) AND APPS</text><rect x="35" y="50" width="140" height="36" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="105.0" y="72.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Meta pixel</text><rect x="35" y="96" width="140" height="36" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="105.0" y="118.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Adobe Launch</text><rect x="35" y="138" width="140" height="32" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="105.0" y="158.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Data layer</text><rect x="760" y="20" width="200" height="420" rx="8" fill="#e6eef8" stroke="#1f5fa8" stroke-width="1.5"/><text x="770" y="36" font-size="11" font-weight="700" fill="#1f5fa8" letter-spacing=".05em">META</text><rect x="772" y="50" width="176" height="170" rx="6" fill="#e6eef8" stroke="#1f5fa8" stroke-width="1.5"/><text x="860.0" y="131.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Events Manager</text><text x="860.0" y="147.0" text-anchor="middle" font-size="10.5" fill="#52606d">dedup on event_name + event_id</text><rect x="772" y="244" width="176" height="60" rx="6" fill="#e6eef8" stroke="#1f5fa8" stroke-width="1.5"/><text x="860.0" y="270.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Ads Manager</text><text x="860.0" y="286.0" text-anchor="middle" font-size="10.5" fill="#52606d">optimisation, attribution</text><polyline points="860.0,220 860.0,244" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#i-plain)"/><polyline points="175,68 772,68" fill="none" stroke="#1f5fa8" stroke-width="1.8" marker-end="url(#i-rt)"/><text x="470" y="58" text-anchor="middle" font-size="10.5" fill="#1f5fa8" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Pixel events (real time)</text><rect x="220" y="100" width="520" height="100" rx="8" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1.5"/><text x="230" y="116" font-size="11" font-weight="700" fill="#52606d" letter-spacing=".05em">EXISTING FEED (UNTIL CUTOVER)</text><rect x="240" y="130" width="150" height="50" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="315.0" y="159.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Adobe Web SDK</text><rect x="500" y="130" width="160" height="50" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="580.0" y="151.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Adobe Edge Network</text><text x="580.0" y="167.0" text-anchor="middle" font-size="10.5" fill="#52606d">event forwarding</text><polyline points="175,114 240,150" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#i-plain)"/><polyline points="390,155 500,155" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#i-plain)"/><polyline points="660,155 772,160" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#i-plain)"/><text x="715" y="132" text-anchor="middle" font-size="10.5" fill="#52606d" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">CAPI baseline</text><rect x="220" y="230" width="520" height="100" rx="8" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1.5"/><text x="230" y="246" font-size="11" font-weight="700" fill="#52606d" letter-spacing=".05em">NEW FEED (PARALLEL RUN)</text><rect x="240" y="260" width="150" height="50" rx="6" fill="#e3f4ea" stroke="#1e7b4f" stroke-width="1.5"/><text x="315.0" y="281.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Event collection tool</text><text x="315.0" y="297.0" text-anchor="middle" font-size="10.5" fill="#52606d">Snowplow or Rudderstack</text><rect x="500" y="260" width="160" height="50" rx="6" fill="#e3f4ea" stroke="#1e7b4f" stroke-width="1.5"/><text x="580.0" y="273.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">Native Meta CAPI</text><text x="580.0" y="289.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f2933">destination</text><text x="580.0" y="305.0" text-anchor="middle" font-size="10.5" fill="#52606d">bypasses APIM + Kafka</text><polyline points="110,170 110,285 240,285" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#i-plain)"/><text x="125" y="275" text-anchor="start" font-size="10.5" fill="#52606d" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">Same events</text><polyline points="390,285 500,285" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#i-plain)"/><polyline points="660,285 772,230" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#i-plain)"/><text x="715" y="282" text-anchor="middle" font-size="10.5" fill="#52606d" font-weight="600" paint-order="stroke" stroke="#fff" stroke-width="4">CAPI (same event_id)</text><rect x="20" y="360" width="720" height="80" rx="8" fill="#fafbfc" stroke="#d9e2ec" stroke-width="1.5"/><text x="30" y="376" font-size="11" font-weight="700" fill="#52606d" letter-spacing=".05em">PARITY CHECK</text><rect x="40" y="390" width="320" height="38" rx="6" fill="#fff" stroke="#1f2933" stroke-width="1.5"/><text x="200.0" y="413.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#1f2933">Compare against baseline (cutover criteria)</text><rect x="400" y="390" width="320" height="38" rx="6" fill="#fff" stroke="#8a94a0" stroke-width="1.5" stroke-dasharray="5 3"/><text x="560.0" y="413.0" text-anchor="middle" font-size="12.5" font-weight="500" fill="#8a94a0" text-decoration="line-through">Switch off Adobe Web SDK forwarding</text><polyline points="360,409 400,409" fill="none" stroke="#52606d" stroke-width="1.8" marker-end="url(#i-plain)"/><text x="30" y="352" font-size="11" fill="#52606d"></text></svg>
+
+<h3>Existing Amperity MetaCAPI feed (in-store purchases)</h3>
+<p>A daily orchestration in the main "Daily Workflow" already sends in-store purchases to Meta CAPI. It is live and unaffected by the Web SDK shutdown, but it is <b>not</b> the online purchase feed.</p>
+<div class="grid-2">
+  <div class="card accent">
+    <h4>How it works today</h4>
+    <ul>
+      <li><b>Consent:</b> transactions joined to <code>Opted_In_HEMs_for_Digital_ads</code> on amperity_id. Only consented customers are sent</li>
+      <li><b>Lookback:</b> last 3 days only</li>
+      <li><b>Filters:</b> channel = "InStore", order quantity &gt; 0, customer has an email</li>
+      <li><b>Schedule:</b> daily batch. Matching on hashed email only (phone and Coles ID TBC)</li>
+    </ul>
+  </div>
+  <div class="card warn">
+    <h4>What it means for the decision</h4>
+    <ul>
+      <li>The <code>InStore</code> filter excludes online and app purchases, so it does not replace the Web SDK feed</li>
+      <li>The 3-day lookback means a transaction can be sent on up to 3 daily runs. Whether Meta deduplicates them (shared event_id) is TBC</li>
+      <li><b>No product exclusions, by design.</b> The feed sends no SKU data. RTCDP forwarding does apply product exclusions, so the two feeds differ</li>
+      <li>The consent table is a candidate for gating online purchases under options 3, 6 and 7</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3. The seven options</h2>
+<div class="grp">Client-side capture (browser or app)</div>
+<div class="optcard pri"><h3>Option 1: Event Collection → Kafka → Meta CAPI<span class="role t">Preferred · target</span></h3><div class="lane"><div class="lane-label">Server-side signal</div><div class="node ">Website / app</div><span class="arrow">→</span><div class="node ">Event collection tool</div><span class="arrow">→</span><div class="node ">APIM</div><span class="arrow">→</span><div class="node ">Kafka</div><span class="arrow">→</span><div class="node meta-node">Meta CAPI</div><span class="tag rt">Near real time</span></div><p class="note">Coles preferred solution and the target architecture. Same capture point as today, with funnel events, fbp/fbc, IP and user agent. Depends on APIM and Kafka being provisioned by Integrations.</p></div>
+<div class="optcard int"><h3>Option 2: Event Collection → Meta CAPI (native destination)<span class="role i">Interim · contingency</span></h3><div class="lane"><div class="lane-label">Server-side signal</div><div class="node ">Website / app</div><span class="arrow">→</span><div class="node ">Event collection tool</div><span class="arrow">→</span><div class="node new">Native CAPI destination</div><span class="arrow">→</span><div class="node meta-node">Meta CAPI</div><span class="tag rt">Near real time</span></div><p class="note">Same events and schema as option 1, bypassing APIM and Kafka. Used if they aren't ready for a parallel run before 17 March 2027. Moving to option 1 later needs no schema change.</p></div>
+<div class="optcard "><h3>Option 3: Event Collection → Amperity Real Time Profile → Meta CAPI<span class="role n">Not preferred</span></h3><div class="lane"><div class="lane-label">Server-side signal</div><div class="node ">Website / app</div><span class="arrow">→</span><div class="node ">Event collection tool</div><span class="arrow">→</span><div class="node ">Amperity RTP</div><span class="arrow">→</span><div class="node meta-node">Meta CAPI</div><span class="tag rt">Near real time (RTP TBC)</span></div><p class="note">Adds a hop and a dependency on Amperity real-time capability. Only worth it if Amperity adds value on the way through (consent from <code>Opted_In_HEMs_for_Digital_ads</code>, identity enrichment, product exclusions).</p></div>
+<div class="grp">Server-side capture (backend or source system)</div>
+<div class="optcard "><h3>Option 4: Digital receipts → Kafka → Meta CAPI<span class="role n">Not preferred</span></h3><div class="lane"><div class="lane-label">Server-side signal</div><div class="node ">Digital receipt</div><span class="arrow">→</span><div class="node ">Kafka</div><span class="arrow">→</span><div class="node meta-node">Meta CAPI</div><span class="tag batch">Up to 24h</span></div><p class="note">Truly server side and a guaranteed record, but purchase-only, latency depends on receipt generation, and the receipt may not hold fbp/fbc, IP or user agent.</p></div>
+<div class="optcard "><h3>Option 5: Server-side Event Collection → Kafka → Meta CAPI<span class="role n">Not preferred</span></h3><div class="lane"><div class="lane-label">Server-side signal</div><div class="node ">Backend (order / checkout)</div><span class="arrow">→</span><div class="node ">Event collection tool</div><span class="arrow">→</span><div class="node ">APIM</div><span class="arrow">→</span><div class="node ">Kafka</div><span class="arrow">→</span><div class="node meta-node">Meta CAPI</div><span class="tag rt">Near real time</span></div><p class="note">Near real time with the full order, but needs a backend change. fbp/fbc, IP and user agent only if the client passes them to the backend. Purchase-only unless the client also sends funnel events.</p></div>
+<div class="optcard "><h3>Option 6: Server-side Event Collection → Amperity RTP → Meta CAPI<span class="role n">Not preferred</span></h3><div class="lane"><div class="lane-label">Server-side signal</div><div class="node ">Backend (order / checkout)</div><span class="arrow">→</span><div class="node ">Event collection tool</div><span class="arrow">→</span><div class="node ">Amperity RTP</div><span class="arrow">→</span><div class="node meta-node">Meta CAPI</div><span class="tag rt">Near real time (RTP TBC)</span></div><p class="note">Backend change plus the Amperity real-time dependency. Same caveat as option 3: only worthwhile if Amperity adds consent, enrichment or exclusions.</p></div>
+<div class="optcard bk"><h3>Option 7: Amperity batch → scheduled Meta CAPI<span class="role b">Optional backstop</span></h3><div class="lane"><div class="lane-label">Server-side signal</div><div class="node ">Order / transaction data</div><span class="arrow">→</span><div class="node ">EDP / CDH (Snowflake)</div><span class="arrow">→</span><div class="node ">Amperity</div><span class="arrow">→</span><div class="node new">MetaCAPI destination</div><span class="arrow">→</span><div class="node meta-node">Meta CAPI</div><span class="tag batch">Batch</span></div><p class="note">The existing in-store feed pattern, extended to online purchases. No new dependency and the destination is already live, so it has the lowest deadline risk. It sends less than the RTCDP forwarding today (hashed email only, no SKU, daily, purchases only), so it is hard to show it meets non-degradation on its own.</p></div>
+<p class="small">Options 5 and 6 assume the backend (for example the order or checkout service) emits the events to the event collection tool instead of the browser or app. The exact server-side source is TBC.</p>
+
+<h2>4. Options compared</h2>
+<div class="tablewrap"><table><thead><tr><th>Aspect</th><th class="c1">1: EC → Kafka</th><th class="c2">2: EC → CAPI</th><th class="c">3: EC → RTP</th><th class="c">4: Receipts → Kafka</th><th class="c">5: Server EC → Kafka</th><th class="c">6: Server EC → RTP</th><th class="c7">7: Amperity batch</th></tr></thead><tbody><tr><td>Capture point</td><td class="c1">Client</td><td class="c2">Client</td><td class="c">Client</td><td class="c">Server (receipt)</td><td class="c">Server (backend)</td><td class="c">Server (backend)</td><td class="c7">Server (transaction data)</td></tr><tr><td>Exposed to blockers and consent loss</td><td class="c1"><span class="yes">Yes</span></td><td class="c2"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="no">No</span></td><td class="c"><span class="no">No</span></td><td class="c"><span class="no">No</span></td><td class="c7"><span class="no">No</span></td></tr><tr><td>Guaranteed record of every order</td><td class="c1"><span class="no">No</span></td><td class="c2"><span class="no">No</span></td><td class="c"><span class="no">No</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c7"><span class="yes">Yes</span></td></tr><tr><td>Latency</td><td class="c1">Near real time</td><td class="c2">Near real time</td><td class="c">Near real time <span class='tbc'>(RTP TBC)</span></td><td class="c">Receipt generation, up to 24h</td><td class="c">Near real time</td><td class="c">Near real time <span class='tbc'>(RTP TBC)</span></td><td class="c7">Daily batch plus pipeline delay</td></tr><tr><td>fbp/fbc, IP, user agent</td><td class="c1"><span class="yes">Yes</span></td><td class="c2"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c">Probably no</td><td class="c">Only if the client passes them to the backend</td><td class="c">Only if the client passes them</td><td class="c7"><span class="no">No</span></td></tr><tr><td>Hashed email, phone, external_id</td><td class="c1"><span class="yes">Yes</span></td><td class="c2"><span class="yes">Yes</span></td><td class="c">Yes, plus profile enrichment <span class='tbc'>(TBC)</span></td><td class="c">Whatever the receipt holds</td><td class="c">Yes, from the order</td><td class="c">Yes, plus enrichment <span class='tbc'>(TBC)</span></td><td class="c7">Email today. Phone and Coles ID <span class='tbc'>TBC</span></td></tr><tr><td>Product-level data (SKU)</td><td class="c1"><span class="yes">Yes</span></td><td class="c2"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c7">No today. Would need to be built</td></tr><tr><td>Funnel events (view, add to cart, checkout)</td><td class="c1"><span class="yes">Yes</span></td><td class="c2"><span class="yes">Yes</span></td><td class="c"><span class="yes">Yes</span></td><td class="c"><span class="no">No</span></td><td class="c">No, unless the client also sends them</td><td class="c">No, unless the client also sends them</td><td class="c7"><span class="no">No</span></td></tr><tr><td>Consent gating</td><td class="c1">In the route</td><td class="c2">In the tool <span class='tbc'>(TBC)</span></td><td class="c">RTP, <code>Opted_In_HEMs_for_Digital_ads</code></td><td class="c">In the route</td><td class="c">In the route</td><td class="c">RTP, <code>Opted_In_HEMs_for_Digital_ads</code></td><td class="c7">Already in place</td></tr><tr><td>Dependencies</td><td class="c1">WS3 tool, APIM, Kafka</td><td class="c2">WS3 tool</td><td class="c">WS3 tool, Amperity RTP</td><td class="c">APIM, Kafka, receipt team</td><td class="c">WS3 tool, APIM, Kafka, backend change</td><td class="c">WS3 tool, Amperity RTP, backend change</td><td class="c7">None new. Destination is live</td></tr><tr><td>Deadline risk (17 Mar 2027)</td><td class="c1"><span class='part'>APIM and Kafka timing</span></td><td class="c2"><span class='yes'>Lowest of 1 to 3</span></td><td class="c"><span class='no'>Amperity RTP unknown</span></td><td class="c"><span class='part'>APIM, Kafka, receipt team</span></td><td class="c"><span class='no'>Backend, APIM, Kafka</span></td><td class="c"><span class='no'>Backend, Amperity RTP</span></td><td class="c7"><span class='yes'>Lowest overall</span></td></tr><tr><td>In-store purchases</td><td class="c1"><span class="no">No</span></td><td class="c2"><span class="no">No</span></td><td class="c"><span class="no">No</span></td><td class="c">Possible</td><td class="c">Possible, if the backend covers them</td><td class="c">Possible</td><td class="c7">Already sent</td></tr></tbody></table></div><p class="small">EC = Event Collection tool. RTP = Amperity Real Time Profile. Green = preferred, blue = interim, amber = optional backstop.</p>
+
+<h2>5. Findings and considerations</h2>
+<div class="grid-2">
+  <div class="card good"><h4>Non-degradation</h4><p>Options 1 to 3 keep today's capture point, so they are the closest like-for-like. Options 4 to 7 change the source: they gain a guaranteed record and escape blockers, but lose funnel events and, unless passed through, the browser identifiers.</p></div>
+  <div class="card accent"><h4>Deduplication</h4><p>Every option needs the pixel and CAPI events to share the event_id (order number for purchases). Server-side options need the order number in the same format the pixel uses.</p></div>
+  <div class="card accent"><h4>Option 1 vs 2</h4><p>Same events and schema. Option 2 is the fallback if APIM and Kafka are late, and moving from 2 to 1 later needs no schema change.</p></div>
+  <div class="card warn"><h4>Options 3 and 6 (via Amperity RTP)</h4><p>Add a hop and a dependency on Amperity real-time. Only worth it if Amperity adds consent, identity enrichment or product exclusions. If it only passes events through, it is option 1/2 or 5 with extra risk.</p></div>
+  <div class="card warn"><h4>Options 4 and 5 (server-side to Kafka)</h4><p>Both give a truly server-side purchase. Option 5 is near real time and carries the full order but needs a backend change. Option 4 uses the existing receipt but may take up to 24 hours. Both are purchase-only.</p></div>
+  <div class="card warn"><h4>Option 7 (Amperity batch)</h4><p>The only option with no new dependency and the lowest deadline risk. Today it sends less than the RTCDP forwarding. Extending it (phone, Coles ID, product data) is possible, but it keeps the batch latency and has no fbp/fbc, IP or user agent. A realistic fallback or complement, but hard to show it meets non-degradation alone.</p></div>
+  <div class="card accent"><h4>Product exclusions</h4><p>RTCDP forwarding removes restricted products from each order today (81 hierarchy rules covering alcohol, tobacco, medicines and non-merchandise lines). Options carrying product data (1 to 6) need the same exclusions applied in the route. Option 7 sends no product data today, so they don't apply unless that changes. See section 6.</p></div>
+  <div class="card accent"><h4>Consent</h4><p>The RTCDP forwarding and the existing in-store feed both apply consent. Each option needs a defined point where consent is enforced.</p></div>
+</div>
+
+<h2>6. Product exclusion requirements</h2>
+<p>Reverse engineered from the Adobe Launch code that applies the exclusions today. Whatever replaces the Web SDK feed must reproduce this behaviour, or Meta receives products it does not receive now. The reasons below are inferred from the list, not stated in the code, and need confirming with Privacy and Paid Social.</p>
+<div class="grid-2">
+  <div class="card accent"><h4>How it works today</h4>
+    <ul>
+      <li>Reads the order's product array. Each product carries a five-level merchandise hierarchy (trade profit centre, category group, category, sub-category, class)</li>
+      <li>Each rule is a partial path. A product is excluded when every field in the rule matches, so a short rule excludes everything beneath it</li>
+      <li>Exact, case-sensitive match, including quirks such as <code>HEALTH  BEAUTY BABY</code> (two spaces)</li>
+      <li>Removes line items, not orders. The order is still sent with the remaining products</li>
+      <li>A product with a missing hierarchy is kept (fails open)</li>
+      <li>List is hard-coded in the tag manager: 1 rule at level 1, 7 at level 3, 19 at level 4, 54 at level 5</li>
+    </ul></div>
+  <div class="card warn"><h4>What is excluded (inferred)</h4>
+    <ul>
+      <li><b>Alcohol and tobacco:</b> all of Liquor, cigarettes and tobacco</li>
+      <li><b>Medicines and health:</b> medicinal products (analgesics, birth control, COVID, nicotine replacement, sexual wellbeing and others), some vitamins</li>
+      <li><b>Non-merchandise lines:</b> gift cards, coupon and customer discounts, non-scan sales, subscriptions, online samples, ancillary services, shopping bags</li>
+      <li><b>Store expenses:</b> cleaning, uniforms, office supplies, register rolls, department sundries</li>
+      <li><b>Other (reason unclear):</b> kitchen utensils, LBI merch, school accessories, hair clips, sewing accessories, seasonal events, best buys, solvents</li>
+    </ul></div>
+</div>
+<h3>Requirements for the new feed</h3>
+<ol class="qs">
+  <li><b>Parity.</b> Exactly the same products are excluded as today, for every event and channel in scope.</li>
+  <li><b>One source of truth.</b> The list is version controlled in one place, with a named owner and a change process. Not copied into each tool or route.</li>
+  <li><b>Applied before sending.</b> The filter runs before product data leaves Coles, wherever it sits (data layer, Adobe Launch, event collection tool, Kafka consumer). The Meta pixel is a separate path and needs checking.</li>
+  <li><b>Same matching rules.</b> Prefix match on the five levels, exact and case-sensitive, line-item level, order kept. Any rewrite must give identical results on the same input.</li>
+  <li><b>Recalculate dependent fields.</b> Contents, content IDs, item count and value reflect only retained products. Confirm where value is calculated today.</li>
+  <li><b>Define the empty case.</b> What is sent when every product is excluded (for example a gift card only order). Match today's behaviour.</li>
+  <li><b>Missing hierarchy.</b> Today the product is sent. Fail-closed is safer for health and alcohol, but differs from today and needs Privacy agreement.</li>
+  <li><b>Hierarchy in the payload.</b> The event carries all five levels per product in the same format as the current data layer. Option 4 (digital receipts) works only if the receipt exposes the same hierarchy.</li>
+  <li><b>Coverage.</b> Applies to every event with product data (purchase, add to cart, view content, initiate checkout) on web and both apps. Confirm what the current script covers.</li>
+  <li><b>Option 7.</b> No product data today, so no exclusions. If product data is added, the same list applies.</li>
+  <li><b>Testing.</b> Run the same sample orders through the current and new feed: one case per rule level, a mixed basket, an all-excluded basket, a missing hierarchy and a near-match. Include the result in the cutover evidence.</li>
+  <li><b>Monitoring.</b> Report excluded line items per day after cutover. A drop to zero means the filter has broken.</li>
+</ol>
+<div class="callout"><b>Possible gap today:</b> the logic only covers the Web SDK forwarding. If the Meta pixel sends product data straight to Meta, restricted products may already be reaching Meta through it. Check this before setting the parity baseline.</div>
+
+<h2>7. What has to be true</h2>
+<div class="risk">
+  <div class="h">Area</div><div class="h">Risk</div><div class="h">What we need to confirm</div>
+
+  <div class="name">Timing of APIM and Kafka</div>
+  <div>Option 1 depends on APIM and Kafka being provisioned by Integrations. If late, there is no parallel run before 17 March 2027.</div>
+  <div>Provisioning dates. If they slip, the option 2 contingency is triggered with Event Collection, Integrations and Architecture sign-off.</div>
+
+  <div class="name">Double counting</div>
+  <div>If pixel and CAPI events don't share the same event_name and event_id, or a server event arrives outside the deduplication window, Meta counts each purchase twice. The in-store feed's 3-day lookback adds the same risk.</div>
+  <div>Order number is available client-side on the confirmation page and server-side in the same format. Meta's deduplication window (48 hours assumed). Whether the in-store feed sends an event_id.</div>
+
+  <div class="name">Match quality</div>
+  <div>Server-side sources without fbp/fbc, IP and user agent (options 4, 7, and 5/6 unless passed) may score lower on Event Match Quality.</div>
+  <div>The event collection tool can capture and pass through fbp/fbc, IP and user agent. How Meta assesses EMQ when a server event is deduplicated against a pixel event.</div>
+
+  <div class="name">Funnel events</div>
+  <div>Options 4 to 7 are purchase-only and don't replace view, add-to-cart and checkout events forwarded today.</div>
+  <div>Which funnel events the Web SDK forwards today, and whether pixel-only is acceptable for them.</div>
+
+  <div class="name">Real-time optimisation</div>
+  <div>Batch and receipt-based events count for reporting and attribution but less towards real-time delivery optimisation. Where the pixel is blocked, they are the only signal and arrive late.</div>
+  <div>Paid Social accepts the trade-off. The parallel run shows no drop in CPA or ROAS.</div>
+
+  <div class="name">Amperity capability</div>
+  <div>Options 3 and 6 need a real-time capability (Real Time Profile or streaming) that can receive events and send them to MetaCAPI. Option 7 needs more fields and possibly a higher frequency.</div>
+  <div>Latency, volume and licence implications. Whether the batch can run more than daily, and whether phone, Coles ID, product data and an event_id can be added.</div>
+
+  <div class="name">Product exclusions and consent</div>
+  <div>RTCDP forwarding applies product exclusions and consent. A new route that omits either degrades compliance, not just performance. The exclusion list is hard-coded and fails open for products with no hierarchy.</div>
+  <div>Who owns the list, where each option applies it, and that the hierarchy reaches the route (section 6). The point where consent is enforced in each option.</div>
+
+  <div class="name">Privacy</div>
+  <div>Identifiers sent to Meta (hashed email, phone, Coles ID) must be approved for conversion measurement.</div>
+  <div>Privacy approves the identifiers in the chosen option, including in-store purchases if in the same dataset.</div>
+</div>
+
+<div class="callout">
+  <b>Non-degradation applies to every option.</b> The new feed must match or beat the current baseline on all cutover criteria below before the Web SDK feed is switched off. The baseline must be captured from Meta Events Manager and Ads Manager <b>before</b> the parallel run starts.
+</div>
+
+<h2>8. Cutover criteria</h2>
+<ul>
+  <li>Event completeness (% of transactions where Meta receives the purchase)</li>
+  <li>Event Match Quality (EMQ) score per event</li>
+  <li>Server-side events received by Meta</li>
+  <li>Event latency (P50 and P95)</li>
+  <li>Campaign CPA and ROAS</li>
+  <li>Attribution accuracy</li>
+  <li>Product exclusion parity: no excluded product reaches Meta, and retained products match the current feed on the sample order test</li>
+</ul>
+
+<h2>9. Questions to resolve</h2>
+<ol class="qs">
+  <li>Which fields, events and product exclusions does the RTCDP event forwarding send today? Capture the payload from Events Manager to set the baseline. <span class="owner">Digital / Paid Social</span></li>
+  <li>Which funnel events does the Web SDK forward today, and is pixel-only acceptable for them? <span class="owner">Paid Social</span></li>
+  <li>Does the current feed send an event_id, and is dedup with the pixel working? What is the current EMQ per key event? <span class="owner">Digital / Meta</span></li>
+  <li>Do the mobile apps send events to Meta today, and how (Meta SDK, Adobe Mobile SDK or none)? <span class="owner">Mobile</span></li>
+  <li>Can the chosen event collection tool capture and pass through fbp/fbc, client IP and user agent? <span class="owner">Event Collection lead</span></li>
+  <li>Does Amperity have a real-time capability that can receive events and send them to MetaCAPI? What latency, volume and licence implications? <span class="owner">Amperity</span></li>
+  <li>What would Amperity add in options 3 and 6 that the event collection tool or Kafka route can't (consent, identity, exclusions)? <span class="owner">Data / CDP lead</span></li>
+  <li>For options 5 and 6: which backend system can emit server-side events, who owns it, and can the client pass fbp/fbc, IP and user agent to it? <span class="owner">Engineering</span></li>
+  <li>For option 7: can the batch run more often than daily, and can phone, Coles ID, product data and an event_id be added to the feed? <span class="owner">Amperity</span></li>
+  <li>Does the existing in-store feed send an event_id? If not, how does Meta deduplicate the overlapping 3-day lookback? <span class="owner">Amperity / Meta</span></li>
+  <li>Is the order number available client-side on the confirmation page and on the digital receipt, in the same format? What is the end-to-end latency of receipt generation? <span class="owner">E-commerce / Receipts</span></li>
+  <li>Are in-store purchases (already sent by Amperity) in the same Meta dataset as online events, and does Paid Social want that? <span class="owner">Paid Social</span></li>
+  <li>What is Meta's current deduplication window? (48 hours assumed.) <span class="owner">Meta account team</span></li>
+  <li>Does Privacy approve the identifiers sent in each option (hashed email, phone, Coles ID)? <span class="owner">Privacy</span></li>
+  <li>Who owns the product exclusion list, and is the reason for each group documented? <span class="owner">Privacy / Merchandise</span></li>
+  <li>Is the Meta pixel filtered for these products today, or only the Web SDK forwarding? <span class="owner">Digital / Paid Social</span></li>
+  <li>Is value calculated before or after the filter, and what is sent when all products are excluded? <span class="owner">Digital</span></li>
+  <li>Is the merchandise hierarchy available in the new event payload in the same format, and for app events? <span class="owner">Event Collection lead / Mobile</span></li>
+  <li>Should matching fail closed and cover new sub-categories automatically (for example all medicinal products)? <span class="owner">Privacy</span></li>
+  <li>Are the LBI merch and kitchenware exclusions still wanted, and does Liquorland use the same list in Phase 2? <span class="owner">Paid Social / Merchandise</span></li>
+</ol>
+
+<h2>10. Dependencies and next steps</h2>
+<div class="grid-2">
+  <div class="card accent">
+    <h4>Dependencies</h4>
+    <ul>
+      <li>Event collection tool selection (WS3)</li>
+      <li>Supermarket data layer documented and confirmed with Adobe Launch (WS3)</li>
+      <li>APIM endpoint and Kafka topics provisioned (Integrations)</li>
+      <li>Meta CAPI baseline captured (Paid Social and Data)</li>
+      <li>Privacy and consent sign-off on identifiers</li>
+      <li>Holiday code freeze dates (TBC)</li>
+    </ul>
+  </div>
+  <div class="card good">
+    <h4>Proposed next steps</h4>
+    <ul>
+      <li>Capture the current Meta baseline before any change</li>
+      <li>Capture the RTCDP forwarding payload, funnel events, exclusions and event_id behaviour</li>
+      <li>Agree the exclusion list owner, fail-closed behaviour and where the filter sits in the new route</li>
+      <li>Confirm APIM and Kafka dates with Integrations and decide the option 2 trigger point</li>
+      <li>Decide whether to run option 7 as a backstop, once its gaps are answered</li>
+      <li>Run a parallel run well before 17 March 2027 and check against the cutover criteria</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  Sources: Task 8: Meta CAPI Migration; Meta CAPI Business Requirements Document; Workstream 1 (CDP Consolidation) and Workstream 3 (Event Collection) notes. Meta platform limits (deduplication window, 7-day event age) should be confirmed with the Meta account team.
+</footer>
+
+</div>
+</body>
+</html>

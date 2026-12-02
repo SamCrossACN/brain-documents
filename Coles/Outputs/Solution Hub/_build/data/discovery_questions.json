@@ -1,0 +1,182 @@
+[
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "Adobe SDK: list the configured events",
+  "Description": "Identify the (max 10) events configured in the Adobe SDK, with names and descriptions."
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "Adobe SDK: event schemas",
+  "Description": "Document the schema/data structure for each Adobe SDK event."
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "CDH import: attributes",
+  "Description": "What customer attributes are included in the CDH file import into Adobe RT CDP?"
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "CDH import: generation process",
+  "Description": "How is the CDH file import generated (automated query, manual export, scheduled job)?"
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "CDH import: schedule and format",
+  "Description": "What is the import frequency and file format of the CDH import?"
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "Peak AI import: attributes",
+  "Description": "What customer attributes does Peak AI provide to Adobe RT CDP?"
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "Peak AI import: generation process",
+  "Description": "How does Peak AI generate/export the file?"
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "Peak AI import: schedule and format",
+  "Description": "What is the import frequency and file format of the Peak AI import?"
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "Customer Insights audiences: definitions",
+  "Description": "How many audiences are exported from the Customer Insights spoke and how are they defined?"
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "Customer Insights audiences: schedule and format",
+  "Description": "What is the refresh frequency and file format of the Customer Insights audience imports?"
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "Responsys CSV export: frequency and owner",
+  "Description": "How often is the CSV exported from Adobe RT CDP to Responsys, and who performs it?"
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "Responsys CSV export: contents",
+  "Description": "What attributes are included in the CSV export to Responsys? Any transformations applied?"
+ },
+ {
+  "Labels": "discovery adobe-rtcdp",
+  "Summary": "Adobe RT CDP: segments and logic",
+  "Description": "What segments/audiences and personalisation logic exist in Adobe RT CDP that need replicating in Amperity?"
+ },
+ {
+  "Labels": "discovery amperity",
+  "Summary": "Data engineering: Amperity source gap",
+  "Description": "Which Adobe RT CDP sources can Amperity consume directly, and what data engineering is needed for the rest?"
+ },
+ {
+  "Labels": "discovery amperity",
+  "Summary": "Data engineering: historical data",
+  "Description": "Does historical Adobe RT CDP data need migrating into Amperity?"
+ },
+ {
+  "Labels": "discovery amperity",
+  "Summary": "Bridge: bidirectional capability",
+  "Description": "Confirm with Amperity/Snowflake how the bidirectional EDP bridge and golden ID writeback will be configured."
+ },
+ {
+  "Labels": "discovery responsys",
+  "Summary": "Responsys: CSV cleaning rules",
+  "Description": "What filters, updates and transformations are applied manually to the RT CDP audience CSV before it is re-uploaded to the Responsys FTP? Are they documented? These must be rebuilt in Amperity or Braze."
+ },
+ {
+  "Labels": "discovery responsys",
+  "Summary": "Responsys: PET import trigger",
+  "Description": "Is the import from the second Responsys FTP folder into the Profile Extension Table a scheduled Connect job or manually triggered? Which PETs are populated, and what campaigns use them?"
+ },
+ {
+  "Labels": "discovery responsys",
+  "Summary": "Responsys: FTP folder handoff",
+  "Description": "Which RT CDP destination drops files into the Responsys FTP staging folder, on what schedule, and who retrieves and re-uploads the files?"
+ },
+ {
+  "Labels": "discovery amperity",
+  "Summary": "Trade offers: eligibility inputs",
+  "Description": "List every attribute and data source used to define trade offer eligibility today (spoke logic plus manual Responsys CSV cleaning). Are all of them available, or planned, in EDP?"
+ },
+ {
+  "Labels": "discovery amperity",
+  "Summary": "Trade offers: single source of eligibility",
+  "Description": "Should trade offer eligibility logic stay in the Customer Insights spoke (feeding both Amperity and the E-Commerce Management Center), or be rebuilt in Amperity with reconciliation against the e-commerce list?"
+ },
+ {
+  "Labels": "discovery amperity",
+  "Summary": "Amperity to Responsys destination",
+  "Description": "Confirm Amperity can deliver audiences into Responsys PETs, and by what mechanism (SFTP plus Connect import, or API)."
+ },
+ {
+  "Labels": "discovery amperity",
+  "Summary": "Amperity to Adobe Target: customer ID",
+  "Description": "Which customer ID does Target's at.js implementation set for logged-in customers, and can Amperity send audiences via Adobe Customer Attributes keyed on that ID?"
+ },
+ {
+  "Labels": "discovery data",
+  "Summary": "Interim: spoke to EDP eligible list feed",
+  "Description": "Define the schema (customer ID, offer ID, eligibility dates, campaign attributes) and schedule for the automated Customer Insights spoke to EDP Hub feed of eligible lists."
+ },
+ {
+  "Labels": "discovery data",
+  "Summary": "Interim: relocate Responsys cleaning rules",
+  "Description": "Can the manual cleaning rules applied before the Responsys upload be moved upstream into the spoke's eligible list creation? If not, which must be applied in Amperity?"
+ },
+ {
+  "Labels": "discovery amperity",
+  "Summary": "Interim: spoke ID to golden ID join",
+  "Description": "Which customer ID does the Customer Insights spoke use, and does it join cleanly to Amperity's golden ID?"
+ },
+ {
+  "Labels": "discovery cdp",
+  "Summary": "Registered not shopped: display channel and rules",
+  "Description": "Where is the registered not shopped offer displayed today (web, app, email, Target), and what are the exact audience rules (registration window, which channels count as shopped)?"
+ },
+ {
+  "Labels": "discovery cdp",
+  "Summary": "Registered not shopped: signals and latency",
+  "Description": "Where do the 'has shopped' and 'offer accepted/seen' signals come from today, how fast do they reach RT CDP, and what latency is acceptable after RT CDP?"
+ },
+ {
+  "Labels": "discovery cdp",
+  "Summary": "Registered not shopped: single-use enforcement",
+  "Description": "Is single use enforced at redemption (HCL Commerce or the offer execution system), or only by the real-time audience?"
+ },
+ {
+  "Labels": "discovery cdp",
+  "Summary": "Registered not shopped: future home",
+  "Description": "Decide where the real-time registered not shopped audience lives after RT CDP: Amperity real-time, Braze, Adobe Target, or redemption-side enforcement. Confirm Amperity real-time capability with the vendor."
+ },
+ {
+  "Labels": "discovery cdp",
+  "Summary": "Holdout/strata: new customer timing",
+  "Description": "Do new customers (anonymous or just registered) need a holdout group and strata number immediately, or is a daily batch acceptable? Ask business owners. Decides Amperity vs Snowflake."
+ },
+ {
+  "Labels": "discovery cdp",
+  "Summary": "Holdout/strata: continuity decision",
+  "Description": "Must existing holdout and strata assignments be preserved after RT CDP is decommissioned, or can they be reset? If reset, from what date? Architecture decision; migration mechanics go in a separate playbook."
+ },
+ {
+  "Labels": "discovery cdp",
+  "Summary": "Holdout/strata: current method and consumers",
+  "Description": "How are holdout groups and strata numbers calculated today (hash, random, rules), are they reassigned, are anonymous profiles included, and which campaigns and reports use them?"
+ },
+ {
+  "Labels": "discovery data",
+  "Summary": "Current state: Flybuys route to Amperity",
+  "Description": "Confirm the integration route by which Flybuys data reaches Amperity today."
+ },
+ {
+  "Labels": "discovery cdp",
+  "Summary": "Current state: abandoned cart activation",
+  "Description": "Which channel activates the RT CDP abandoned cart and browse journeys today?"
+ },
+ {
+  "Labels": "discovery cdp",
+  "Summary": "Current state: Peak AI consumers",
+  "Description": "What does the Peak AI attribute feed contain, and what uses it besides RT CDP?"
+ }
+]

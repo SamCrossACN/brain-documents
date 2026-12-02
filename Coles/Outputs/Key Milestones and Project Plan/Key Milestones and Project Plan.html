@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Key Milestones and Project Plan</title><style>
+:root{--ink:#1f2933;--muted:#52606d;--line:#d9e2ec;--bg:#f7f9fb;--card:#fff;--accent:#1f5fa8;--accent-soft:#e6eef8}
+@media (prefers-color-scheme:dark){:root{--ink:#e4e7eb;--muted:#9aa5b1;--line:#3e4c59;--bg:#14181d;--card:#1c222a;--accent:#6aa9ee;--accent-soft:#1e2d42}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:15px}
+.page{max-width:1000px;margin:0 auto;padding:40px 32px 64px}
+header{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:24px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--accent);font-weight:600}
+.content{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 32px 24px}
+h1{font-size:28px;margin:6px 0 0;line-height:1.25}
+.content h1{display:none}
+h2{font-size:21px;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 8px}
+h4{font-size:13px;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:24px}li{margin-bottom:4px}
+a{color:var(--accent)}
+code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--accent-soft);padding:14px;border-radius:8px;overflow:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+blockquote{margin:0 0 12px;padding:4px 16px;border-left:4px solid var(--accent);color:var(--muted)}
+img{max-width:100%}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.mermaid{background:var(--card);text-align:center}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px;background:var(--card)}details>summary{cursor:pointer;font-weight:600;padding:8px 12px;background:var(--accent-soft);border-radius:8px}details[open]>summary{border-radius:8px 8px 0 0}details>*:not(summary){margin-left:12px;margin-right:12px}details>summary+*{margin-top:10px}
+span[data-status]{display:inline-block;font:700 11px/1.6 inherit;text-transform:uppercase;letter-spacing:.02em;padding:0 5px;border-radius:3px;background:#dfe1e6;color:#42526e;white-space:nowrap}
+span[data-status=purple]{background:#eae6ff;color:#403294}span[data-status=blue]{background:#deebff;color:#0747a6}span[data-status=red]{background:#ffebe6;color:#bf2600}span[data-status=yellow]{background:#fff0b3;color:#172b4d}span[data-status=green]{background:#e3fcef;color:#006644}
+span[data-status][data-subtle]{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+.ref{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--accent-soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.ref.broken{border-style:dashed;color:#b42318}.ref.deleted{text-decoration:line-through;opacity:.7}
+@media print{body{background:#fff}.content{border:0;padding:0}}
+</style></head>
+<body><div class="page"><header><div class="eyebrow">Second Brain</div><h1>Key Milestones and Project Plan</h1></header>
+<div class="content"><h1>Key Milestones and Project Plan</h1>
+<p><strong>Workstream:</strong> Event Collection | <strong>Date:</strong> 2026-12-01 | <strong>Status:</strong> Draft</p>
+<h2>Summary</h2>
+<p>The plan gets the Event Collection MVP into production in the <strong>Web FE release on 2 Feb 2027</strong> (cut-off 29 Jan). The indicative target date is 10 Feb 2027, and the last Web FE slot before it is 9 Feb (cut-off 5 Feb), so two fix slots remain after 2 Feb. That leaves about six weeks for CX Spine end-to-end testing and a Meta CAPI parallel run before the Adobe RT CDP licence ends on <strong>17 Mar 2027</strong>.</p>
+<ul>
+<li>Fixed dates are marked <strong>Fixed</strong>. All other dates are <em>proposed</em>, worked back from the release calendar. They need agreeing with the Event Collection lead and the teams.</li>
+<li>Owners are teams, not individuals.</li>
+<li><strong>MVP (assumed):</strong> Purchase and Identity event tracking on the supermarket website, iOS and Android. Events flow from the event collection tool through APIM and Kafka into Amperity. Meta CAPI parity is also required before 17 Mar.</li>
+<li><strong>Time available:</strong> 1 Dec to 2 Feb is 63 days. About four weeks of that is production release time (7 Jan to 2 Feb), because production is frozen from 23 Nov 2026 to 4 Jan 2027. The fix slots to 9 Feb add another week.</li>
+<li><strong>Release vehicle (assumed):</strong> the event collection changes to the site (data layer, Adobe Launch tag, tool SDK) are front-end changes, so they ship in <strong>Web FE</strong> releases. A <strong>GQL</strong> release is needed only if the front end needs data that the existing GraphQL responses don&#39;t return (see open question 10).</li>
+<li><strong>Release cadence:</strong> Web FE deploys twice a week (cut-off Tue, deploy Thu, or cut-off Fri, deploy Tue). GQL deploys weekly (cut-off Mon, deploy Wed). From 7 Jan to 2 Feb there are 8 Web FE deployments. No iOS, Android or Adobe Launch dates are in the calendar. We assume Launch changes follow the Web FE windows.</li>
+</ul>
+<h2>1. One-page milestone summary</h2>
+<h3>Fixed constraints</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>23 Nov 2026 to 4 Jan 2027</td>
+<td>Christmas freeze. No production deployments. Already in force</td>
+</tr>
+<tr>
+<td>10 Feb 2027</td>
+<td><strong>Indicative MVP target date.</strong> The release that delivers it is Web FE. The last slot on or before it is cut-off 5 Feb, deploys 9 Feb. This plan targets the earlier 2 Feb deployment (cut-off 29 Jan) to keep fix slots</td>
+</tr>
+<tr>
+<td><strong>17 Mar 2027</strong></td>
+<td><strong>Adobe RT CDP licence ends.</strong> Last Web FE slot before it is cut-off 12 Mar, deploys 16 Mar</td>
+</tr>
+<tr>
+<td>22 Mar to 4 Apr 2027</td>
+<td>Easter freeze. The calendar still lists releases on 23 to 25 Mar, so this needs confirming</td>
+</tr>
+</tbody></table>
+<h3>Key milestones</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Date <em>(proposed unless Fixed)</em></th>
+<th>Milestone</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M1</td>
+<td>Tue 8 Dec</td>
+<td>MVP scope, CX Spine needs and owners confirmed. APIM requirements sent to Integrations. Amperity asked how events get in</td>
+<td>Event Collection lead, Programme</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>Fri 11 Dec</td>
+<td>iOS and Android release slots and store review times known. Meta baseline capture started</td>
+<td>App teams, Paid Social</td>
+</tr>
+<tr>
+<td><strong>M3</strong></td>
+<td><strong>Fri 18 Dec</strong></td>
+<td><strong>Tool decision made</strong> (Snowplow vs Rudderstack), contract started. Integrations lead time for APIM confirmed. Web fallback viability known</td>
+<td>Event Collection lead, Integrations</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>Fri 18 Dec</td>
+<td>Adobe SDK audit and supermarket data layer audit complete, including whether any required field needs a GQL or AEM backend change. Canonical schema framework agreed. Order number confirmed on confirmation page</td>
+<td>AEM team, Event Collection team</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>Mon 4 Jan</td>
+<td>Non-production in place: tool dev and test, APIM and Kafka dev and test, first wrapper versions</td>
+<td>Event Collection team, Integrations</td>
+</tr>
+<tr>
+<td><strong>M6</strong></td>
+<td><strong>Mon 11 Jan</strong></td>
+<td><strong>Kafka-first go/no-go.</strong> Production tool setup and credentials</td>
+<td>Event Collection lead, Integrations, Architecture</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>Fri 15 Jan</td>
+<td>Kafka to Amperity route built and tested in test</td>
+<td>Integrations, WS1</td>
+</tr>
+<tr>
+<td>M8</td>
+<td>Tue 19 Jan</td>
+<td>Tool tag and data layer fixes deployed to production in parallel with the Adobe SDK (Web FE cut-off 19 Jan, deploys 21 Jan). Events flow, with no change to customers</td>
+<td>AEM team, Launch owner</td>
+</tr>
+<tr>
+<td>M9</td>
+<td>Fri 22 Jan</td>
+<td>App builds submitted for store review</td>
+<td>App teams</td>
+</tr>
+<tr>
+<td>M10</td>
+<td>Wed 27 Jan</td>
+<td>Load test at peak volume passed. Product exclusion sample order parity test passed. Security and privacy sign-offs</td>
+<td>Integrations, Privacy, Security</td>
+</tr>
+<tr>
+<td><strong>M11</strong></td>
+<td><strong>Fri 29 Jan</strong></td>
+<td><strong>Code complete.</strong> Web FE cut-off 29 Jan</td>
+<td>Dev teams</td>
+</tr>
+<tr>
+<td>M12</td>
+<td>Mon 1 Feb</td>
+<td>Release go/no-go</td>
+<td>Event Collection lead, Programme</td>
+</tr>
+<tr>
+<td><strong>M13</strong></td>
+<td><strong>Tue 2 Feb</strong></td>
+<td><strong>MVP released to production</strong> in the Web FE release (deploys 2 Feb). Fix slots: Web FE 4 Feb and 9 Feb. Indicative target date is 10 Feb</td>
+<td>All</td>
+</tr>
+<tr>
+<td>M14</td>
+<td>Fri 5 Mar</td>
+<td>Cutover decision once parity with the Meta baseline is proven</td>
+<td>Event Collection lead, Paid Social</td>
+</tr>
+<tr>
+<td>M15</td>
+<td>Fri 12 Mar</td>
+<td>Last Web FE cut-off before 17 Mar (deploys 16 Mar). Adobe Web SDK removal in it. App SDK removal already released</td>
+<td>Launch owner, app teams</td>
+</tr>
+<tr>
+<td><strong>M16</strong></td>
+<td><strong>Wed 17 Mar (Fixed)</strong></td>
+<td><strong>RT CDP licence ends. Adobe SDKs and Meta CAPI forwarding stop</strong></td>
+<td>WS1, all</td>
+</tr>
+</tbody></table>
+<h3>Critical path</h3>
+<p>The critical path is the chain of steps where a slip moves the 2 Feb release day for day. Float is my assessment and needs checking with the teams.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>Dates</th>
+<th>Depends on</th>
+<th>Owner</th>
+<th>Float</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Tool decision (Snowplow vs Rudderstack).</strong> Contract started. Security and privacy reviews run in parallel</td>
+<td>1 to 18 Dec (M3)</td>
+<td>Evaluation criteria, event volumes from the Adobe SDK audit</td>
+<td>Event Collection lead, Architecture, Procurement</td>
+<td>None</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Dev and test tool setup:</strong> sources per channel, credentials, canonical schema loaded, tool connected to the dev and test APIM endpoint</td>
+<td>14 Dec to 4 Jan (M5)</td>
+<td>Step 1. Needs a vendor trial or sandbox to start before the contract is signed</td>
+<td>Event Collection team</td>
+<td>None</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Wrapper libraries, first versions:</strong> Java (AEM server-side), Swift, Kotlin, and JavaScript if needed. Typed events from the schema, validation and consent check</td>
+<td>14 Dec to 4 Jan (M5)</td>
+<td>Step 1 (they wrap the chosen tool&#39;s SDK). Step 2 for dev credentials. Canonical schema v1</td>
+<td>Dev teams</td>
+<td>None. Only the schema-generated builders can start before the decision</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Production tool setup:</strong> production sources and credentials, secrets store, schema, access and roles, monitoring. Native Meta CAPI destination configured too if the go/no-go is no-go</td>
+<td>5 to 11 Jan</td>
+<td>Steps 2 and 3. Signed contract. Security approval of credential storage</td>
+<td>Event Collection team, Security</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Kafka-first go/no-go</strong> against the readiness criteria</td>
+<td>Mon 11 Jan (M6)</td>
+<td>Step 4. Status of APIM, Kafka, the Kafka to Meta CAPI route and the Kafka to Amperity route</td>
+<td>Event Collection lead, Integrations, Architecture</td>
+<td>None</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Production APIM endpoint and Kafka live,</strong> and a production test event from the tool reaches Kafka</td>
+<td>By 15 Jan</td>
+<td>Integrations build (parallel track A below). Step 4</td>
+<td>Integrations, Event Collection team</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Web FE release of data layer fixes</strong> (including the order number)</td>
+<td>Cut-off 8 Jan, deploys 12 Jan</td>
+<td>Data layer gaps closed in test. Data layer audit complete on 18 Dec (M4)</td>
+<td>AEM team</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>8</td>
+<td><em>If needed:</em> <strong>GQL or AEM backend change</strong> for any field the front end can&#39;t get today</td>
+<td>GQL cut-off 11 Jan deploys 13 Jan, or cut-off 18 Jan deploys 20 Jan at the latest</td>
+<td>Data layer audit result (M4)</td>
+<td>AEM team, GQL team</td>
+<td>None if needed, otherwise not on the path</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Web FE release of the tool tag in Launch and wrappers,</strong> running in parallel with the Adobe SDK. Check Analytics and Target are unaffected</td>
+<td>Cut-off 19 Jan, deploys 21 Jan (M8)</td>
+<td>Steps 3, 4, 6 and 7 (and 8 if needed). Production consent check agreed with Privacy</td>
+<td>AEM team, Launch owner</td>
+<td>Low. Next slot is 26 Jan, which leaves little time for step 10</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Prove it in production:</strong> load test at peak, alerts and replay, product exclusion parity test on sample orders, security and privacy sign-offs</td>
+<td>22 to 27 Jan (M10)</td>
+<td>Step 9. Parallel tracks A and B</td>
+<td>Integrations, Privacy, Security, Paid Social</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Code complete</strong> (Web FE cut-off)</td>
+<td>Fri 29 Jan (M11)</td>
+<td>Step 10</td>
+<td>Dev teams</td>
+<td>None</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>Release go/no-go,</strong> then <strong>MVP released in the Web FE release</strong></td>
+<td>Mon 1 Feb (M12), Tue 2 Feb (M13)</td>
+<td>Step 11</td>
+<td>Event Collection lead, Programme</td>
+<td>None</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>Fix slots</strong></td>
+<td>Web FE 4 Feb and 9 Feb (last slot before the indicative 10 Feb)</td>
+<td>Step 12</td>
+<td>Dev teams</td>
+<td>This is the only buffer</td>
+</tr>
+</tbody></table>
+<p><strong>Parallel tracks that must join the path</strong> (a slip in any of these stops a step above):</p>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>What</th>
+<th>Needed by</th>
+<th>Joins at</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>APIM endpoint, Kafka topics and dead letter topic: dev and test by 4 Jan, production by 15 Jan</td>
+<td>15 Jan</td>
+<td>Steps 5, 6 and 9</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Kafka to Amperity route (Purchase and Identity events): built and tested</td>
+<td>15 Jan (M7)</td>
+<td>Steps 5 and 10</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Apps: SDK integration and event capture layer, builds submitted to the stores</td>
+<td>22 Jan (M9, placeholder until release dates are known)</td>
+<td>The MVP release. The largest unknown</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Infrastructure design: hosting, network, secrets store, observability, capacity</td>
+<td>18 Dec</td>
+<td>Steps 2 and 4</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Meta baseline captured and exclusion list owner named</td>
+<td>Before the parallel run starts on 2 Feb</td>
+<td>The post-release parallel run</td>
+</tr>
+</tbody></table>
+<p><strong>After release:</strong> CX Spine E2E and the Meta parallel run (2 Feb to 5 Mar), then the cutover decision (5 Mar, M14), then Adobe Web SDK removal in the Web FE release with cut-off 12 Mar, deploying 16 Mar (M15), and the licence ending on 17 Mar (M16).</p>
+<h2>2. Golden path plan</h2>
+<p>Each stage lists what must happen for the next stage to start. Durations are proposed and need checking against team capacity.</p>
+<h3>Stage 1: Mobilise and decide (1 to 18 Dec)</h3>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Dates</th>
+<th>Owner</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Confirm MVP scope, definition of CX Spine and what its E2E needs</td>
+<td>1 to 8 Dec</td>
+<td>Programme, Event Collection lead</td>
+<td>Scope agreed (M1)</td>
+</tr>
+<tr>
+<td>Send APIM requirements: canonical envelope, authentication, throughput for peak, validation point. Ask for a lead time and a named owner. Ask whether the tool can write to Kafka directly</td>
+<td>1 to 8 Dec</td>
+<td>Event Collection lead, Integrations</td>
+<td>Lead time (M1, M3)</td>
+</tr>
+<tr>
+<td>Ask Amperity how Kafka events get in. Ask for real-time product features to be enabled. Confirm licence, cost and lead time</td>
+<td>1 to 11 Dec</td>
+<td>WS1, Amperity</td>
+<td>Kafka to Amperity route chosen</td>
+</tr>
+<tr>
+<td>Adobe SDK audit: every event, channel and consumer</td>
+<td>1 to 18 Dec</td>
+<td>Event Collection team</td>
+<td>Event inventory (M4)</td>
+</tr>
+<tr>
+<td>Supermarket data layer audit and order number check</td>
+<td>1 to 18 Dec</td>
+<td>AEM team</td>
+<td>Gaps list, including any field that needs a GQL or AEM backend change (M4)</td>
+</tr>
+<tr>
+<td>Canonical schema framework, including Purchase and Identity events</td>
+<td>1 to 18 Dec</td>
+<td>Event Collection team</td>
+<td>Schema v1 (M4)</td>
+</tr>
+<tr>
+<td>Tool selection: agree criteria, vendor demos, PoC if close, commercials. Procurement, security and privacy reviews in parallel</td>
+<td>1 to 18 Dec</td>
+<td>Event Collection lead, Architecture, Procurement</td>
+<td>Decision (M3)</td>
+</tr>
+<tr>
+<td>Book app release slots. Confirm store review time</td>
+<td>1 to 11 Dec</td>
+<td>iOS and Android teams</td>
+<td>Slots (M2)</td>
+</tr>
+<tr>
+<td>Start Meta baseline capture. Name the exclusion list owner</td>
+<td>1 to 11 Dec</td>
+<td>Paid Social, Privacy</td>
+<td>Baseline plan (M2)</td>
+</tr>
+<tr>
+<td>Test the Amperity SDK web fallback in a non-production Launch property</td>
+<td>7 to 18 Dec</td>
+<td>Launch owner, WS1</td>
+<td>Fallback viability known (M3)</td>
+</tr>
+<tr>
+<td>Infrastructure design: hosting, network, secrets, observability, capacity</td>
+<td>1 to 18 Dec</td>
+<td>Infrastructure Architect</td>
+<td>Infrastructure design</td>
+</tr>
+</tbody></table>
+<p><strong>Gate G1, 18 Dec:</strong> tool decided, APIM lead time known, route to Amperity chosen. If not, invoke the fallbacks in section 3.</p>
+<h3>Stage 2: Build non-production over the freeze (14 Dec to 4 Jan)</h3>
+<p>Production is frozen, but non-production environments can be built. Christmas leave and capacity over this period are <strong>TBC</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Dates</th>
+<th>Owner</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tool setup in dev and test: sources, credentials, schema loaded</td>
+<td>14 Dec to 4 Jan</td>
+<td>Event Collection team</td>
+<td>Environments live (M5)</td>
+</tr>
+<tr>
+<td>APIM endpoint and Kafka topics (including dead letter topic) in dev and test</td>
+<td>14 Dec to 4 Jan</td>
+<td>Integrations</td>
+<td>Test events reach Kafka (M5)</td>
+</tr>
+<tr>
+<td>Wrapper libraries first versions (Java, JavaScript if needed, Swift, Kotlin)</td>
+<td>14 Dec to 4 Jan</td>
+<td>Dev teams</td>
+<td>Wrappers v1 (M5)</td>
+</tr>
+<tr>
+<td>Data layer Phase 1 gaps closed in test, including order number</td>
+<td>14 Dec to 4 Jan</td>
+<td>AEM team</td>
+<td>Ready for production release</td>
+</tr>
+<tr>
+<td>App event capture layer and SDK integration in feature branches</td>
+<td>14 Dec to 4 Jan</td>
+<td>App teams</td>
+<td>Builds in progress</td>
+</tr>
+</tbody></table>
+<h3>Stage 3: Integrate and go live in parallel (5 to 22 Jan)</h3>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Dates</th>
+<th>Owner</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kafka-first go/no-go against the readiness criteria</td>
+<td>11 Jan</td>
+<td>Event Collection lead, Integrations, Architecture</td>
+<td>Route decided (M6)</td>
+</tr>
+<tr>
+<td>Production tool setup and credentials. Secrets in the secrets store</td>
+<td>5 to 11 Jan</td>
+<td>Event Collection team, Security</td>
+<td>Production ready</td>
+</tr>
+<tr>
+<td>APIM and Kafka in production</td>
+<td>by 15 Jan</td>
+<td>Integrations</td>
+<td>Endpoint live</td>
+</tr>
+<tr>
+<td>Kafka to Amperity route built and tested</td>
+<td>5 to 15 Jan</td>
+<td>Integrations, WS1</td>
+<td>Route tested (M7)</td>
+</tr>
+<tr>
+<td><em>If needed:</em> GQL or AEM backend change for missing fields (for example order number, merchandise hierarchy, user IDs). GQL cut-off 11 Jan deploys 13 Jan, or cut-off 18 Jan deploys 20 Jan at the latest, so the 21 Jan Web FE release can use it</td>
+<td>11 to 20 Jan</td>
+<td>AEM team, GQL team</td>
+<td>Backend data available</td>
+</tr>
+<tr>
+<td>Web FE release of data layer fixes (cut-off 8 Jan, deploys 12 Jan)</td>
+<td>8 to 12 Jan</td>
+<td>AEM team</td>
+<td>Data layer in production</td>
+</tr>
+<tr>
+<td>Web FE release of tool tag in Launch, parallel with the Adobe SDK (cut-off 19 Jan, deploys 21 Jan). Check Analytics and Target unaffected</td>
+<td>19 to 21 Jan</td>
+<td>AEM team, Launch owner</td>
+<td>Live in parallel (M8)</td>
+</tr>
+<tr>
+<td>Submit app builds to the stores</td>
+<td>by 22 Jan</td>
+<td>App teams</td>
+<td>Submitted (M9)</td>
+</tr>
+</tbody></table>
+<h3>Stage 4: Prove and release (22 Jan to 2 Feb)</h3>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Dates</th>
+<th>Owner</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Load test at peak volume. Alerts and replay tested</td>
+<td>22 to 27 Jan</td>
+<td>Integrations</td>
+<td>Test passed (M10)</td>
+</tr>
+<tr>
+<td>Sample order parity test on product exclusions</td>
+<td>22 to 27 Jan</td>
+<td>Privacy, Paid Social</td>
+<td>Parity passed (M10)</td>
+</tr>
+<tr>
+<td>Security and privacy sign-offs</td>
+<td>by 27 Jan</td>
+<td>Security, Privacy</td>
+<td>Approved (M10)</td>
+</tr>
+<tr>
+<td>Code complete: Web FE cut-off 29 Jan</td>
+<td>29 Jan</td>
+<td>Dev teams</td>
+<td>Code complete (M11)</td>
+</tr>
+<tr>
+<td>Release go/no-go</td>
+<td>1 Feb</td>
+<td>Event Collection lead, Programme</td>
+<td>Decision (M12)</td>
+</tr>
+<tr>
+<td><strong>MVP released</strong> (Web FE deploys 2 Feb)</td>
+<td><strong>2 Feb</strong></td>
+<td>All</td>
+<td><strong>MVP live (M13)</strong></td>
+</tr>
+<tr>
+<td>Fix slots: Web FE 4 Feb (cut-off 2 Feb) and 9 Feb (cut-off 5 Feb). 9 Feb is the last slot before the indicative 10 Feb date</td>
+<td>2 to 9 Feb</td>
+<td>Dev teams</td>
+<td>Buffer</td>
+</tr>
+</tbody></table>
+<h3>Stage 5: Test, cut over and decommission (2 Feb to 17 Mar)</h3>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>Dates</th>
+<th>Owner</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CX Spine E2E testing</td>
+<td>2 Feb to 5 Mar</td>
+<td>Test team</td>
+<td>E2E results</td>
+</tr>
+<tr>
+<td>Meta parallel run against the baseline (length TBC)</td>
+<td>2 Feb to 5 Mar</td>
+<td>Paid Social, Event Collection team</td>
+<td>Parity report</td>
+</tr>
+<tr>
+<td>Cutover decision</td>
+<td>5 Mar</td>
+<td>Event Collection lead, Paid Social</td>
+<td>Decision (M14)</td>
+</tr>
+<tr>
+<td>Remove Adobe SDKs: apps in an app release, web in Launch (Web FE cut-off 12 Mar, deploys 16 Mar). Check each Launch rule so Analytics and Target stay</td>
+<td>by 16 Mar</td>
+<td>App teams, Launch owner</td>
+<td>SDKs removed (M15)</td>
+</tr>
+<tr>
+<td>RT CDP licence ends</td>
+<td>17 Mar</td>
+<td>WS1</td>
+<td>Decommissioned (M16)</td>
+</tr>
+</tbody></table>
+<h2>3. Fallback triggers</h2>
+<p>If a gate is missed, use the matching fallback, in this order.</p>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>If missed</th>
+<th>Fallback</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>G1, 18 Dec: no tool decision</td>
+<td>Tool setup and wrappers can&#39;t start</td>
+<td>Web first, using the Amperity Event Streams SDK from Launch. Apps follow later</td>
+</tr>
+<tr>
+<td>G1, 18 Dec: no APIM lead time</td>
+<td>Kafka-first at risk</td>
+<td>Use the tool&#39;s native Meta CAPI destination for the MVP, or the web-first Amperity SDK route</td>
+</tr>
+<tr>
+<td>M6, 11 Jan: Kafka readiness criteria not met</td>
+<td>Kafka-first no-go</td>
+<td>Use the tool&#39;s native Meta CAPI destination. Decide the route to Amperity separately</td>
+</tr>
+<tr>
+<td>M7, 15 Jan: no Kafka to Amperity route</td>
+<td>MVP data can&#39;t reach Amperity</td>
+<td>Web-first Amperity SDK route for web. Use the existing Snowflake purchase and identity data, with a 24-hour delay</td>
+</tr>
+<tr>
+<td>M9, 22 Jan: no app slot or builds not submitted</td>
+<td>Apps miss the MVP release</td>
+<td>Release web first, apps in a later release before 17 Mar</td>
+</tr>
+<tr>
+<td>M11, 29 Jan: code not complete</td>
+<td>2 Feb release at risk (fix slots to 9 Feb remain)</td>
+<td>Limit MVP events to the minimum. Defer exclusion improvements and wrapper generation</td>
+</tr>
+<tr>
+<td>Nothing lands</td>
+<td></td>
+<td>Amperity daily batch for purchases only (last resort)</td>
+</tr>
+</tbody></table>
+<h2>4. Risks to the plan</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Time squeeze.</strong> The freeze leaves about 4 weeks of production release time before the 2 Feb release. The two fix slots (4 and 9 Feb) are the only buffer, and 9 Feb is the last Web FE slot before the indicative 10 Feb date</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Shared post-release window.</strong> The Meta parallel run and CX Spine E2E share about 6 weeks after the 2 Feb release. The length of a valid parallel run is TBC. If it needs most of those weeks, any slip in the release shortens it directly</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>No Amperity route.</strong> No Kafka to Amperity route is documented today. M7 depends on a decision with Amperity in December</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Holiday capacity.</strong> Capacity over the Christmas period is not confirmed</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>App release unknowns.</strong> App release dates and store review time are unknown (M2)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Easter freeze.</strong> The overlap with the release calendar needs confirming</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Backend dependency.</strong> If the site needs data from GQL or AEM backend that it doesn&#39;t have today, that release must go first. GQL has one slot a week, and the data layer audit (M4) decides this by 18 Dec</td>
+</tr>
+</tbody></table>
+<h2>5. Open questions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Do Adobe Launch changes follow the Web FE release windows?</td>
+<td>Launch owner</td>
+</tr>
+<tr>
+<td>2</td>
+<td>What are the iOS and Android release dates and store review time?</td>
+<td>App teams</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Who owns the tool decision, and is 18 Dec achievable?</td>
+<td>Event Collection lead</td>
+</tr>
+<tr>
+<td>4</td>
+<td>What is Integrations&#39; lead time for APIM and Kafka topics?</td>
+<td>Integrations</td>
+</tr>
+<tr>
+<td>5</td>
+<td>How do Purchase and Identity events get from Kafka into Amperity?</td>
+<td>WS1, Amperity</td>
+</tr>
+<tr>
+<td>6</td>
+<td>What does CX Spine E2E need from event collection?</td>
+<td>Programme</td>
+</tr>
+<tr>
+<td>7</td>
+<td>How long must the Meta parallel run be?</td>
+<td>Paid Social</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Is there team capacity over 23 Dec to 4 Jan?</td>
+<td>Dev leads</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Which Easter freeze dates apply?</td>
+<td>Programme</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Does the MVP need a GQL or AEM backend change, or is it a Web FE release only? Which release vehicle do the dev leads expect for the data layer, Launch tag and any server-side tracking?</td>
+<td>AEM team, Dev leads</td>
+</tr>
+</tbody></table>
+</div></div>
+
+</body></html>

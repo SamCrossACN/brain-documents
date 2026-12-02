@@ -1,0 +1,342 @@
+{
+  "_help": "Extra information about each task file (title, purpose, dependencies and open questions are read straight from the markdown). type: capability (builds a pipe or platform, not the use case) | use_case (owns the data, filtering and cutover for one use case) | discovery | decision | decommission. components = component ids the task touches. Task ids are wsN-tM, matching the file names.",
+  "workstreams": {
+    "1": {
+      "name": "CDP Consolidation",
+      "short": "WS1",
+      "file": "Notes/Workstreams/CDP Consolidation/Workstream Overview.md",
+      "folder": "Notes/Workstreams/CDP Consolidation",
+      "colour": "#1f5fa8"
+    },
+    "2": {
+      "name": "CEP Uplift",
+      "short": "WS2",
+      "file": "Notes/Workstreams/CEP Uplift/Workstream Overview.md",
+      "folder": "Notes/Workstreams/CEP Uplift",
+      "colour": "#0f7b6c"
+    },
+    "3": {
+      "name": "Event Collection",
+      "short": "WS3",
+      "file": "Notes/Workstreams/Event Collection/Workstream Overview.md",
+      "folder": "Notes/Workstreams/Event Collection",
+      "colour": "#8a4fb3"
+    },
+    "4": {
+      "name": "Offer Management",
+      "short": "WS4",
+      "file": "Notes/Workstreams/Offer Management/Workstream Overview.md",
+      "folder": "Notes/Workstreams/Offer Management",
+      "colour": "#b45f06"
+    },
+    "5": {
+      "name": "Data Uplift",
+      "short": "WS5",
+      "file": "Notes/Workstreams/Data Uplift/Workstream Overview.md",
+      "folder": "Notes/Workstreams/Data Uplift",
+      "colour": "#5b6b7a"
+    }
+  },
+  "tasks": {
+    "ws1-t1": {
+      "type": "capability",
+      "components": [
+        "amperity",
+        "edp"
+      ]
+    },
+    "ws1-t2": {
+      "type": "capability",
+      "components": [
+        "edp",
+        "amperity",
+        "cdh"
+      ]
+    },
+    "ws1-t3": {
+      "type": "use_case",
+      "components": [
+        "ci_spoke",
+        "edp",
+        "amperity",
+        "resp_import",
+        "resp_pet",
+        "target",
+        "hcl"
+      ]
+    },
+    "ws1-t4": {
+      "type": "capability",
+      "components": [
+        "amperity",
+        "target"
+      ]
+    },
+    "ws1-t5": {
+      "type": "capability",
+      "components": [
+        "amperity",
+        "resp_import",
+        "resp_pet",
+        "resp_stage"
+      ]
+    },
+    "ws1-t6": {
+      "type": "use_case",
+      "components": [
+        "peak_ai",
+        "edp",
+        "cdh",
+        "amperity",
+        "target"
+      ]
+    },
+    "ws1-t7": {
+      "type": "use_case",
+      "components": [
+        "amperity",
+        "audience_api",
+        "rtcdp",
+        "target",
+        "web_supermarket",
+        "coles_id"
+      ]
+    },
+    "ws1-t8": {
+      "type": "use_case",
+      "components": [
+        "meta",
+        "adobe_sdk",
+        "meta_pixel",
+        "event_tool",
+        "amperity",
+        "digital_receipts",
+        "kafka"
+      ]
+    },
+    "ws1-t9": {
+      "type": "discovery",
+      "components": [
+        "rtcdp",
+        "target",
+        "resp_import"
+      ]
+    },
+    "ws1-t10": {
+      "type": "use_case",
+      "components": [
+        "rtcdp",
+        "edp",
+        "amperity"
+      ]
+    },
+    "ws3-t1": {
+      "type": "discovery",
+      "components": [
+        "adobe_sdk",
+        "web_supermarket",
+        "web_liquorland",
+        "mobile_app"
+      ]
+    },
+    "ws3-t2": {
+      "type": "decision",
+      "components": [
+        "event_tool"
+      ]
+    },
+    "ws3-t3": {
+      "type": "capability",
+      "components": [
+        "event_tool",
+        "kafka"
+      ]
+    },
+    "ws3-t4": {
+      "type": "discovery",
+      "components": [
+        "web_supermarket"
+      ]
+    },
+    "ws3-t5": {
+      "type": "capability",
+      "components": [
+        "web_liquorland"
+      ]
+    },
+    "ws3-t6": {
+      "type": "capability",
+      "components": [
+        "event_tool"
+      ]
+    },
+    "ws3-t7": {
+      "type": "capability",
+      "components": [
+        "event_tool",
+        "web_supermarket",
+        "web_liquorland",
+        "mobile_app"
+      ]
+    },
+    "ws3-t8": {
+      "type": "capability",
+      "components": [
+        "web_supermarket",
+        "event_tool"
+      ]
+    },
+    "ws3-t9": {
+      "type": "capability",
+      "components": [
+        "web_liquorland",
+        "event_tool"
+      ]
+    },
+    "ws3-t10": {
+      "type": "capability",
+      "components": [
+        "mobile_app",
+        "event_tool"
+      ]
+    },
+    "ws3-t11": {
+      "type": "capability",
+      "components": [
+        "mobile_app",
+        "event_tool"
+      ]
+    },
+    "ws3-t12": {
+      "type": "capability",
+      "components": [
+        "apim",
+        "event_tool",
+        "kafka"
+      ]
+    },
+    "ws3-t13": {
+      "type": "capability",
+      "components": [
+        "kafka"
+      ]
+    },
+    "ws3-t14": {
+      "type": "capability",
+      "components": [
+        "kafka",
+        "edp"
+      ]
+    },
+    "ws3-t15": {
+      "type": "capability",
+      "components": [
+        "kafka",
+        "braze"
+      ]
+    },
+    "ws3-t16": {
+      "type": "discovery",
+      "components": [
+        "coles_id",
+        "digital_receipts",
+        "kafka"
+      ]
+    },
+    "ws3-t17": {
+      "type": "capability",
+      "components": [
+        "coles_id",
+        "kafka"
+      ]
+    },
+    "ws3-t18": {
+      "type": "capability",
+      "components": [
+        "digital_receipts",
+        "kafka"
+      ]
+    },
+    "ws3-t19": {
+      "type": "decision",
+      "components": [
+        "kafka",
+        "apim",
+        "event_tool",
+        "meta"
+      ]
+    },
+    "ws3-t20": {
+      "type": "use_case",
+      "phase": 1,
+      "components": [
+        "meta",
+        "event_tool",
+        "web_supermarket",
+        "mobile_app",
+        "meta_pixel"
+      ]
+    },
+    "ws3-t21": {
+      "type": "use_case",
+      "phase": 2,
+      "components": [
+        "event_tool",
+        "braze",
+        "web_supermarket",
+        "web_liquorland",
+        "mobile_app",
+        "kafka"
+      ]
+    },
+    "ws3-t22": {
+      "type": "use_case",
+      "phase": 3,
+      "components": [
+        "braze",
+        "eagle_eye",
+        "coles_id",
+        "digital_receipts",
+        "event_tool"
+      ]
+    },
+    "ws3-t23": {
+      "type": "decommission",
+      "components": [
+        "adobe_sdk",
+        "web_supermarket",
+        "web_liquorland",
+        "mobile_app"
+      ]
+    }
+  },
+  "workstream_components": {
+    "2": [
+      "braze",
+      "resp_stage",
+      "resp_import",
+      "resp_pet",
+      "resp_orphans",
+      "amperity",
+      "kafka"
+    ],
+    "4": [
+      "eagle_eye",
+      "offer_exec",
+      "manual_offers",
+      "hcl",
+      "amperity",
+      "braze",
+      "target"
+    ],
+    "5": [
+      "edp",
+      "cdh",
+      "ci_spoke",
+      "amperity",
+      "peak_ai",
+      "flybuys",
+      "resp_orphans"
+    ]
+  }
+}

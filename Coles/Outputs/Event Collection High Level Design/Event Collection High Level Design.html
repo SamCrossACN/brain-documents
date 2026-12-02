@@ -1,0 +1,3031 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High Level Design: Event Collection (Workstream 3)</title><style>
+:root{--ink:#1f2933;--muted:#52606d;--line:#d9e2ec;--bg:#f7f9fb;--card:#fff;--accent:#1f5fa8;--accent-soft:#e6eef8}
+@media (prefers-color-scheme:dark){:root{--ink:#e4e7eb;--muted:#9aa5b1;--line:#3e4c59;--bg:#14181d;--card:#1c222a;--accent:#6aa9ee;--accent-soft:#1e2d42}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:15px}
+.page{max-width:1000px;margin:0 auto;padding:40px 32px 64px}
+header{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:24px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--accent);font-weight:600}
+.content{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 32px 24px}
+h1{font-size:28px;margin:6px 0 0;line-height:1.25}
+.content h1{display:none}
+h2{font-size:21px;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 8px}
+h4{font-size:13px;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:24px}li{margin-bottom:4px}
+a{color:var(--accent)}
+code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--accent-soft);padding:14px;border-radius:8px;overflow:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+blockquote{margin:0 0 12px;padding:4px 16px;border-left:4px solid var(--accent);color:var(--muted)}
+img{max-width:100%}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.mermaid{background:var(--card);text-align:center}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px;background:var(--card)}details>summary{cursor:pointer;font-weight:600;padding:8px 12px;background:var(--accent-soft);border-radius:8px}details[open]>summary{border-radius:8px 8px 0 0}details>*:not(summary){margin-left:12px;margin-right:12px}details>summary+*{margin-top:10px}
+span[data-status]{display:inline-block;font:700 11px/1.6 inherit;text-transform:uppercase;letter-spacing:.02em;padding:0 5px;border-radius:3px;background:#dfe1e6;color:#42526e;white-space:nowrap}
+span[data-status=purple]{background:#eae6ff;color:#403294}span[data-status=blue]{background:#deebff;color:#0747a6}span[data-status=red]{background:#ffebe6;color:#bf2600}span[data-status=yellow]{background:#fff0b3;color:#172b4d}span[data-status=green]{background:#e3fcef;color:#006644}
+span[data-status][data-subtle]{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+.ref{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--accent-soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.ref.broken{border-style:dashed;color:#b42318}.ref.deleted{text-decoration:line-through;opacity:.7}
+@media print{body{background:#fff}.content{border:0;padding:0}}
+</style></head>
+<body><div class="page"><header><div class="eyebrow">Second Brain</div><h1>High Level Design: Event Collection (Workstream 3)</h1></header>
+<div class="content"><h1>High Level Design: Event Collection (Workstream 3)</h1>
+<table>
+<thead>
+<tr>
+<th><strong>Initiative Context</strong></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Project/Program</td>
+<td>Coles MarTech Stack Modernisation, Workstream 3 (WS3) Event Collection</td>
+</tr>
+<tr>
+<td>Supplier</td>
+<td>New: event collection tool vendor (Snowplow or Rudderstack, decision pending). Existing: Amperity, Braze, Meta, Snowflake, Adobe (Web SDK, Mobile SDK and RT CDP are being removed). Supplier governance level TBC</td>
+</tr>
+<tr>
+<td><strong>Business &amp; Technology Impact</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Domain(s)*</td>
+<td>TBC. Customer and marketing technology. Also touches digital channels (AEM, Sitecore, iOS, Android), integration (APIM, Kafka), identity (Coles ID), data (Snowflake EDP) and paid media</td>
+</tr>
+<tr>
+<td>Service Capability Impact</td>
+<td>TBC against the Group Service Framework. Candidate areas: customer behaviour data collection, customer data and identity, marketing activation, paid media measurement</td>
+</tr>
+<tr>
+<td>IT Platform &amp; Coles App ID</td>
+<td>TBC. LeanIX entries needed for the new event collection tool, the APIM event endpoint and the new Kafka topics</td>
+</tr>
+<tr>
+<td><strong>Strategic &amp; Architecture Alignment</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Alignment to 10 Commandments &amp; Architecture Guardrails*</td>
+<td><strong>TBC</strong> Not yet assessed by Architecture. Design follows the Kafka-first principle and the Snowflake EDP system of record. Deviations are listed in Solution Principles</td>
+</tr>
+<tr>
+<td>Target Blueprint Alignment*</td>
+<td><strong>NEW TECH</strong> The event collection tool is a new platform. Blueprint link TBC</td>
+</tr>
+<tr>
+<td><strong>Risk, Security &amp; Regulatory Impact</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td><strong>TBC</strong> Events carry identifiers (Coles ID, Flybuys ID, anonymous ID, hashed email and phone) so at least INTERNAL USE with PI handling. Level to be set with Privacy</td>
+</tr>
+<tr>
+<td>Risk</td>
+<td>Residual operational risk if deployed: the pipeline sits on the path for Meta conversion tracking and for abandoned cart and browse journeys. Silent event loss, duplicate events, restricted products reaching Meta, and removing Adobe Analytics or Target by mistake. See Risks. Risk Team involvement TBC</td>
+</tr>
+<tr>
+<td>Recovery Order</td>
+<td><strong>TBC</strong> Milestone TBC with the contact in the template. The solution is not customer-facing, but Meta tracking and Braze journeys stop if it&#39;s down</td>
+</tr>
+<tr>
+<td>SOCI</td>
+<td><strong>TBC</strong> Not assessed. Primary function is data collection and marketing activation, not ordering or payment, which suggests NO</td>
+</tr>
+<tr>
+<td>CKT / Essential 8</td>
+<td><strong>TBC</strong></td>
+</tr>
+<tr>
+<td>Customer Data</td>
+<td><strong>YES</strong> The solution captures, processes and stores customer data. Entry in FY26 Customer Data Applications TBC</td>
+</tr>
+<tr>
+<td>Cyber Assessment</td>
+<td><strong>NO</strong> Not yet done. Security review of the tool is a Task 2 gate</td>
+</tr>
+<tr>
+<td><strong>Governance &amp; Traceability</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Document Type</td>
+<td><strong>HLD</strong></td>
+</tr>
+<tr>
+<td>Tech Debt</td>
+<td><strong>YES</strong> See Tech Debt below (TD-01 to TD-08). Registry IDs TBC</td>
+</tr>
+</tbody></table>
+<h1>Initiative Background</h1>
+<p>Coles collects customer behaviour events (browse, cart, purchase) with the Adobe Web SDK and Adobe Mobile SDK. These are part of the Adobe RT CDP licence, which ends on <strong>March 17, 2027</strong>. The SDKs carry at most 10 configured events, used mainly for abandoned cart and abandoned browse journeys, and the Web SDK forwards conversion events to the Meta Conversions API (CAPI) through Adobe Edge Network. Coles Plus Transformation needs timely, behaviour-triggered offers and journeys that the current set-up can&#39;t support.</p>
+<p>WS3 replaces this with a new event collection tool feeding a Kafka-first platform: external events go tool, then APIM, then Kafka. Internal Coles events (Coles ID, digital receipts) go straight to Kafka. Kafka fans out to Snowflake EDP, Braze, Meta CAPI and Amperity. The Adobe SDKs and their forwarding are then removed.</p>
+<p><strong>Key dates</strong></p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Milestone</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Feb 10, 2027</td>
+<td>MVP release to production, so CX Spine end-to-end testing and the Meta CAPI parallel run can use it</td>
+</tr>
+<tr>
+<td>Feb 10 to Mar 17, 2027</td>
+<td>CX Spine E2E testing, Meta CAPI parallel run, cutover and decommission checklist</td>
+</tr>
+<tr>
+<td>Mar 17, 2027</td>
+<td>Adobe RT CDP licence ends. Web SDK, Mobile SDK and Meta CAPI forwarding stop</td>
+</tr>
+</tbody></table>
+<p><strong>MVP definition (proposed)</strong>: Purchase and Identity event tracking on the supermarket website, iOS app and Android app, flowing from the event collection tool, through APIM and Kafka, into Amperity. Meta CAPI parity is also needed before March 17. &quot;CX Spine&quot; is not defined in the source notes. This HLD treats it as the end-to-end customer experience flow the MVP feeds (to confirm).</p>
+<p><strong>Delivery phases</strong></p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Use case</th>
+<th>Channels</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 (MVP)</td>
+<td>Meta CAPI replacement, Purchase and Identity events</td>
+<td>Supermarket website, iOS, Android</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Abandoned cart and abandoned browse</td>
+<td>Adds Liquorland website</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Loyalty journey events (use case to be defined)</td>
+<td>All four channels</td>
+</tr>
+</tbody></table>
+<h2>Assumptions</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Assumption</th>
+<th>Validated by</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A-01</td>
+<td>The supermarket data layer is complete and available by the end of the design phase</td>
+<td>AEM team</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-02</td>
+<td>Integrations provides Kafka topics and the APIM endpoint on schedule</td>
+<td>Integrations</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-03</td>
+<td>AEM, iOS and Android teams have capacity during the design phase</td>
+<td>Dev leads</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-04</td>
+<td>Coles has a Meta Business Account with the permissions needed for CAPI</td>
+<td>Paid Social</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-05</td>
+<td>No major changes to the supermarket website or app architecture during implementation</td>
+<td>Dev leads</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-06</td>
+<td>Meta&#39;s deduplication window is 48 hours</td>
+<td>Meta account team</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-07</td>
+<td>Option 1 (client, tool, Kafka, Meta CAPI) is the target route and option 2 (tool native destination) is the interim</td>
+<td>Event Collection lead, Integrations, Architecture</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-08</td>
+<td>Flows marked inferred in the integration register (Kafka to Meta CAPI, tool to Meta, supermarket site to pixel) are correct</td>
+<td>Event Collection lead</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-09</td>
+<td>Adobe Analytics and Target are not affected by the data layer changes</td>
+<td>AEM team, Launch owner</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-10</td>
+<td>The Adobe Web SDK is not on the Liquorland website today</td>
+<td>Launch and GTM owners</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-11</td>
+<td>Anonymous events can&#39;t be matched to a Braze user, so abandoned browse is limited to signed-in customers unless Braze holds anonymous users</td>
+<td>WS2</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-12</td>
+<td>A 24-hour digital receipt delay stays inside Meta&#39;s dedup window and the 7-day rejection limit</td>
+<td>Meta account team</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-13</td>
+<td>Events can reach Amperity from Kafka, most likely through a consumer calling Amperity&#39;s Real-time API <em>(inferred)</em></td>
+<td>Amperity, Integrations</td>
+<td>Unvalidated</td>
+</tr>
+<tr>
+<td>A-14</td>
+<td>MVP is Phase 1, narrowed to Purchase and Identity events</td>
+<td>Event Collection lead</td>
+<td>Unvalidated</td>
+</tr>
+</tbody></table>
+<h2>Scope</h2>
+<h3>In Scope</h3>
+<ul>
+<li>Select, procure and set up the event collection tool, including hosting and environments</li>
+<li>Capture events from the supermarket website, Liquorland website, iOS app and Android app</li>
+<li>Supermarket data layer changes, Liquorland data layer build, and the iOS and Android event capture layer</li>
+<li>Canonical event schema, governance repo and code generation</li>
+<li>Wrapper libraries (Java, Swift, Kotlin, and a JavaScript wrapper if needed)</li>
+<li>APIM event endpoint, Kafka topics, schema validation, dead letter topic and replay</li>
+<li>Kafka integrations to Snowflake EDP, Braze, Meta CAPI and Amperity</li>
+<li>Internal producers to Kafka (Coles ID, digital receipts, others TBC)</li>
+<li>Replace the Meta CAPI feed, including the product exclusion filter</li>
+<li>Infrastructure for all of the above: hosting, environments, secrets, network and access, observability, CI/CD and packaging, capacity, backup and recovery</li>
+<li>Decommission the Adobe Web SDK, Mobile SDK and Edge Network forwarding</li>
+</ul>
+<h3>Out of Scope</h3>
+<table>
+<thead>
+<tr>
+<th>Scope Exclusion</th>
+<th>Rationale</th>
+<th>Decision Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Adobe Analytics and Adobe Target on the supermarket website</td>
+<td>Run on legacy at.js snippets in the same Launch property. Unchanged. Must not be removed by mistake</td>
+<td>AEM team, Launch owner</td>
+</tr>
+<tr>
+<td>Liquorland analytics and personalisation</td>
+<td>Unchanged</td>
+<td>TBC</td>
+</tr>
+<tr>
+<td>Adobe Launch itself and the Meta pixel</td>
+<td>Stay in place. Launch gets configuration changes only</td>
+<td>Launch owner, Paid Social</td>
+</tr>
+<tr>
+<td>RT CDP decommission and rehoming of other RT CDP logic (registered not shopped, holdout and strata)</td>
+<td>Owned by WS1. Dependency only</td>
+<td>WS1</td>
+</tr>
+<tr>
+<td>Braze journeys, content and campaigns</td>
+<td>Owned by WS2</td>
+<td>WS2</td>
+</tr>
+<tr>
+<td>Offer logic and redemption tracking</td>
+<td>Owned by WS4</td>
+<td>WS4</td>
+</tr>
+<tr>
+<td>Data models, attributes and reporting built on EDP events</td>
+<td>Owned by WS5</td>
+<td>WS5</td>
+</tr>
+<tr>
+<td>Meta CAPI route design, baseline and cutover criteria</td>
+<td>Decided in WS1 Task 8. WS3 delivers the route components</td>
+<td>WS1</td>
+</tr>
+<tr>
+<td>Google and TikTok server-side tracking, Meta Conversions Lift Testing, historical backfill, Meta Catalog and Collection Ads</td>
+<td>Out of scope in the Meta CAPI BRD</td>
+<td>Paid Social</td>
+</tr>
+<tr>
+<td>Amperity in-store purchase feed to Meta and Amperity audiences to Meta</td>
+<td>Unchanged, unaffected by the Web SDK shutdown</td>
+<td>WS1</td>
+</tr>
+</tbody></table>
+<h3>Key Stakeholders</h3>
+<p>Only one person is named in the source notes. All other names are TBC.</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Who</th>
+<th>Team</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Business / Product</td>
+<td>TBC</td>
+<td></td>
+<td>Business Sponsor</td>
+</tr>
+<tr>
+<td>Business / Product</td>
+<td>TBC</td>
+<td>Paid Social</td>
+<td>Meta CAPI owner</td>
+</tr>
+<tr>
+<td>Project Team</td>
+<td>TBC</td>
+<td>Event Collection team</td>
+<td>Workstream lead. Decides internal sources, signs off tool selection and contingency</td>
+</tr>
+<tr>
+<td>Project Team</td>
+<td>TBC</td>
+<td></td>
+<td>Business Analyst</td>
+</tr>
+<tr>
+<td>Technology &amp; Engineering</td>
+<td>Luke Higgins</td>
+<td>Accenture, Enterprise Architecture</td>
+<td>Lead Enterprise Architect</td>
+</tr>
+<tr>
+<td>Technology &amp; Engineering</td>
+<td>TBC</td>
+<td>Tech Architecture</td>
+<td>Solution Architect</td>
+</tr>
+<tr>
+<td>Technology &amp; Engineering</td>
+<td>TBC</td>
+<td>Tech Architecture</td>
+<td>Infrastructure Architect</td>
+</tr>
+<tr>
+<td>Technology &amp; Engineering</td>
+<td>TBC</td>
+<td>Integrations / API Management</td>
+<td>APIM and Kafka owner</td>
+</tr>
+<tr>
+<td>Technology &amp; Engineering</td>
+<td>TBC</td>
+<td>AEM development, Adobe Launch owner</td>
+<td>Supermarket web</td>
+</tr>
+<tr>
+<td>Technology &amp; Engineering</td>
+<td>TBC</td>
+<td>Sitecore development, GTM owner</td>
+<td>Liquorland web</td>
+</tr>
+<tr>
+<td>Technology &amp; Engineering</td>
+<td>TBC</td>
+<td>iOS and Android development</td>
+<td>Apps</td>
+</tr>
+<tr>
+<td>Technology &amp; Engineering</td>
+<td>TBC</td>
+<td>Coles ID platform, Digital receipts</td>
+<td>Kafka producers</td>
+</tr>
+<tr>
+<td>Technology &amp; Engineering</td>
+<td>TBC</td>
+<td>Data team (Snowflake)</td>
+<td>EDP landing</td>
+</tr>
+<tr>
+<td>Technology &amp; Engineering</td>
+<td>TBC</td>
+<td>WS1 (RT CDP, Amperity, Meta CAPI migration), WS2 (Braze), WS4 (offers), WS5 (data)</td>
+<td>Dependent workstreams</td>
+</tr>
+<tr>
+<td>Risk &amp; Compliance</td>
+<td>TBC</td>
+<td>Security Delivery</td>
+<td>Security Specialist</td>
+</tr>
+<tr>
+<td>Risk &amp; Compliance</td>
+<td>TBC</td>
+<td>Privacy</td>
+<td>Privacy Manager</td>
+</tr>
+<tr>
+<td>Risk &amp; Compliance</td>
+<td>TBC</td>
+<td>Procurement</td>
+<td>Tool contract</td>
+</tr>
+</tbody></table>
+<h2>Key Requirements</h2>
+<h3>Summary Business Requirements</h3>
+<p>Priorities are <em>(proposed)</em>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BR-01</td>
+<td>Replace Adobe SDK event collection before March 17, 2027</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>BR-02</td>
+<td>Replace the Meta CAPI feed with no degradation in Meta ad performance, deduplicated against the pixel and validated in a parallel run</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>BR-03</td>
+<td>Capture events from the supermarket website, Liquorland website, iOS app and Android app (supermarket, iOS and Android first)</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>BR-04</td>
+<td>Route events Kafka-first to Snowflake EDP, Braze, Meta CAPI, Amperity and other destinations</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>BR-05</td>
+<td>Define every event once in a canonical, versioned schema shared by external and internal events</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>BR-06</td>
+<td>Capture Purchase and Identity events on supermarket web and apps and deliver them to Amperity for the MVP</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>BR-07</td>
+<td>Move abandoned cart and abandoned browse journeys to the new route (Phase 2)</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>BR-08</td>
+<td>Send internal events (Coles ID, digital receipts) straight to Kafka to keep licence cost down</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>BR-09</td>
+<td>Respect consent and privacy, including marketing consent per profile and the Meta product exclusions</td>
+<td>Must</td>
+</tr>
+<tr>
+<td>BR-10</td>
+<td>Support loyalty journey events on all four channels (Phase 3)</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>BR-11</td>
+<td>Decommission the Adobe SDKs without removing Adobe Analytics or Adobe Target</td>
+<td>Must</td>
+</tr>
+</tbody></table>
+<h3>Non Functional Requirements</h3>
+<p>No targets are agreed in the notes for most items. Meta targets come from the Meta CAPI BRD. Everything else is <strong>TBC</strong> with the named owner.</p>
+<h4>Availability</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Target</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NFR-01</td>
+<td>APIM event endpoint and end-to-end pipeline uptime</td>
+<td>TBC</td>
+<td>Integrations</td>
+</tr>
+<tr>
+<td>NFR-02</td>
+<td>Event collection tool availability (vendor SLA or self-hosted target)</td>
+<td>TBC. Set in Task 2</td>
+<td>Event Collection lead</td>
+</tr>
+<tr>
+<td>NFR-03</td>
+<td>Event processing error rate</td>
+<td>TBC</td>
+<td>Integrations</td>
+</tr>
+</tbody></table>
+<h4>RTO/RPO</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Target</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NFR-04</td>
+<td>Recovery after an outage: events replayable from Kafka to every destination. Retention long enough to cover the outage. Retention limit for PII events</td>
+<td>TBC</td>
+<td>Integrations</td>
+</tr>
+<tr>
+<td>NFR-05</td>
+<td>Tool downtime: client behaviour when the tool is unreachable (retry, queue or drop)</td>
+<td>TBC. Define in wrappers</td>
+<td>Event Collection team</td>
+</tr>
+<tr>
+<td>NFR-06</td>
+<td>RTO and RPO for APIM, Kafka, tool and connectors</td>
+<td>TBC. Align to Recovery Order milestone</td>
+<td>Infrastructure Architect</td>
+</tr>
+</tbody></table>
+<h4>Throughput</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Target</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NFR-07</td>
+<td>APIM, Kafka, connectors and Braze integration sized for peak trading (for example Christmas), not average</td>
+<td>Figure TBC. Volumes from the Adobe audit (Task 1) and internal discovery (Task 16)</td>
+<td>Integrations</td>
+</tr>
+<tr>
+<td>NFR-08</td>
+<td>Digital receipts producer carries every in-store transaction</td>
+<td>Volume TBC</td>
+<td>Digital receipts team</td>
+</tr>
+<tr>
+<td>NFR-09</td>
+<td>Braze API rate limits respected at peak</td>
+<td>TBC</td>
+<td>Integrations, WS2</td>
+</tr>
+</tbody></table>
+<h4>Response time</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Target</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NFR-10</td>
+<td>Meta event latency P50 and P95</td>
+<td>At or below baseline (baseline not yet captured)</td>
+<td>Event Collection team</td>
+</tr>
+<tr>
+<td>NFR-11</td>
+<td>End-to-end latency, tool to Braze, for real-time journeys</td>
+<td>TBC. Low latency required</td>
+<td>Integrations, WS2</td>
+</tr>
+<tr>
+<td>NFR-12</td>
+<td>Kafka to EDP landing latency</td>
+<td>TBC</td>
+<td>Data team</td>
+</tr>
+<tr>
+<td>NFR-13</td>
+<td>Page performance with both the Adobe SDK and the new tool loaded</td>
+<td>Limit TBC</td>
+<td>AEM team</td>
+</tr>
+</tbody></table>
+<h4>Meta performance targets (from the Meta CAPI BRD)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Measure</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NFR-14</td>
+<td>Event completeness (% of transactions received by Meta)</td>
+<td>At or above baseline</td>
+</tr>
+<tr>
+<td>NFR-15</td>
+<td>Event Match Quality per event</td>
+<td>At or above baseline</td>
+</tr>
+<tr>
+<td>NFR-16</td>
+<td>Campaign CPA and ROAS</td>
+<td>CPA no increase, ROAS at or above baseline</td>
+</tr>
+<tr>
+<td>NFR-17</td>
+<td>Product exclusion parity</td>
+<td>Zero excluded products reach Meta. Retained products match the current feed</td>
+</tr>
+</tbody></table>
+<h4>Privacy</h4>
+<ul>
+<li>New identifiers go to Meta (hashed email, hashed phone, hashed Coles ID, fbp/fbc, IP address, user agent) and PI flows through Kafka and into Amperity, EDP and Braze. A PIA is needed. Status TBC</li>
+<li>Consent is checked in the wrappers before sending and respected by journeys. iOS also needs App Tracking Transparency</li>
+<li>The schema marks PII fields so they can be hashed, masked or filtered consistently. EDP masks PII per its rules. Kafka consumer access is limited to the fields each destination needs</li>
+<li>The tool is hosted and processes data in a location still to be confirmed (Australia hosting TBC)</li>
+<li>The Solution Architect updates the PI Register in ServiceNow once the design is agreed. See Appendix A</li>
+</ul>
+<h4>Data Retention and Storage</h4>
+<ul>
+<li>Retention in the tool (raw events), Kafka (replay window, PII limit) and EDP raw tables is TBC. Checklist in Appendix B</li>
+<li>Quarantined and dead letter events need a defined retention and an owner</li>
+</ul>
+<h4>Data Migration</h4>
+<ul>
+<li>No historical backfill into Meta (out of scope). No migration of historical Adobe SDK events is planned in the notes (TBC)</li>
+<li>Product exclusion rules (about 81 today) move from a script in Adobe Launch to one version-controlled source</li>
+</ul>
+<h4>Accessibility</h4>
+<ul>
+<li>Not applicable. No user interface is delivered by WS3. Wrappers add no visible UI. Consent UI is existing and out of scope</li>
+</ul>
+<h2>Risks</h2>
+<p>Likelihood and impact are <em>(proposed)</em>. Mitigations come from the source notes unless marked new.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Risk Description</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RISK01</td>
+<td>Tool decision (Snowplow vs Rudderstack) is late, shortening the Meta CAPI parallel run</td>
+<td>M</td>
+<td>H</td>
+<td>Name an owner and decision date. Critical path. Weight time to implement</td>
+</tr>
+<tr>
+<td>RISK02</td>
+<td>APIM endpoint doesn&#39;t exist and depends on Integrations lead time</td>
+<td>H</td>
+<td>H</td>
+<td>Engage Integrations now with requirements. Task 19 contingency (tool native destination for the MVP)</td>
+</tr>
+<tr>
+<td>RISK03</td>
+<td>App releases and slow customer adoption mean the new SDK isn&#39;t live in time. Old versions keep the Adobe SDK</td>
+<td>M</td>
+<td>H</td>
+<td>Book release slots now. Track adoption. Consider a forced update. Web first as a fallback</td>
+</tr>
+<tr>
+<td>RISK04</td>
+<td>Liquorland has no data layer, blocking Liquorland and Phase 2</td>
+<td>M</td>
+<td>M</td>
+<td>Plan the Sitecore build early</td>
+</tr>
+<tr>
+<td>RISK05</td>
+<td>Phase 2 lands after March 17, 2027 and abandoned cart and browse journeys stop</td>
+<td>M</td>
+<td>H</td>
+<td>Bring supermarket and app Phase 2 forward, agree a pause, or find an interim</td>
+</tr>
+<tr>
+<td>RISK06</td>
+<td>Digital receipt latency unknown, limiting real-time use and Meta purchase option 4</td>
+<td>M</td>
+<td>M</td>
+<td>Measure in Tasks 16 and 18</td>
+</tr>
+<tr>
+<td>RISK07</td>
+<td>Internal system owners&#39; roadmaps delay producers</td>
+<td>M</td>
+<td>M</td>
+<td>Early commitment on timeline and SLA</td>
+</tr>
+<tr>
+<td>RISK08</td>
+<td>Holiday code freeze compresses Phase 1</td>
+<td>H</td>
+<td>M</td>
+<td>Confirm dates. Front-load build. Keep freeze for testing</td>
+</tr>
+<tr>
+<td>RISK09</td>
+<td>Hidden consumers of Adobe SDK data in RT CDP, so events are retired wrongly</td>
+<td>M</td>
+<td>M</td>
+<td>Complete the Task 1 audit. Explicit retire or defer decision per event</td>
+</tr>
+<tr>
+<td>RISK10</td>
+<td>Analytics or Target removed by mistake in Launch</td>
+<td>L</td>
+<td>H</td>
+<td>Rule-by-rule check. Don&#39;t touch Launch rules for them before decommission</td>
+</tr>
+<tr>
+<td>RISK11</td>
+<td>Braze go-live date delays the Braze integration and Phase 2</td>
+<td>M</td>
+<td>M</td>
+<td>Align with WS2</td>
+</tr>
+<tr>
+<td>RISK12</td>
+<td>Contingency (native destination) becomes permanent</td>
+<td>M</td>
+<td>M</td>
+<td>Set a date to return to Kafka-first</td>
+</tr>
+<tr>
+<td>RISK13</td>
+<td>Meta baseline not captured, so non-degradation can&#39;t be proven</td>
+<td>H</td>
+<td>H</td>
+<td>Capture from Events Manager and Ads Manager before the parallel run</td>
+</tr>
+<tr>
+<td>RISK14</td>
+<td>Product exclusions not reproduced, so restricted products reach Meta</td>
+<td>M</td>
+<td>H</td>
+<td>Parity testing, single source of truth, daily excluded-item monitoring</td>
+</tr>
+<tr>
+<td>RISK15</td>
+<td>Exclusion list fails open and is hard-coded</td>
+<td>M</td>
+<td>M</td>
+<td>Version-controlled list. Decide fail-closed with Privacy</td>
+</tr>
+<tr>
+<td>RISK16</td>
+<td>Meta pixel may send unfiltered product data directly to Meta</td>
+<td>M</td>
+<td>H</td>
+<td>Check whether pixel events are filtered today</td>
+</tr>
+<tr>
+<td>RISK17</td>
+<td>Order number unavailable client-side or in a different format across pixel, tool and receipts</td>
+<td>M</td>
+<td>H</td>
+<td>Confirm on the confirmation page and receipt. Agree format</td>
+</tr>
+<tr>
+<td>RISK18</td>
+<td>Chosen tool or server-side sources can&#39;t pass fbp/fbc, IP and user agent</td>
+<td>M</td>
+<td>H</td>
+<td>Pass/fail criterion in tool selection. Test in PoC</td>
+</tr>
+<tr>
+<td>RISK19</td>
+<td>Amperity real-time capability unknown (Meta options 3 and 6)</td>
+<td>M</td>
+<td>M</td>
+<td>Confirm capability, latency, volume and licence</td>
+</tr>
+<tr>
+<td>RISK20</td>
+<td>No defined Kafka to Amperity route, so MVP Purchase and Identity events can&#39;t reach Amperity <em>(new)</em></td>
+<td>M</td>
+<td>H</td>
+<td>Agree the route with Amperity and Integrations. Likely a Kafka consumer calling Amperity&#39;s Real-time API (to confirm). Fallback: web events via Amperity Event Streams SDK, or Snowflake batch data</td>
+</tr>
+<tr>
+<td>RISK21</td>
+<td>Identity events not stitched: anonymous ID can&#39;t be linked to Coles ID in Amperity <em>(new)</em></td>
+<td>M</td>
+<td>H</td>
+<td>Define identity events in the schema. Test the link with WS1</td>
+</tr>
+<tr>
+<td>RISK22</td>
+<td>Events lost silently between layers (validation drops, DLQ not monitored) <em>(new)</em></td>
+<td>M</td>
+<td>H</td>
+<td>Quarantine in tool, DLQ with alert and replay owner, daily count reconciliation</td>
+</tr>
+<tr>
+<td>RISK23</td>
+<td>Infrastructure not sized or built in time: environments, network access, secrets, capacity <em>(new)</em></td>
+<td>M</td>
+<td>H</td>
+<td>Infrastructure Architect engaged now. Infrastructure requirements in Solution to be confirmed per layer</td>
+</tr>
+<tr>
+<td>RISK24</td>
+<td>Option labels are inconsistent across the notes (1 to 7, A to C)</td>
+<td>H</td>
+<td>L</td>
+<td>Align labels</td>
+</tr>
+</tbody></table>
+<h2>Dependencies</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Project</th>
+<th>Dependency / Impact</th>
+<th>Timeframe</th>
+<th>Contact</th>
+<th>References</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WS3-DEP01</td>
+<td>Integrations</td>
+<td>APIM design, build and operation. Kafka provisioning, access and schema registry</td>
+<td>Before MVP release (Feb 10, 2027)</td>
+<td>Integrations team</td>
+<td>Task 12, Task 13</td>
+<td>Not started. Lead time unknown</td>
+</tr>
+<tr>
+<td>WS3-DEP02</td>
+<td>Procurement, Security, Privacy</td>
+<td>Tool selection, contract, security and privacy review</td>
+<td>Decision mid Dec 2026 <em>(proposed)</em></td>
+<td>Event Collection lead</td>
+<td>Task 2</td>
+<td>Gates tool setup and all channel work</td>
+</tr>
+<tr>
+<td>WS3-DEP03</td>
+<td>WS1</td>
+<td>Meta CAPI migration design, baseline and cutover criteria. Amperity ingestion route for the MVP. Rehoming of other RT CDP logic. RT CDP decommission plan</td>
+<td>Before parallel run</td>
+<td>WS1</td>
+<td>WS1 Task 8</td>
+<td>Kafka to Amperity route not defined</td>
+</tr>
+<tr>
+<td>WS3-DEP04</td>
+<td>WS2</td>
+<td>Braze instance, external_id decision and go-live date</td>
+<td>Before Phase 2</td>
+<td>WS2</td>
+<td>Task 15</td>
+<td></td>
+</tr>
+<tr>
+<td>WS3-DEP05</td>
+<td>WS5, Data team</td>
+<td>EDP raw landing design, ownership, connector and Snowflake admin</td>
+<td>TBC</td>
+<td>Data team</td>
+<td>Task 14</td>
+<td></td>
+</tr>
+<tr>
+<td>WS3-DEP06</td>
+<td>Coles ID, Digital receipts</td>
+<td>Producer timelines and SLAs</td>
+<td>Before Phase 3 and receipt-based options</td>
+<td>Owning teams</td>
+<td>Tasks 17, 18</td>
+<td></td>
+</tr>
+<tr>
+<td>WS3-DEP07</td>
+<td>App teams</td>
+<td>iOS and Android release schedule to March 17, 2027</td>
+<td>Slots booked mid Dec 2026 <em>(proposed)</em></td>
+<td>App teams</td>
+<td>Tasks 10, 11</td>
+<td>Store review time TBC</td>
+</tr>
+<tr>
+<td>WS3-DEP08</td>
+<td>Privacy</td>
+<td>Approval of identifiers, PII fields, consent rules and App Tracking Transparency</td>
+<td>Before build</td>
+<td>Privacy</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>WS3-DEP09</td>
+<td>Paid Social, Data team</td>
+<td>Meta baseline from Events Manager and Ads Manager</td>
+<td>Before parallel run</td>
+<td>Paid Social</td>
+<td>Meta CAPI BRD</td>
+<td>All baseline values are &quot;?&quot; today</td>
+</tr>
+<tr>
+<td>WS3-DEP10</td>
+<td>Programme</td>
+<td>Holiday code freeze dates</td>
+<td>End Nov 2026</td>
+<td>TBC</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>WS3-DEP11</td>
+<td>WS4</td>
+<td>Boundary between offer events and loyalty events</td>
+<td>Before Phase 3</td>
+<td>WS4</td>
+<td>Task 22</td>
+<td></td>
+</tr>
+<tr>
+<td>WS3-DEP12</td>
+<td>Infrastructure</td>
+<td>Hosting, environments, network, secrets store, observability onboarding</td>
+<td>Before tool setup</td>
+<td>Infrastructure Architect</td>
+<td>Solution, Infrastructure View</td>
+<td>New</td>
+</tr>
+<tr>
+<td>WS3-DEP13</td>
+<td>Programme</td>
+<td>Definition of CX Spine and what its E2E testing needs from event collection</td>
+<td>End Nov 2026</td>
+<td>Programme</td>
+<td></td>
+<td>Decides if EDP and Braze routes join the MVP</td>
+</tr>
+</tbody></table>
+<h2>Key Decisions</h2>
+<p>Recommendations are shown only where the source notes state one. Otherwise they are <strong>TBC</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Description</th>
+<th>Options</th>
+<th>Recommendation and Rationale</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>KDD1</td>
+<td>Event collection tool</td>
+<td>Which tool collects external events</td>
+<td>1. Snowplow. 2. Rudderstack</td>
+<td>TBC. Decide on the Task 2 criteria. Weight time to implement, Meta matching data pass-through, APIM hand-off and native Meta CAPI destination</td>
+</tr>
+<tr>
+<td>KDD2</td>
+<td>APIM in front of Kafka</td>
+<td>Does the tool deliver through APIM or write to Kafka directly</td>
+<td>1. Tool to APIM to Kafka. 2. Tool to Kafka directly</td>
+<td>Option 1 is the documented design. Option 2 depends on tool support. Architecture to confirm</td>
+</tr>
+<tr>
+<td>KDD3</td>
+<td>Kafka-first vs native destination for the MVP</td>
+<td>Task 19 go/no-go by early Jan 2027 <em>(proposed)</em></td>
+<td>1. Kafka-first (tool, APIM, Kafka, Meta CAPI). 2. Tool native Meta CAPI destination, then move to Kafka</td>
+<td>Option 1 is the Coles-preferred target. Option 2 is the interim and contingency, same schema so moving later is a routing change. Use option 2 if Kafka readiness criteria aren&#39;t met</td>
+</tr>
+<tr>
+<td>KDD4</td>
+<td>Kafka topic strategy</td>
+<td>Shared topic vs split by source type</td>
+<td>1. Shared. 2. Split by source type</td>
+<td>TBC with Integrations. Shared is simpler. Split gives separate validation and access rules</td>
+</tr>
+<tr>
+<td>KDD5</td>
+<td>Where schema validation runs</td>
+<td>APIM, Kafka or both</td>
+<td>1. Full at APIM. 2. Basic at APIM, full in Kafka. 3. Pass-through to Kafka</td>
+<td>TBC. Validation is required on both external and internal paths</td>
+</tr>
+<tr>
+<td>KDD6</td>
+<td>Kafka to Braze method</td>
+<td>How events reach Braze</td>
+<td>1. Kafka Connect HTTP sink. 2. Custom consumer. 3. Braze-supported connector</td>
+<td>TBC with WS2 and Integrations</td>
+</tr>
+<tr>
+<td>KDD7</td>
+<td>Kafka to Snowflake connector</td>
+<td>How events land in EDP</td>
+<td>1. Snowflake Kafka connector. 2. Other</td>
+<td>TBC with the Data team. The Snowflake Kafka connector is the example in the notes</td>
+</tr>
+<tr>
+<td>KDD8</td>
+<td>Kafka to Amperity route (MVP)</td>
+<td>How Purchase and Identity events reach Amperity</td>
+<td>1. Kafka consumer calling the Amperity Real-time API <em>(inferred)</em>. 2. Via EDP and the existing Snowflake to Amperity bridge. 3. Other</td>
+<td>TBC. Needs Amperity and Integrations input. Amperity&#39;s documentation says servers and other tools use the Real-time API</td>
+</tr>
+<tr>
+<td>KDD9</td>
+<td>Meta purchase event source</td>
+<td>Client-side tool, Amperity batch or digital receipts</td>
+<td>Meta options 1 to 7 (see Solution)</td>
+<td>Option 1 preferred, option 2 interim, option 7 optional backstop. Final purchase source open in WS1 Task 8</td>
+</tr>
+<tr>
+<td>KDD10</td>
+<td>Web fallback if the tool is late</td>
+<td>Use Amperity&#39;s Event Streams SDK from the existing tag manager for web, apps later</td>
+<td>1. Wait for the tool. 2. Amperity Event Streams SDK via Adobe Launch (browser only)</td>
+<td>Contingency only. Events land in Amperity, not Kafka or EDP. Route to Meta CAPI unproven. Needs Event Collection lead, Integrations and Architecture sign-off</td>
+</tr>
+<tr>
+<td>KDD11</td>
+<td>Interim data source for CX Spine</td>
+<td>Use the purchase and identity data already in Snowflake until the platform is live</td>
+<td>1. Wait for the platform. 2. Use Snowflake data (24-hour batch)</td>
+<td>Contingency only. Use cases can&#39;t run in real time until the platform is live</td>
+</tr>
+<tr>
+<td>KDD12</td>
+<td>Abandonment logic location</td>
+<td>Where abandoned cart and browse is detected</td>
+<td>1. Braze journey. 2. Stream processor on Kafka</td>
+<td>TBC. Braze is simplest if it receives purchases reliably</td>
+</tr>
+<tr>
+<td>KDD13</td>
+<td>Web tracking approach</td>
+<td>Server-side (Java), client-side (JavaScript) or both. Is a JavaScript wrapper needed</td>
+<td>1. Server-side. 2. Client-side. 3. Both</td>
+<td>TBC. Meta needs fbp/fbc, IP and user agent, available only in the browser or the web request</td>
+</tr>
+<tr>
+<td>KDD14</td>
+<td>Tool hosting</td>
+<td>SaaS vs hosted in Coles&#39; cloud, Australian residency</td>
+<td>1. Vendor SaaS. 2. Self-hosted in Coles cloud</td>
+<td>TBC. Drives the infrastructure scope and data residency</td>
+</tr>
+</tbody></table>
+<h2>References</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Reference</th>
+<th>Location</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>REF-1</td>
+<td>Project Site</td>
+<td>TBC</td>
+<td></td>
+</tr>
+<tr>
+<td>REF-2</td>
+<td>Business Requirements: Meta CAPI BRD</td>
+<td>Coles Confluence (page link TBC)</td>
+<td>Meta performance baselines, KPIs, use cases and scope</td>
+</tr>
+<tr>
+<td>REF-3</td>
+<td>Meta CAPI Migration HLD</td>
+<td>Coles Confluence (page link TBC)</td>
+<td>Meta CAPI route options 1 to 7, product exclusions, cutover criteria. Detail behind the Meta routes in this document</td>
+</tr>
+<tr>
+<td>REF-4</td>
+<td>Event Collection Mitigation Strategies</td>
+<td>Coles Confluence (page link TBC)</td>
+<td>MVP release fallbacks (Plans A to H) summarised under Delivery Fallbacks</td>
+</tr>
+<tr>
+<td>REF-5</td>
+<td>Platform vs Data Team Scope Matrix</td>
+<td>Coles Confluence (page link TBC)</td>
+<td>Split of responsibilities between the platform and data teams</td>
+</tr>
+<tr>
+<td>REF-6</td>
+<td>Infrastructure Design</td>
+<td>TBC</td>
+<td>Not yet written. Required to complete the Infrastructure View in this document</td>
+</tr>
+<tr>
+<td>REF-7</td>
+<td>Operations Requirements</td>
+<td>TBC</td>
+<td></td>
+</tr>
+<tr>
+<td>REF-8</td>
+<td>Amperity documentation: Event Streams SDK, How the SDK works, Collector endpoint</td>
+<td><a href="https://docs.amperity.com/reference/event_streams_sdk.html">https://docs.amperity.com/reference/event_streams_sdk.html</a></td>
+<td>Public vendor documentation. Basis for the web fallback (Plan D)</td>
+</tr>
+<tr>
+<td>REF-9</td>
+<td>Enterprise Principles</td>
+<td><a href="https://colesgroup.atlassian.net/wiki/spaces/DARCH/pages/6086493659/Enterprise+Principles">https://colesgroup.atlassian.net/wiki/spaces/DARCH/pages/6086493659/Enterprise+Principles</a></td>
+<td>Architecture principles alignment</td>
+</tr>
+<tr>
+<td>REF-10</td>
+<td>Information Classification Guide</td>
+<td><a href="https://colesgroup.atlassian.net/wiki/spaces/DEDG/pages/237079977/Information+Classification+Guide">https://colesgroup.atlassian.net/wiki/spaces/DEDG/pages/237079977/Information+Classification+Guide</a></td>
+<td>Needed to complete the Data Assessment</td>
+</tr>
+<tr>
+<td>REF-11</td>
+<td>FY26 Customer Data Applications</td>
+<td><a href="https://colesgroup.atlassian.net/wiki/spaces/DARCH/pages/5920721605/FY26+Customer+Data+Applications">https://colesgroup.atlassian.net/wiki/spaces/DARCH/pages/5920721605/FY26+Customer+Data+Applications</a></td>
+<td>Registration of the customer data design</td>
+</tr>
+</tbody></table>
+<h2>Outstanding Items</h2>
+<ul>
+<li>Tool decision owner and date (KDD1)</li>
+<li>Hosting model for the tool (KDD14) and infrastructure design for every layer</li>
+<li>Kafka platform, schema registry and retention. Topic strategy (KDD4)</li>
+<li>Kafka to Amperity route (KDD8)</li>
+<li>Event volumes by channel and phase (Tasks 1 and 16)</li>
+<li>Names of owners and SMEs for every team</li>
+<li>Holiday freeze dates, app release schedules, store review time</li>
+<li>Meta baseline, product exclusion list owner, definition of CX Spine</li>
+<li>Data classification and approvals (Data Assessment) and PIA status</li>
+<li>A PNG export of the updated component and integration diagrams. The draw.io file needs updating to match this version</li>
+</ul>
+<h1>Solution</h1>
+<h2>Solution Principles</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Theme</th>
+<th>Principle</th>
+<th>Description</th>
+<th>Rationale</th>
+<th>Implications</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WS3_SP_01</td>
+<td>Integration</td>
+<td>Kafka first</td>
+<td>External events go tool, APIM, Kafka. Internal events go straight to Kafka</td>
+<td>Kafka is the enterprise hub. One route for all destinations</td>
+<td>Needs the APIM endpoint and Kafka topics before the target route works. Native destination is the contingency</td>
+</tr>
+<tr>
+<td>WS3_SP_02</td>
+<td>Data</td>
+<td>Snowflake EDP is the system of record</td>
+<td>Every event lands raw in EDP</td>
+<td>Reprocessing and reporting</td>
+<td>New raw tables and a connector</td>
+</tr>
+<tr>
+<td>WS3_SP_03</td>
+<td>Data</td>
+<td>One canonical schema</td>
+<td>One version-controlled schema for all events, channels and paths, with a common envelope</td>
+<td>Stops drift. Downstream treats all events the same</td>
+<td>Schema repo, CI checks, generated wrappers</td>
+</tr>
+<tr>
+<td>WS3_SP_04</td>
+<td>Integration</td>
+<td>Internal events bypass the tool</td>
+<td>Coles ID and digital receipts publish straight to Kafka</td>
+<td>Tool is charged per event or user. Own validation. Inside Coles infrastructure</td>
+<td>Deliberate deviation: two ingestion paths to govern</td>
+</tr>
+<tr>
+<td>WS3_SP_05</td>
+<td>Architecture</td>
+<td>Thin wrappers over the tool SDK</td>
+<td>One wrapper per platform, generated from the schema</td>
+<td>Limits lock-in to the tool</td>
+<td>Wrapper builds per platform. App changes ship in app releases</td>
+</tr>
+<tr>
+<td>WS3_SP_06</td>
+<td>Delivery</td>
+<td>Data layer before SDK</td>
+<td>Data layer is designed and built before SDK implementation</td>
+<td>Critical dependency</td>
+<td>Data layer work starts first</td>
+</tr>
+<tr>
+<td>WS3_SP_07</td>
+<td>Data</td>
+<td>No golden ID in events</td>
+<td>Events are keyed on profile ID (Coles ID or Flybuys ID) with the ID type alongside</td>
+<td>Profiles are not merged in the stream</td>
+<td>Identity stitching happens downstream in Amperity</td>
+</tr>
+<tr>
+<td>WS3_SP_08</td>
+<td>Reliability</td>
+<td>No silent loss</td>
+<td>Invalid events are quarantined or sent to a dead letter topic, never dropped, and can be replayed</td>
+<td>Meta and journeys depend on completeness</td>
+<td>Needs alerting, ownership and replay tooling</td>
+</tr>
+<tr>
+<td>WS3_SP_09</td>
+<td>Privacy</td>
+<td>Consent and PII control</td>
+<td>Consent checked before sending. PII marked in the schema, masked in EDP, restricted in Kafka</td>
+<td>Privacy Act 1988, Meta terms</td>
+<td>Privacy sign-off on fields and consent point</td>
+</tr>
+<tr>
+<td>WS3_SP_10</td>
+<td>Delivery</td>
+<td>Parallel run before cutover</td>
+<td>Adobe SDK and new feed run side by side with a shared event_id until parity is proven</td>
+<td>Meta ad performance must not degrade</td>
+<td>Both SDKs loaded for a period. Baseline captured first</td>
+</tr>
+<tr>
+<td>WS3_SP_11</td>
+<td>Infrastructure</td>
+<td>Environments are isolated</td>
+<td>Dev, test and prod for the tool, APIM and Kafka. Test events never reach production destinations</td>
+<td>Safety</td>
+<td>Per-environment credentials and endpoints</td>
+</tr>
+</tbody></table>
+<h2>Solution Overview</h2>
+<p>The diagram below is a text outline of the full target architecture. The draw.io file in the workstream folder shows the overview and is being updated to include the infrastructure layer and every component in the Impacted Components table.</p>
+<pre><code> CHANNELS (change)                 COLLECTION (new)              INTEGRATION (new)                   DESTINATIONS
+ ----------------                 ----------------              -----------------                   ------------
+ Supermarket web (AEM)  --+
+   data layer, Launch     |   wrappers (Java / JS)
+ Liquorland web (Sitecore)|--&gt; Swift / Kotlin wrappers --&gt; Event collection --HTTPS--&gt; APIM event --&gt; Kafka ------&gt; Braze (Phase 2)
+   data layer, GTM        |   + tool SDKs                  tool (Snowplow or            endpoint        |  topics    -&gt; EDP raw tables (Snowflake)
+ iOS app (Swift)          |                                Rudderstack)                (new)           |  schema    -&gt; Meta CAPI (Phase 1)
+ Android app (Kotlin)  ---+                                validation, quarantine                      |  validation-&gt; Amperity (MVP, route TBC)
+                                                                                                       |  dead letter topic
+ INTERNAL (change)                                                                                     |
+ Coles ID  --- Kafka producer (new) ------------------------------------------------------------------+
+ Digital receipts --- Kafka producer (new) -----------------------------------------------------------+
+
+ Contingency: tool --(native destination)--&gt; Meta CAPI (bypasses APIM and Kafka)
+ Contingency: Adobe Launch --(Amperity Event Streams SDK, web only)--&gt; Amperity
+ Contingency: Snowflake (24-hour batch) --&gt; CX Spine and Amperity
+ Remove: Adobe Web SDK, Mobile SDK, Edge Network forwarding to Meta, RT CDP feeds
+ Keep: Meta pixel (shared event_id), Adobe Analytics and Target (at.js), Amperity in-store Meta feed
+
+ INFRASTRUCTURE (new): tool hosting, APIM gateway, Kafka cluster and registry, Kafka Connect runtime,
+   secrets store, network and access control, observability, CI/CD and package repositories, environments
+</code></pre>
+<h2>Impacted Components</h2>
+<p>Impact Type is New, Modify (existing component changes), Remove or No change. TIME Status (Tolerate, Invest, Migrate, Eliminate) is <em>(proposed)</em> and needs confirming with Architecture. Technology is TBC where the notes don&#39;t say.</p>
+<h3>Channels and tag management</h3>
+<table>
+<thead>
+<tr>
+<th>Comp ID</th>
+<th>Component</th>
+<th>Description</th>
+<th>Technology</th>
+<th>Team</th>
+<th>Impact Type</th>
+<th>TIME Status</th>
+<th>Impact Remarks/Links</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C01</td>
+<td>Supermarket website</td>
+<td>Loads the new tool through Launch and calls the Java wrapper server-side. Runs the Adobe SDK and new tool in parallel until cutover</td>
+<td>AEM</td>
+<td>AEM team</td>
+<td>Modify</td>
+<td>Invest</td>
+<td>Phase 1. Check page performance with both loaded</td>
+</tr>
+<tr>
+<td>C02</td>
+<td>Supermarket data layer</td>
+<td>Audit and align to the canonical schema. Close Phase 1 gaps, including order number on the confirmation page. Backend or frontend generation unknown</td>
+<td>AEM</td>
+<td>AEM team</td>
+<td>Modify</td>
+<td>Invest</td>
+<td>Phase 1. Must precede SDK work</td>
+</tr>
+<tr>
+<td>C03</td>
+<td>Adobe Launch (supermarket tag manager)</td>
+<td>Load the new tool&#39;s JavaScript SDK. Host the product exclusion logic until it is moved. Remove Web SDK extension and rules at decommission</td>
+<td>Adobe Launch</td>
+<td>Launch owner</td>
+<td>Modify</td>
+<td>Tolerate</td>
+<td>Analytics and Target rules must not change</td>
+</tr>
+<tr>
+<td>C04</td>
+<td>Liquorland website</td>
+<td>Loads the tool through GTM and calls the Java wrapper</td>
+<td>Sitecore</td>
+<td>Sitecore team</td>
+<td>Modify</td>
+<td>Invest</td>
+<td>Phase 2</td>
+</tr>
+<tr>
+<td>C05</td>
+<td>Liquorland data layer</td>
+<td>Does not exist. Design and build (backend, frontend or hybrid) using the canonical names</td>
+<td>Sitecore</td>
+<td>Sitecore team</td>
+<td>New</td>
+<td>Invest</td>
+<td>Phase 2. Same event and attribute names as the supermarket</td>
+</tr>
+<tr>
+<td>C06</td>
+<td>Google Tag Manager (Liquorland)</td>
+<td>Load the tool&#39;s JavaScript SDK</td>
+<td>GTM</td>
+<td>GTM owner</td>
+<td>Modify</td>
+<td>Tolerate</td>
+<td>Phase 2</td>
+</tr>
+<tr>
+<td>C07</td>
+<td>iOS app</td>
+<td>Add the tool SDK through the Swift wrapper and event capture layer. Remove the Adobe Mobile SDK. Add consent and App Tracking Transparency</td>
+<td>Swift</td>
+<td>iOS team</td>
+<td>Modify</td>
+<td>Invest</td>
+<td>Phase 1. Reaches customers only through an app release. Old versions keep Adobe SDK</td>
+</tr>
+<tr>
+<td>C08</td>
+<td>Android app</td>
+<td>As iOS, with the Kotlin wrapper</td>
+<td>Kotlin</td>
+<td>Android team</td>
+<td>Modify</td>
+<td>Invest</td>
+<td>Phase 1. As above</td>
+</tr>
+<tr>
+<td>C09</td>
+<td>App event capture layer</td>
+<td>Mobile equivalent of a web data layer. Produces canonical events</td>
+<td>Swift, Kotlin</td>
+<td>iOS, Android teams</td>
+<td>New</td>
+<td>Invest</td>
+<td>Phase 1</td>
+</tr>
+</tbody></table>
+<h3>Collection and schema</h3>
+<table>
+<thead>
+<tr>
+<th>Comp ID</th>
+<th>Component</th>
+<th>Description</th>
+<th>Technology</th>
+<th>Team</th>
+<th>Impact Type</th>
+<th>TIME Status</th>
+<th>Impact Remarks/Links</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C10</td>
+<td>Event collection tool</td>
+<td>Receives events from four sources. Validates against the schema. Quarantines invalid events. Delivers to APIM. Native destinations held for the contingency</td>
+<td>Snowplow or Rudderstack (TBC)</td>
+<td>Event Collection team</td>
+<td>New</td>
+<td>Invest</td>
+<td>Critical path. One source per channel per environment</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>Tool JavaScript SDK</td>
+<td>Client-side events in the browser through Launch and GTM. Passes fbp/fbc, user agent</td>
+<td>Vendor SDK</td>
+<td>Event Collection team</td>
+<td>New</td>
+<td>Invest</td>
+<td>Whether a JavaScript wrapper is also needed is open (KDD13)</td>
+</tr>
+<tr>
+<td>C12</td>
+<td>Java wrapper</td>
+<td>Server-side tracking in AEM and Sitecore. Typed builders, envelope, validation, consent check</td>
+<td>Java, Maven (example)</td>
+<td>TBC</td>
+<td>New</td>
+<td>Invest</td>
+<td>Generated from the schema</td>
+</tr>
+<tr>
+<td>C13</td>
+<td>Swift wrapper</td>
+<td>iOS wrapper</td>
+<td>Swift, Swift Package Manager (example)</td>
+<td>iOS team</td>
+<td>New</td>
+<td>Invest</td>
+<td></td>
+</tr>
+<tr>
+<td>C14</td>
+<td>Kotlin wrapper</td>
+<td>Android wrapper</td>
+<td>Kotlin, Gradle (example)</td>
+<td>Android team</td>
+<td>New</td>
+<td>Invest</td>
+<td></td>
+</tr>
+<tr>
+<td>C15</td>
+<td>Canonical event schema repository</td>
+<td>Schema and common envelope. Pull-request governance, automated breaking-change checks, versioning. Generates wrappers and validation config</td>
+<td>Version-controlled repo, JSON Schema or YAML (TBC)</td>
+<td>Owner TBC</td>
+<td>New</td>
+<td>Invest</td>
+<td>One master. Tool, wrappers and Kafka registry generated from it</td>
+</tr>
+<tr>
+<td>C16</td>
+<td>Product exclusion filter</td>
+<td>Today a script in Launch, matching a five-level hierarchy. New home: one version-controlled list applied before data leaves Coles, in the route</td>
+<td>TBC</td>
+<td>Owner TBC (Privacy, Merchandise or Paid Social)</td>
+<td>New (in route). Remove from Launch after cutover</td>
+<td>Invest</td>
+<td>About 81 rules. Fails open today. Parity test needed</td>
+</tr>
+</tbody></table>
+<h3>Integration platform</h3>
+<table>
+<thead>
+<tr>
+<th>Comp ID</th>
+<th>Component</th>
+<th>Description</th>
+<th>Technology</th>
+<th>Team</th>
+<th>Impact Type</th>
+<th>TIME Status</th>
+<th>Impact Remarks/Links</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C17</td>
+<td>APIM event endpoint</td>
+<td>HTTPS endpoint for the tool. Authentication, throughput limits, validation (level TBC), publish to Kafka, error and retry behaviour</td>
+<td>APIM</td>
+<td>Integrations</td>
+<td>New</td>
+<td>Invest</td>
+<td>Doesn&#39;t exist today. Integrations designs, builds and runs it</td>
+</tr>
+<tr>
+<td>C18</td>
+<td>Kafka topics</td>
+<td>External topic(s) and internal topic(s). Partition by user ID. Retention for replay. Access per producer and consumer</td>
+<td>Kafka (platform TBC)</td>
+<td>Integrations</td>
+<td>New</td>
+<td>Invest</td>
+<td>Kafka exists as an enterprise platform. New topics and access</td>
+</tr>
+<tr>
+<td>C19</td>
+<td>Dead letter topic</td>
+<td>Holds events that fail schema validation for fix and replay</td>
+<td>Kafka</td>
+<td>Integrations</td>
+<td>New</td>
+<td>Invest</td>
+<td>Alert and named owner needed</td>
+</tr>
+<tr>
+<td>C20</td>
+<td>Schema registry and validation</td>
+<td>Validates events against the canonical schema on both paths. Format (JSON Schema or Avro) TBC</td>
+<td>Kafka schema registry (TBC)</td>
+<td>Integrations</td>
+<td>New (or Modify if one exists)</td>
+<td>Invest</td>
+<td>Platform TBC</td>
+</tr>
+<tr>
+<td>C21</td>
+<td>Kafka consumer runtime</td>
+<td>Hosts the connectors and consumers below (Kafka Connect or custom services)</td>
+<td>Kafka Connect or custom (TBC)</td>
+<td>Integrations</td>
+<td>New (or Modify)</td>
+<td>Invest</td>
+<td>Infrastructure sizing needed</td>
+</tr>
+<tr>
+<td>C22</td>
+<td>Kafka to Snowflake connector</td>
+<td>Lands every event raw with its envelope. Handles schema changes. Replay</td>
+<td>Snowflake Kafka connector (example, TBC)</td>
+<td>Integrations, Data team</td>
+<td>New</td>
+<td>Invest</td>
+<td>Phase 2, or MVP if CX Spine needs EDP</td>
+</tr>
+<tr>
+<td>C23</td>
+<td>EDP raw event tables</td>
+<td>Raw landing for internal and external events</td>
+<td>Snowflake</td>
+<td>Data team (WS5)</td>
+<td>New</td>
+<td>Invest</td>
+<td>Location and owner TBC. PII masked per EDP rules</td>
+</tr>
+<tr>
+<td>C24</td>
+<td>Kafka to Braze integration</td>
+<td>Maps events to Braze custom events and purchases. Matches users on profile ID. Rate limits</td>
+<td>Kafka Connect HTTP sink, custom consumer or Braze connector (TBC)</td>
+<td>Integrations, WS2</td>
+<td>New</td>
+<td>Invest</td>
+<td>Phase 2</td>
+</tr>
+<tr>
+<td>C25</td>
+<td>Kafka to Meta CAPI route</td>
+<td>Server-side conversion events with matching data. Applies the product exclusion filter. Shares event_id with the pixel</td>
+<td>TBC (built in WS1 Task 8)</td>
+<td>Event Collection team, Paid Social</td>
+<td>New</td>
+<td>Invest</td>
+<td>Phase 1. Inferred flow in the register</td>
+</tr>
+<tr>
+<td>C26</td>
+<td>Kafka to Amperity route</td>
+<td>Delivers Purchase and Identity events to Amperity for the MVP</td>
+<td>Consumer calling Amperity Real-time API <em>(inferred, TBC)</em></td>
+<td>Integrations, WS1</td>
+<td>New</td>
+<td>Invest</td>
+<td>No documented route today. Key MVP gap</td>
+</tr>
+<tr>
+<td>C27</td>
+<td>Dead letter replay and reconciliation tooling</td>
+<td>Replays fixed events. Reconciles Kafka, EDP and Amperity counts</td>
+<td>TBC</td>
+<td>Integrations, Data team</td>
+<td>New</td>
+<td>Invest</td>
+<td></td>
+</tr>
+</tbody></table>
+<h3>Internal sources</h3>
+<table>
+<thead>
+<tr>
+<th>Comp ID</th>
+<th>Component</th>
+<th>Description</th>
+<th>Technology</th>
+<th>Team</th>
+<th>Impact Type</th>
+<th>TIME Status</th>
+<th>Impact Remarks/Links</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C28</td>
+<td>Coles ID Kafka producer</td>
+<td>Sign-up, authentication and profile update events. Validation, retries, alerting</td>
+<td>Coles ID platform, Kafka producer</td>
+<td>Coles ID platform team</td>
+<td>Modify (add producer)</td>
+<td>Invest</td>
+<td>PII on profile updates. Timing TBC</td>
+</tr>
+<tr>
+<td>C29</td>
+<td>Digital receipts Kafka producer</td>
+<td>Online and offline purchase events. Latency unknown</td>
+<td>Digital receipts platform, Kafka producer</td>
+<td>Digital receipts team</td>
+<td>Modify (add producer)</td>
+<td>Invest</td>
+<td>Optional purchase source for Meta (option 4)</td>
+</tr>
+</tbody></table>
+<h3>Existing platforms and destinations</h3>
+<table>
+<thead>
+<tr>
+<th>Comp ID</th>
+<th>Component</th>
+<th>Description</th>
+<th>Technology</th>
+<th>Team</th>
+<th>Impact Type</th>
+<th>TIME Status</th>
+<th>Impact Remarks/Links</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C30</td>
+<td>Braze</td>
+<td>Receives events for real-time journeys</td>
+<td>Braze</td>
+<td>WS2</td>
+<td>Modify (receives new events)</td>
+<td>Invest</td>
+<td>Owned by WS2. external_id decision needed</td>
+</tr>
+<tr>
+<td>C31</td>
+<td>Amperity</td>
+<td>Receives MVP Purchase and Identity events. Stitches Coles ID and Flybuys ID</td>
+<td>Amperity</td>
+<td>WS1</td>
+<td>Modify (new input)</td>
+<td>Invest</td>
+<td>Real-time product features may need enabling (to confirm with Amperity)</td>
+</tr>
+<tr>
+<td>C32</td>
+<td>Snowflake EDP hub</td>
+<td>Hosts the raw event tables</td>
+<td>Snowflake</td>
+<td>Data team</td>
+<td>Modify</td>
+<td>Invest</td>
+<td></td>
+</tr>
+<tr>
+<td>C33</td>
+<td>Meta CAPI endpoint</td>
+<td>Receives server-side conversions from the new route</td>
+<td>Meta</td>
+<td>Paid Social</td>
+<td>Modify (new sender)</td>
+<td>Invest</td>
+<td>Pixel and CAPI deduplicate on event_name and event_id</td>
+</tr>
+<tr>
+<td>C34</td>
+<td>Meta pixel (supermarket website)</td>
+<td>Browser events. Must carry the same event_id as CAPI</td>
+<td>Meta pixel</td>
+<td>Paid Social, AEM team</td>
+<td>No change (event_id alignment TBC)</td>
+<td>Tolerate</td>
+<td>Confirm whether the pixel is filtered today</td>
+</tr>
+<tr>
+<td>C35</td>
+<td>Amperity in-store purchase feed to Meta, and audiences to Meta</td>
+<td>Existing daily batch and audiences</td>
+<td>Amperity</td>
+<td>WS1</td>
+<td>No change</td>
+<td>Tolerate</td>
+<td>Optional backstop (option 7) if adopted</td>
+</tr>
+<tr>
+<td>C36</td>
+<td>Adobe Analytics and Adobe Target (at.js)</td>
+<td>Legacy analytics and personalisation</td>
+<td>Adobe</td>
+<td>AEM team</td>
+<td>No change</td>
+<td>Tolerate</td>
+<td>Must stay. Rule-by-rule check at decommission</td>
+</tr>
+</tbody></table>
+<h3>To be removed</h3>
+<table>
+<thead>
+<tr>
+<th>Comp ID</th>
+<th>Component</th>
+<th>Description</th>
+<th>Technology</th>
+<th>Team</th>
+<th>Impact Type</th>
+<th>TIME Status</th>
+<th>Impact Remarks/Links</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C37</td>
+<td>Adobe Web SDK</td>
+<td>Web event collection through Launch</td>
+<td>Adobe Web SDK</td>
+<td>Launch owner</td>
+<td>Remove</td>
+<td>Eliminate</td>
+<td>After parallel run passes. Keep a copy of the Launch config until after Mar 17</td>
+</tr>
+<tr>
+<td>C38</td>
+<td>Adobe Mobile SDK</td>
+<td>App event collection</td>
+<td>Adobe Mobile SDK</td>
+<td>iOS, Android teams</td>
+<td>Remove</td>
+<td>Eliminate</td>
+<td>Removed in an app release. Old versions keep it. Test behaviour when Adobe endpoints stop</td>
+</tr>
+<tr>
+<td>C39</td>
+<td>Adobe Edge Network datastreams and Meta CAPI event forwarding</td>
+<td>Server-side forwarding to Meta</td>
+<td>Adobe Edge Network</td>
+<td>Launch owner</td>
+<td>Remove</td>
+<td>Eliminate</td>
+<td>Stops Mar 17, 2027 regardless</td>
+</tr>
+<tr>
+<td>C40</td>
+<td>Adobe RT CDP event feeds</td>
+<td>Streaming from the SDKs and Coles ID events into RT CDP</td>
+<td>Adobe RT CDP</td>
+<td>WS1</td>
+<td>Remove (RT CDP decommission is WS1)</td>
+<td>Eliminate</td>
+<td>Other RT CDP logic must be rehomed in WS1</td>
+</tr>
+</tbody></table>
+<h3>Contingency components (only if invoked)</h3>
+<table>
+<thead>
+<tr>
+<th>Comp ID</th>
+<th>Component</th>
+<th>Description</th>
+<th>Technology</th>
+<th>Team</th>
+<th>Impact Type</th>
+<th>TIME Status</th>
+<th>Impact Remarks/Links</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C41</td>
+<td>Tool native destinations</td>
+<td>Tool forwards directly to Meta CAPI, bypassing APIM and Kafka</td>
+<td>Tool feature</td>
+<td>Event Collection team</td>
+<td>New (temporary)</td>
+<td>Tolerate</td>
+<td>TD-01. Needs sign-off. Set a date to return to Kafka</td>
+</tr>
+<tr>
+<td>C42</td>
+<td>Amperity Event Streams SDK via Launch</td>
+<td>Browser-only SDK sends web events to an Amperity event stream through the existing tag manager</td>
+<td>Amperity JS SDK</td>
+<td>WS1, Launch owner</td>
+<td>New (temporary)</td>
+<td>Tolerate</td>
+<td>Web only. Route to Meta CAPI unproven. Write key security</td>
+</tr>
+<tr>
+<td>C43</td>
+<td>Snowflake purchase and identity batch data</td>
+<td>Existing data, refreshed every 24 hours, feeds CX Spine testing and use cases</td>
+<td>Snowflake</td>
+<td>Data team</td>
+<td>No change (used as interim source)</td>
+<td>Tolerate</td>
+<td>No real-time use cases until the platform is live</td>
+</tr>
+</tbody></table>
+<h2>Infrastructure View</h2>
+<p>Since this is a new platform, infrastructure needs a named design. The source notes list the requirements below but don&#39;t yet give technology, sizing or owners. Rows marked <em>(inferred)</em> come from the requirements and need confirming with the Infrastructure Architect. Nothing below is a decision.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Layer</th>
+<th>What is needed</th>
+<th>Impact Type</th>
+<th>Environments</th>
+<th>Owner</th>
+<th>Open points</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>INF-01</td>
+<td>Event collection tool hosting</td>
+<td>Vendor SaaS or hosted in Coles&#39; cloud. Collector endpoints for web and app, schema validation, quarantine. Australian data residency TBC</td>
+<td>New</td>
+<td>Dev, test, prod</td>
+<td>Event Collection team, Infrastructure</td>
+<td>Hosting model (KDD14). Residency. Availability SLA</td>
+</tr>
+<tr>
+<td>INF-02</td>
+<td>Tool credentials</td>
+<td>One source per channel per environment with its own write key. Browser keys are public, so use the tool&#39;s public-client setup. Server-side keys (AEM, Sitecore) in a secrets store</td>
+<td>New</td>
+<td>Dev, test, prod</td>
+<td>Security, Event Collection team</td>
+<td>Secrets store product and rotation process</td>
+</tr>
+<tr>
+<td>INF-03</td>
+<td>APIM gateway</td>
+<td>New event API product. Authenticated tool-to-APIM calls. Rate limits and throttling sized for peak. Error responses</td>
+<td>New</td>
+<td>Dev, test, prod</td>
+<td>Integrations</td>
+<td>Auth method. Single vs batched events. Lead time</td>
+</tr>
+<tr>
+<td>INF-04</td>
+<td>Kafka</td>
+<td>New topics, partitions keyed on user ID, retention for replay, ACLs per producer and consumer, dead letter topic</td>
+<td>New topics on existing platform</td>
+<td>Dev, test, prod</td>
+<td>Integrations</td>
+<td>Kafka platform. Retention limit for PII. Capacity for peak</td>
+</tr>
+<tr>
+<td>INF-05</td>
+<td>Schema registry</td>
+<td>Registry or equivalent for validation on both paths</td>
+<td>New or Modify</td>
+<td>Dev, test, prod</td>
+<td>Integrations</td>
+<td>Existing registry? Format</td>
+</tr>
+<tr>
+<td>INF-06</td>
+<td>Consumer runtime</td>
+<td>Compute to run Kafka Connect or consumers for Snowflake, Braze, Meta CAPI and Amperity. Scaling, restart, deployment <em>(inferred)</em></td>
+<td>New</td>
+<td>Dev, test, prod</td>
+<td>Integrations</td>
+<td>Platform. Sizing</td>
+</tr>
+<tr>
+<td>INF-07</td>
+<td>Snowflake</td>
+<td>Raw event schema and tables. Connector user, role and warehouse. Masking policies for PII</td>
+<td>New</td>
+<td>Dev, test, prod</td>
+<td>Data team, Snowflake admin</td>
+<td>Landing location. Cost from ingestion volume</td>
+</tr>
+<tr>
+<td>INF-08</td>
+<td>Network and access</td>
+<td>Connectivity from tool to APIM. APIM to Kafka. Kafka to Braze, Meta, Amperity and Snowflake. IP allow-lists where destinations need them <em>(inferred)</em></td>
+<td>New</td>
+<td>All</td>
+<td>Infrastructure, Security</td>
+<td>Egress path to Meta, Braze and Amperity</td>
+</tr>
+<tr>
+<td>INF-09</td>
+<td>Identity and access</td>
+<td>User access and roles in the tool. Producer and consumer access in Kafka. PII access limited to what each destination needs</td>
+<td>New</td>
+<td>All</td>
+<td>Security</td>
+<td>Role model</td>
+</tr>
+<tr>
+<td>INF-10</td>
+<td>Observability</td>
+<td>Logging, monitoring, alerting and dashboards for tool, APIM, Kafka, producers, connectors, Braze and Meta routes. Named owner per layer. Daily count of excluded product line items</td>
+<td>Modify (onboard new components)</td>
+<td>All</td>
+<td>Integrations, Event Collection team</td>
+<td>Monitoring stack. Alert thresholds. On-call</td>
+</tr>
+<tr>
+<td>INF-11</td>
+<td>CI/CD and packaging</td>
+<td>Pipelines to publish wrappers (Maven, Swift Package Manager, Gradle as examples), generate code from the schema and run breaking-change checks</td>
+<td>New</td>
+<td>Build</td>
+<td>Dev teams, Platform</td>
+<td>Pipeline tooling. Repo hosting</td>
+</tr>
+<tr>
+<td>INF-12</td>
+<td>Environment separation</td>
+<td>Test events must never reach production destinations. Each destination has a non-production target</td>
+<td>New</td>
+<td>Dev, test</td>
+<td>All</td>
+<td>Non-prod Braze, Meta test, non-prod Amperity</td>
+</tr>
+<tr>
+<td>INF-13</td>
+<td>Capacity and performance</td>
+<td>Size APIM, Kafka, connectors and the Braze integration for peak trading. Load test at peak</td>
+<td>New</td>
+<td>Test, prod</td>
+<td>Integrations</td>
+<td>Peak volume figure</td>
+</tr>
+<tr>
+<td>INF-14</td>
+<td>Resilience, backup and recovery</td>
+<td>Retries on every producer. Kafka retention and replay after outage. Dead letter replay. Recovery Order milestone</td>
+<td>New</td>
+<td>Prod</td>
+<td>Infrastructure Architect</td>
+<td>RTO, RPO, Recovery Order</td>
+</tr>
+<tr>
+<td>INF-15</td>
+<td>Release and change windows</td>
+<td>Holiday code and release freezes. App store release cycle</td>
+<td>n/a</td>
+<td>Prod</td>
+<td>Programme</td>
+<td>Freeze dates</td>
+</tr>
+</tbody></table>
+<h2>Impacted Streams</h2>
+<table>
+<thead>
+<tr>
+<th>Stream / team</th>
+<th>What changes</th>
+<th>Components</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WS3 Event Collection team</td>
+<td>Tool, schema, wrappers, tool config, Meta CAPI route, Task 19 decision, decommission</td>
+<td>C10 to C16, C25, C37 to C41</td>
+</tr>
+<tr>
+<td>AEM / supermarket web</td>
+<td>Data layer, Launch config, Java wrapper, pixel event_id, order number</td>
+<td>C01 to C03, C34</td>
+</tr>
+<tr>
+<td>Sitecore / Liquorland</td>
+<td>New data layer, GTM config, Java wrapper</td>
+<td>C04 to C06</td>
+</tr>
+<tr>
+<td>iOS and Android</td>
+<td>New SDK, capture layer, consent and ATT, remove Adobe Mobile SDK</td>
+<td>C07 to C09, C13, C14, C38</td>
+</tr>
+<tr>
+<td>Integrations / API Management</td>
+<td>APIM endpoint, Kafka topics, registry, DLQ, consumer runtime, connectors</td>
+<td>C17 to C21, C24, C26, C27, INF-03 to INF-06</td>
+</tr>
+<tr>
+<td>Data team (WS5)</td>
+<td>EDP raw tables, connector, masking</td>
+<td>C22, C23, C32</td>
+</tr>
+<tr>
+<td>Coles ID platform</td>
+<td>Kafka producer</td>
+<td>C28</td>
+</tr>
+<tr>
+<td>Digital receipts</td>
+<td>Kafka producer</td>
+<td>C29</td>
+</tr>
+<tr>
+<td>WS1 (CDP consolidation, Amperity, Meta CAPI migration)</td>
+<td>Amperity input route, Meta route, baseline, cutover, RT CDP decommission</td>
+<td>C25, C26, C31, C35, C40</td>
+</tr>
+<tr>
+<td>WS2 (Braze)</td>
+<td>Receives events, external_id, go-live</td>
+<td>C24, C30</td>
+</tr>
+<tr>
+<td>WS4 (offers)</td>
+<td>Boundary between offer events and loyalty events</td>
+<td>None directly</td>
+</tr>
+<tr>
+<td>Paid Social</td>
+<td>Baseline, parallel run, exclusions, event_id</td>
+<td>C16, C25, C33, C34</td>
+</tr>
+<tr>
+<td>Privacy, Security, Architecture, Procurement</td>
+<td>Reviews and sign-offs</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Infrastructure</td>
+<td>Hosting, network, secrets, observability, CI/CD, capacity, recovery</td>
+<td>INF-01 to INF-15</td>
+</tr>
+</tbody></table>
+<h2>New/Modified Services and Interfaces</h2>
+<p>Delivery Phase: MVP is Phase 1 narrowed to Purchase and Identity events. Teams listed are sender then receiver.</p>
+<h3>Target state integrations</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Integration Name</th>
+<th>Data Entity (L1/L2) Changes</th>
+<th>Impact / Status</th>
+<th>Source System/ Component</th>
+<th>Destination System/ Component</th>
+<th>End to End Flow</th>
+<th>Integration Type</th>
+<th>Delivery Phase</th>
+<th>Team</th>
+<th>Impact Remarks/links</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>I01</td>
+<td>Touchpoints to event collection tool (F-01)</td>
+<td>Behavioural events in the canonical envelope (new)</td>
+<td>New</td>
+<td>C01, C04, C07, C08</td>
+<td>C10</td>
+<td>Page or screen event, wrapper adds envelope, validates, checks consent, tool SDK sends</td>
+<td>Event, SDK over HTTPS</td>
+<td>1 (Liquorland in 2)</td>
+<td>Platform group to Event Collection team</td>
+<td>MVP: Purchase and Identity events</td>
+</tr>
+<tr>
+<td>I02</td>
+<td>Tool to APIM (F-02)</td>
+<td>Canonical envelope (new)</td>
+<td>New</td>
+<td>C10</td>
+<td>C17</td>
+<td>Authenticated HTTPS delivery, webhook or forwarding destination</td>
+<td>API</td>
+<td>1</td>
+<td>Event Collection team to Integrations</td>
+<td>Single or batched TBC. Size for peak</td>
+</tr>
+<tr>
+<td>I03</td>
+<td>APIM to Kafka (F-03)</td>
+<td>Validated events to topics. Invalid to dead letter</td>
+<td>New</td>
+<td>C17</td>
+<td>C18, C19</td>
+<td>APIM publishes to topic. Validation level TBC</td>
+<td>Event publish</td>
+<td>1</td>
+<td>Integrations</td>
+<td></td>
+</tr>
+<tr>
+<td>I04</td>
+<td>Coles ID to Kafka (F-04)</td>
+<td>Sign-up, authentication, profile events (new)</td>
+<td>New</td>
+<td>C28</td>
+<td>C18</td>
+<td>Producer validates and publishes. Partition by user ID</td>
+<td>Event (Kafka producer)</td>
+<td>TBC (3, or earlier if CX Spine needs)</td>
+<td>Coles ID team to Integrations</td>
+<td>PII on profile updates</td>
+</tr>
+<tr>
+<td>I05</td>
+<td>Digital receipts to Kafka (F-05)</td>
+<td>Online and offline purchase events (new)</td>
+<td>New</td>
+<td>C29</td>
+<td>C18</td>
+<td>Producer validates and publishes</td>
+<td>Event (Kafka producer)</td>
+<td>TBC</td>
+<td>Digital receipts team to Integrations</td>
+<td>Latency unknown</td>
+</tr>
+<tr>
+<td>I06</td>
+<td>Kafka to EDP (F-06)</td>
+<td>All events landed raw (new tables)</td>
+<td>New</td>
+<td>C18</td>
+<td>C23 via C22</td>
+<td>Connector reads topics, lands with envelope, PII masked</td>
+<td>Connector</td>
+<td>2, or MVP if CX Spine needs</td>
+<td>Integrations to Data team</td>
+<td>Replay after failure</td>
+</tr>
+<tr>
+<td>I07</td>
+<td>Kafka to Braze (F-07)</td>
+<td>Events mapped to Braze custom events and purchases</td>
+<td>New</td>
+<td>C18</td>
+<td>C30 via C24</td>
+<td>Consumer maps, batches for rate limits, matches on profile ID</td>
+<td>API</td>
+<td>2</td>
+<td>Integrations to WS2</td>
+<td>Anonymous users can&#39;t be matched</td>
+</tr>
+<tr>
+<td>I08</td>
+<td>Kafka to Meta CAPI (F-08 target)</td>
+<td>Conversion events with matching data (new)</td>
+<td>New</td>
+<td>C18</td>
+<td>C33 via C25</td>
+<td>Consumer applies exclusion filter, sends with event_id</td>
+<td>API</td>
+<td>1</td>
+<td>Event Collection team to Paid Social</td>
+<td>Inferred flow. Built in WS1 Task 8</td>
+</tr>
+<tr>
+<td>I09</td>
+<td>Kafka to Amperity (MVP)</td>
+<td>Purchase and Identity events into Amperity (new input)</td>
+<td>New</td>
+<td>C18</td>
+<td>C31 via C26</td>
+<td>Consumer calls Amperity Real-time API <em>(inferred)</em></td>
+<td>API (TBC)</td>
+<td>1 (MVP)</td>
+<td>Integrations to WS1</td>
+<td>Route undefined. Real-time features may need enabling</td>
+</tr>
+<tr>
+<td>I10</td>
+<td>Schema repo to wrappers, tool, Kafka registry</td>
+<td>Generated builders and validation config</td>
+<td>New</td>
+<td>C15</td>
+<td>C10, C12 to C14, C20</td>
+<td>CI generates artefacts from one master schema</td>
+<td>CI pipeline</td>
+<td>1</td>
+<td>Event Collection team</td>
+<td>Which format is master is open</td>
+</tr>
+<tr>
+<td>I11</td>
+<td>Dead letter topic to fix and replay</td>
+<td>Failed events</td>
+<td>New</td>
+<td>C19</td>
+<td>C18</td>
+<td>Alert, fix, replay</td>
+<td>Operational</td>
+<td>1</td>
+<td>Integrations</td>
+<td>Named owner needed</td>
+</tr>
+<tr>
+<td>I12</td>
+<td>Application and platform telemetry to monitoring</td>
+<td>Logs, metrics, alerts</td>
+<td>Modify</td>
+<td>C10, C17, C18, C21, C28, C29</td>
+<td>Monitoring stack</td>
+<td>Collect and alert</td>
+<td>Telemetry</td>
+<td>1</td>
+<td>Integrations</td>
+<td>Owner per layer</td>
+</tr>
+</tbody></table>
+<h3>Contingency and fallback integrations (only if invoked)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Integration Name</th>
+<th>Data Entity (L1/L2) Changes</th>
+<th>Impact / Status</th>
+<th>Source System/ Component</th>
+<th>Destination System/ Component</th>
+<th>End to End Flow</th>
+<th>Integration Type</th>
+<th>Delivery Phase</th>
+<th>Team</th>
+<th>Impact Remarks/links</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>I13</td>
+<td>Tool native destination to Meta CAPI (F-08 interim)</td>
+<td>Same events and schema</td>
+<td>New (temporary)</td>
+<td>C10</td>
+<td>C33</td>
+<td>Tool forwards direct, bypassing APIM and Kafka</td>
+<td>API (native)</td>
+<td>1 (contingency)</td>
+<td>Event Collection team to Paid Social</td>
+<td>TD-01</td>
+</tr>
+<tr>
+<td>I14</td>
+<td>Adobe Launch to Amperity event stream (Event Streams SDK)</td>
+<td>Web purchase and identity events into Amperity</td>
+<td>New (temporary)</td>
+<td>C03, C42</td>
+<td>C31</td>
+<td>Browser SDK posts one event per request to the Amperity collector with a write key</td>
+<td>Event, SDK over HTTPS</td>
+<td>1 web only</td>
+<td>WS1, Launch owner</td>
+<td>Browser only. Doesn&#39;t add client IP. Route to Meta unproven</td>
+</tr>
+<tr>
+<td>I15</td>
+<td>Snowflake to CX Spine and Amperity (existing batch data)</td>
+<td>None (existing data, 24-hour refresh)</td>
+<td>No change</td>
+<td>C43</td>
+<td>C31, CX Spine</td>
+<td>Existing batch updates, used as interim source</td>
+<td>Snowflake share or bridge (TBC)</td>
+<td>MVP fallback</td>
+<td>Data team</td>
+<td>No real-time use cases</td>
+</tr>
+<tr>
+<td>I16</td>
+<td>Amperity batch to Meta CAPI (option 7)</td>
+<td>Purchases only</td>
+<td>No change or Modify</td>
+<td>C31</td>
+<td>C33</td>
+<td>Scheduled batch backstop</td>
+<td>Batch API</td>
+<td>1 (optional)</td>
+<td>WS1</td>
+<td>Daily. No fbp/fbc</td>
+</tr>
+</tbody></table>
+<h3>Existing integrations kept, changed or removed</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Integration Name</th>
+<th>Data Entity (L1/L2) Changes</th>
+<th>Impact / Status</th>
+<th>Source System/ Component</th>
+<th>Destination System/ Component</th>
+<th>End to End Flow</th>
+<th>Integration Type</th>
+<th>Delivery Phase</th>
+<th>Team</th>
+<th>Impact Remarks/links</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>I17</td>
+<td>Meta pixel to Meta (IP-03)</td>
+<td>Add or confirm shared event_id with CAPI</td>
+<td>No change (event_id TBC)</td>
+<td>C34</td>
+<td>C33</td>
+<td>Browser to Meta</td>
+<td>Browser tag</td>
+<td>1</td>
+<td>Paid Social</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td>I18</td>
+<td>Touchpoints to Adobe Web and Mobile SDK (IP-01a)</td>
+<td>n/a</td>
+<td>Remove</td>
+<td>C01, C07, C08</td>
+<td>C37, C38</td>
+<td>Replaced by I01</td>
+<td>SDK</td>
+<td>After parallel run</td>
+<td>Launch owner, app teams</td>
+<td>Mechanism not documented</td>
+</tr>
+<tr>
+<td>I19</td>
+<td>Adobe SDK to RT CDP (IP-01)</td>
+<td>Up to 10 events</td>
+<td>Remove</td>
+<td>C37, C38</td>
+<td>C40</td>
+<td>Replaced by I01 to I03, I06, I07</td>
+<td>Streaming</td>
+<td>Before Mar 17, 2027</td>
+<td>WS1, Launch owner</td>
+<td>RT CDP logic beyond events is WS1</td>
+</tr>
+<tr>
+<td>I20</td>
+<td>Adobe Web SDK to Meta CAPI (IP-02)</td>
+<td>Conversion events</td>
+<td>Remove</td>
+<td>C39</td>
+<td>C33</td>
+<td>Replaced by I08 or I13</td>
+<td>Event forwarding</td>
+<td>Before Mar 17, 2027</td>
+<td>Launch owner, Paid Social</td>
+<td>Stops Mar 17 regardless</td>
+</tr>
+<tr>
+<td>I21</td>
+<td>Coles ID to RT CDP (IP-04)</td>
+<td>Sign-up, registration, profile</td>
+<td>Remove</td>
+<td>Coles ID</td>
+<td>C40</td>
+<td>Replaced by I04</td>
+<td>Events</td>
+<td>Before Mar 17, 2027</td>
+<td>Coles ID team, WS1</td>
+<td></td>
+</tr>
+<tr>
+<td>I22</td>
+<td>Product exclusion script in Launch to Meta</td>
+<td>Hierarchy-based filter</td>
+<td>Remove (after move)</td>
+<td>C03</td>
+<td>C33</td>
+<td>Replaced by C16 in the route</td>
+<td>Script</td>
+<td>With I08 cutover</td>
+<td>Paid Social</td>
+<td>Parity test first</td>
+</tr>
+</tbody></table>
+<h2>Data Assessment</h2>
+<p>Classification levels, approvals and entity names against the LeanIX data objects are <strong>TBC</strong>. The classifications below show only that the data is personal information, per the notes. Approval status is not started for all rows.</p>
+<table>
+<thead>
+<tr>
+<th>Entity</th>
+<th>Key Fields</th>
+<th>Classification</th>
+<th>Data Provider System/s</th>
+<th>Consuming System/s</th>
+<th>Business process / capability</th>
+<th>Usage Rationale</th>
+<th>Approval Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Behavioural event (envelope)</td>
+<td>event_id, event_type, schema_version, timestamp, source, user_id, user_id_type, anonymous_id</td>
+<td>PI, level TBC</td>
+<td>Websites, apps (via C10)</td>
+<td>Kafka, EDP, Braze, Amperity, Meta (subset)</td>
+<td>Customer behaviour collection</td>
+<td>Journeys, audiences, conversion tracking</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>Purchase event</td>
+<td>Order number (event_id), products with five-level merchandise hierarchy, value, hashed email and phone, hashed Coles ID, fbp/fbc, IP, user agent</td>
+<td>PI, level TBC</td>
+<td>Websites, apps, digital receipts</td>
+<td>Meta CAPI, Amperity, EDP</td>
+<td>Paid media measurement, MVP</td>
+<td>Meta conversions and CX Spine</td>
+<td>Not started. Privacy approval pending</td>
+</tr>
+<tr>
+<td>Identity event</td>
+<td>user_id, user_id_type (Coles ID or Flybuys ID), anonymous_id</td>
+<td>PI, level TBC</td>
+<td>Websites, apps, Coles ID</td>
+<td>Amperity, EDP</td>
+<td>Identity resolution</td>
+<td>Stitch anonymous and known profiles</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>Coles ID profile event</td>
+<td>Sign-up, authentication, profile update fields</td>
+<td>PI, level TBC</td>
+<td>Coles ID</td>
+<td>Kafka, EDP, Braze</td>
+<td>Customer identity</td>
+<td>Journeys and EDP</td>
+<td>Not started. Field list TBC with Privacy</td>
+</tr>
+<tr>
+<td>Digital receipt event</td>
+<td>Order number, products, channel, ID (Coles ID online, Flybuys ID offline, TBC)</td>
+<td>PI, level TBC</td>
+<td>Digital receipts</td>
+<td>Kafka, EDP, Meta (option 4)</td>
+<td>Purchase record</td>
+<td>Purchase events</td>
+<td>Not started</td>
+</tr>
+<tr>
+<td>Product exclusion list</td>
+<td>Hierarchy path rules (about 81)</td>
+<td>Not PI</td>
+<td>Launch script today, new repo</td>
+<td>Meta CAPI route</td>
+<td>Privacy and Meta compliance</td>
+<td>Keep restricted products out of Meta</td>
+<td>Owner TBC</td>
+</tr>
+<tr>
+<td>Quarantined and dead letter events</td>
+<td>As the original event</td>
+<td>PI, level TBC</td>
+<td>Tool, Kafka</td>
+<td>Replay tooling</td>
+<td>Reliability</td>
+<td>Fix and replay</td>
+<td>Retention and access TBC</td>
+</tr>
+</tbody></table>
+<h2>Key Sequence Diagrams</h2>
+<p>Sequences are shown as numbered steps in tables.</p>
+<h3>SD1: MVP purchase event (Kafka-first)</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>From</th>
+<th>To</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Customer</td>
+<td>Supermarket site or app</td>
+<td>Completes an order</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Confirmation page data layer or app capture layer</td>
+<td>Wrapper or tool SDK</td>
+<td>Purchase event with order number as event_id</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Wrapper</td>
+<td>Wrapper</td>
+<td>Adds envelope, validates against schema, checks consent. Applies the product exclusion filter if the event is bound for Meta</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Wrapper</td>
+<td>Event collection tool</td>
+<td>Sends event</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Event collection tool</td>
+<td>Event collection tool</td>
+<td>Validates. Invalid goes to quarantine</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Event collection tool</td>
+<td>APIM</td>
+<td>Authenticated HTTPS delivery</td>
+</tr>
+<tr>
+<td>7</td>
+<td>APIM</td>
+<td>Kafka</td>
+<td>Publishes to topic, partitioned by user ID. Invalid to dead letter topic</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Kafka consumer (Amperity route)</td>
+<td>Amperity</td>
+<td>Delivers event (route to confirm)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Kafka consumer (Meta route)</td>
+<td>Meta CAPI</td>
+<td>Sends with matching data and the same event_id as the pixel</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Meta</td>
+<td>Meta</td>
+<td>Deduplicates pixel and CAPI on event_name and event_id</td>
+</tr>
+</tbody></table>
+<h3>SD2: Identity event</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>From</th>
+<th>To</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Customer</td>
+<td>Site or app</td>
+<td>Signs in or registers</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Data layer or app capture layer</td>
+<td>Wrapper</td>
+<td>Identity event with user_id, user_id_type and anonymous_id</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Wrapper, tool, APIM</td>
+<td>Kafka</td>
+<td>As SD1 steps 3 to 7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Kafka consumer</td>
+<td>Amperity</td>
+<td>Delivers event</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Amperity</td>
+<td>Amperity</td>
+<td>Links anonymous ID to Coles ID and to Flybuys ID (rule to confirm with WS1)</td>
+</tr>
+</tbody></table>
+<h3>SD3: Invalid event and replay</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>From</th>
+<th>To</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Producer (tool or internal)</td>
+<td>Validation</td>
+<td>Event fails the schema</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Validation</td>
+<td>Quarantine (tool) or dead letter topic (Kafka)</td>
+<td>Event held, alert raised</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Named owner</td>
+<td>Schema or source</td>
+<td>Fixes the cause</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Replay tooling</td>
+<td>Kafka</td>
+<td>Replays the held events. Destinations deduplicate on event_id</td>
+</tr>
+</tbody></table>
+<h3>SD4: Contingency, Kafka not ready (Task 19 no-go)</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>From</th>
+<th>To</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Wrapper</td>
+<td>Event collection tool</td>
+<td>Same events and schema as SD1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Event collection tool</td>
+<td>Meta CAPI</td>
+<td>Native destination sends directly, bypassing APIM and Kafka</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Event collection tool</td>
+<td>Adobe parallel run</td>
+<td>Adobe Web SDK feed and new feed run with the same event_id until parity is proven</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Later</td>
+<td>Route switch</td>
+<td>Replace the native destination with the Kafka route. No schema change</td>
+</tr>
+</tbody></table>
+<h3>SD5: Cutover and decommission</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>From</th>
+<th>To</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Paid Social</td>
+<td>Meta baseline</td>
+<td>Baseline captured before the parallel run</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Parallel run</td>
+<td>Parity report</td>
+<td>Completeness, EMQ, latency, CPA, ROAS, exclusion parity compared with baseline</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Event Collection lead</td>
+<td>Cutover</td>
+<td>Approves once parity is met and Task 1 events are replaced or retired</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Launch owner</td>
+<td>Launch</td>
+<td>Removes Web SDK extension, rules, Edge Network datastreams and forwarding. Leaves Analytics and Target</td>
+</tr>
+<tr>
+<td>5</td>
+<td>App teams</td>
+<td>App release</td>
+<td>Removes Adobe Mobile SDK</td>
+</tr>
+<tr>
+<td>6</td>
+<td>WS1</td>
+<td>RT CDP</td>
+<td>Decommissioned Mar 17, 2027</td>
+</tr>
+</tbody></table>
+<h2>Delivery Fallbacks (MVP Feb 10, 2027)</h2>
+<p>Pull in order. Each needs Event Collection lead sign-off. Plans match the Event Collection Mitigation Strategies document.</p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>What changes</th>
+<th>Components and integrations affected</th>
+<th>Cost or risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A (baseline)</td>
+<td>Tool, APIM, Kafka, Amperity and Meta. Web, iOS, Android</td>
+<td>C10 to C26</td>
+<td>Needs tool decision, APIM and app release slots</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Tool native Meta CAPI destination for the MVP. Kafka later</td>
+<td>C41, I13. Defers C17 to C19 for Meta</td>
+<td>Two routes (TD-01)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Web first, apps later</td>
+<td>C07, C08 deferred</td>
+<td>Apps keep the Adobe Mobile SDK until release, before Mar 17</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Web first via the existing tag manager and Amperity Event Streams SDK</td>
+<td>C42, I14</td>
+<td>Events land in Amperity only. Meta route unproven. Apps not covered</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Use existing Snowflake purchase and identity data (24-hour batch)</td>
+<td>C43, I15</td>
+<td>No real-time use cases until the platform is live</td>
+</tr>
+<tr>
+<td>F</td>
+<td>Limit MVP events to Meta&#39;s minimum plus CX Spine needs</td>
+<td>Fewer wrapper and data layer changes</td>
+<td>Unmapped events must be retired or moved</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Defer product exclusion improvements. Reproduce today&#39;s logic</td>
+<td>C16</td>
+<td>Inherited weaknesses stay (TD-04)</td>
+</tr>
+<tr>
+<td>H</td>
+<td>Defer wrapper generation. Hand-write for MVP events</td>
+<td>C12 to C15</td>
+<td>Drift risk</td>
+</tr>
+<tr>
+<td>Last resort</td>
+<td>Amperity daily batch for purchases only (option 7)</td>
+<td>C35, I16</td>
+<td>No fbp/fbc. Hard to show non-degradation alone</td>
+</tr>
+</tbody></table>
+<h2>Established Patterns and Deviations</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern / standard</th>
+<th>How it is applied</th>
+<th>Deviation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kafka first</td>
+<td>External events tool, APIM, Kafka. Internal events direct</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Snowflake EDP system of record</td>
+<td>Raw landing of every event</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Canonical schema with generated wrappers</td>
+<td>One master schema</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Dead letter topic and replay</td>
+<td>Invalid events held</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Partition by user ID</td>
+<td>Keeps order per customer</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Pixel plus server-side CAPI</td>
+<td>Pixel stays, CAPI added with shared event_id</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Internal events bypass the tool</td>
+<td>Control licence cost and validation</td>
+<td>Yes. Deliberate</td>
+</tr>
+<tr>
+<td>Native destination forwarding</td>
+<td>Interim and contingency only</td>
+<td>Yes. Protects Mar 17. Switch-back date TBC</td>
+</tr>
+<tr>
+<td>APIM in front of Kafka</td>
+<td>Authenticated HTTPS from tool</td>
+<td>TBC. Some tools write to Kafka directly. Architecture to confirm</td>
+</tr>
+<tr>
+<td>Enterprise patterns for monitoring, secrets, CI/CD, hosting</td>
+<td>TBC</td>
+<td>TBC. Infrastructure Architect to confirm</td>
+</tr>
+</tbody></table>
+<h2>Technical Debt</h2>
+<p>Owners and target dates are TBC unless stated.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Description</th>
+<th>Origin</th>
+<th>Impact if not addressed</th>
+<th>Proposed remediation</th>
+<th>Owner</th>
+<th>Target date</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TD-01</td>
+<td>Interim native destination to Meta CAPI bypassing APIM and Kafka</td>
+<td>Introduced (only if Task 19 is no-go)</td>
+<td>Permanent contingency, two routes</td>
+<td>Replace with the Kafka route one destination at a time</td>
+<td>TBC</td>
+<td>TBC. Date required</td>
+</tr>
+<tr>
+<td>TD-02</td>
+<td>Adobe SDK and new SDK in parallel on web and apps</td>
+<td>Introduced</td>
+<td>Page performance cost, duplicate events</td>
+<td>Remove Adobe SDK at decommission</td>
+<td>TBC</td>
+<td>Before Mar 17, 2027</td>
+</tr>
+<tr>
+<td>TD-03</td>
+<td>Old app versions keep the Adobe Mobile SDK</td>
+<td>Inherited</td>
+<td>Misbehaviour when Adobe endpoints stop</td>
+<td>Test. Decide whether to force an update</td>
+<td>TBC</td>
+<td>Before Mar 17, 2027</td>
+</tr>
+<tr>
+<td>TD-04</td>
+<td>Product exclusion list hard-coded in Launch, exact-string match, fails open</td>
+<td>Inherited</td>
+<td>Restricted products could reach Meta</td>
+<td>One version-controlled list with owner. Consider fail-closed</td>
+<td>TBC</td>
+<td>TBC</td>
+</tr>
+<tr>
+<td>TD-05</td>
+<td>Liquorland has no data layer</td>
+<td>Inherited</td>
+<td>Blocks Liquorland events</td>
+<td>Build in Phase 2</td>
+<td>Sitecore team</td>
+<td>Before Phase 2</td>
+</tr>
+<tr>
+<td>TD-06</td>
+<td>Analytics and Target on legacy at.js in the same Launch property</td>
+<td>Inherited</td>
+<td>Accidental removal risk</td>
+<td>Rule-by-rule check. Leave unchanged</td>
+<td>TBC</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>TD-07</td>
+<td>Amperity batch backstop with less data than the RT CDP feed</td>
+<td>Introduced (only if adopted)</td>
+<td>Gaps in match data and latency</td>
+<td>Backstop only</td>
+<td>TBC</td>
+<td>TBC</td>
+</tr>
+<tr>
+<td>TD-08</td>
+<td>RT CDP real-time logic with no confirmed new home</td>
+<td>Inherited</td>
+<td>Functional gap at decommission</td>
+<td>Rehome in WS1</td>
+<td>WS1</td>
+<td>Before Mar 17, 2027</td>
+</tr>
+<tr>
+<td>TD-09</td>
+<td>Web events sent to Amperity through the Event Streams SDK, outside Kafka <em>(only if invoked)</em></td>
+<td>Introduced</td>
+<td>Second collection path, no schema validation, no EDP or Braze copy</td>
+<td>Retire or reconcile when the tool arrives</td>
+<td>TBC</td>
+<td>TBC</td>
+</tr>
+<tr>
+<td>TD-10</td>
+<td>Use cases running on 24-hour Snowflake batch data <em>(only if invoked)</em></td>
+<td>Introduced</td>
+<td>No real-time use cases</td>
+<td>Switch to the real-time feed when the platform is live</td>
+<td>TBC</td>
+<td>TBC</td>
+</tr>
+</tbody></table>
+<h1>Appendices</h1>
+<h2>Appendix A - Privacy Checklist</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Have we completed a PIA for submission to the privacy council? Not started</li>
+<li><input disabled="" type="checkbox"> Have we confirmed what data needs to be collected to support the use cases? Purchase and Identity events for the MVP. Full list TBC with the Task 1 audit</li>
+<li><input disabled="" type="checkbox"> Describe who needs to access the data (incl. operations) and under what circumstances. TBC. Roles for the tool, Kafka consumers, EDP, Braze and Amperity</li>
+<li><input disabled="" type="checkbox"> Are these access patterns using pre-established patterns of access? TBC</li>
+<li><input disabled="" type="checkbox"> Do we have specific requirements around seeding production data into non-prod environments? Test events must never reach production destinations. Seeding TBC</li>
+<li><input disabled="" type="checkbox"> Describe the flows of the PI data. See Integrations I01 to I16 and the Data Assessment</li>
+<li><input disabled="" type="checkbox"> Are these patterns using pre-established patterns? TBC</li>
+<li><input disabled="" type="checkbox"> Describe the components that are storing PI data. Tool (raw events, quarantine), Kafka (retention, dead letter), EDP raw tables, Amperity, Braze, Meta</li>
+<li><input disabled="" type="checkbox"> Are these storage patterns using pre-established patterns? TBC</li>
+</ul>
+<p>Last Updated: 2026-11-30</p>
+<h2>Appendix B - Document and Storage Policy Checklist</h2>
+<p>Does the solution store or process data relating to any of the following areas:</p>
+<ul>
+<li><input disabled="" type="checkbox"> Company Records</li>
+<li><input disabled="" type="checkbox"> Financial Records</li>
+<li><input disabled="" type="checkbox"> Risk, Regulatory and Compliance Records</li>
+<li><input disabled="" type="checkbox"> Contracts and Legal Documentation</li>
+<li><input disabled="" type="checkbox"> Employee Records</li>
+<li><input disabled="" type="checkbox"> Insurance/ Safety/ OHS / WorkCover Records</li>
+<li><input disabled="" type="checkbox"> Tax Records</li>
+<li><input checked="" disabled="" type="checkbox"> Personal Information</li>
+<li><input disabled="" type="checkbox"> Payment Card Industry (PCI) data. Not expected: events carry order numbers and products, not card data (to confirm)</li>
+<li><input disabled="" type="checkbox"> None of the above</li>
+</ul>
+<p>Last Updated: 2026-11-30</p>
+<p>Retention periods for the tool, Kafka and EDP raw tables are TBC and must conform to the Document Retention and Storage Policy.</p>
+</div></div>
+
+</body></html>

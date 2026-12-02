@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HLD: Amperity to Oracle Responsys Integration</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #d9e2ec; --bg: #f7f9fb; --card: #ffffff;
+    --accent: #1f5fa8; --accent-soft: #e6eef8;
+    --good: #1e7b4f; --good-soft: #e3f4ea;
+    --warn: #a35a00; --warn-soft: #fdf1df;
+    --bad: #a82a2a; --bad-soft: #fbe7e7;
+    --retire: #8a94a0; --grey-soft: #eef1f4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; font-size: 15px; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 40px 32px 64px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 20px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--accent); font-weight: 600; }
+  h1 { font-size: 28px; margin: 6px 0 12px; line-height: 1.25; }
+  h2 { font-size: 21px; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 26px 0 8px; }
+  h4 { font-size: 14px; margin: 18px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  code { background: var(--grey-soft); padding: 1px 5px; border-radius: 3px; font-size: 13px; }
+  .docinfo { border-collapse: collapse; font-size: 13px; }
+  .docinfo td { padding: 3px 18px 3px 0; }
+  .docinfo td:first-child { color: var(--muted); font-weight: 600; }
+  nav { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; margin-bottom: 8px; font-size: 13px; }
+  nav a { color: var(--accent); text-decoration: none; margin-right: 14px; white-space: nowrap; }
+  .note { background: var(--warn-soft); border-left: 5px solid var(--warn); padding: 12px 16px; border-radius: 6px; font-size: 14px; margin: 14px 0; }
+  .callout { background: var(--accent-soft); border-left: 5px solid var(--accent); padding: 14px 18px; border-radius: 6px; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font-size: 13.5px; margin: 8px 0 16px; }
+  th { text-align: left; background: var(--grey-soft); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .tbc { color: var(--warn); font-weight: 600; }
+  .pill { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 10px; font-weight: 600; }
+  .pill.h { background: var(--bad-soft); color: var(--bad); }
+  .pill.m { background: var(--warn-soft); color: var(--warn); }
+  .pill.l { background: var(--good-soft); color: var(--good); }
+  .pill.open { background: var(--accent-soft); color: var(--accent); }
+
+  /* Diagrams */
+  .flow { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin: 12px 0; }
+  .flow-title { font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+  .lane { display: flex; align-items: center; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+  .lane-label { width: 120px; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .node { border: 1.5px solid var(--ink); border-radius: 6px; padding: 7px 12px; font-size: 13px; background: #fff; }
+  .node.new { border-color: var(--good); background: var(--good-soft); font-weight: 600; }
+  .node.modify { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .node.retire { border-color: var(--retire); color: var(--retire); border-style: dashed; text-decoration: line-through; }
+  .node.out { border-color: var(--retire); background: var(--grey-soft); color: var(--muted); }
+  .node.manual { border-style: dashed; border-color: var(--warn); background: var(--warn-soft); }
+  .arrow { color: var(--muted); font-size: 18px; }
+  .arrow small { font-size: 11px; display: block; text-align: center; margin-top: -4px; }
+  .legend { font-size: 12px; color: var(--muted); margin-top: 10px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--ink); display: inline-block; }
+  .sw.new { border-color: var(--good); background: var(--good-soft); }
+  .sw.modify { border-color: var(--accent); background: var(--accent-soft); }
+  .sw.retire { border-color: var(--retire); border-style: dashed; }
+  .sw.out { border-color: var(--retire); background: var(--grey-soft); }
+  .sw.manual { border-color: var(--warn); background: var(--warn-soft); border-style: dashed; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="eyebrow">High Level Design &middot; WS1 Task 5 (shared with WS2)</div>
+  <h1>Amperity to Oracle Responsys Integration</h1>
+  <table class="docinfo">
+    <tr><td>Version</td><td>0.1</td></tr>
+    <tr><td>Status</td><td>Draft</td></tr>
+    <tr><td>Author</td><td class="tbc">TBC</td></tr>
+    <tr><td>Last updated</td><td>2026-11-16</td></tr>
+  </table>
+</header>
+
+<nav>
+  <a href="#overview">1. Overview</a>
+  <a href="#current">2. Current State</a>
+  <a href="#target">3. Target State</a>
+  <a href="#debt">4. Technical Debt</a>
+  <a href="#raid">5. RAID Log</a>
+</nav>
+
+<div class="note">Built from WS1 Task 5, the integration register (F-16, IP-10, IP-11, IP-12) and the scope matrix. Items marked <span class="tbc">TBC</span> are open in those sources. Nothing here has been confirmed with the teams named.</div>
+
+<!-- ============ 1. OVERVIEW ============ -->
+<h2 id="overview">1. Overview</h2>
+
+<h3>1.1 Business Objective</h3>
+<p><strong>Problem / opportunity:</strong> Audiences reach Responsys today through a semi-manual process from Adobe RT CDP (CSV export to an FTP staging folder, manual clean, re-upload to an import folder, import into a Profile Extension Table). It stops when RT CDP is decommissioned on <strong>17 March 2027</strong>. Responsys is being replaced by Braze (WS2), but Braze may not be live by that date.</p>
+<p><strong>Desired outcome:</strong> Amperity delivers audience files straight to the Responsys FTP import folders, with no manual step, so RT CDP can be switched off on time regardless of Braze timing. Once Braze is live, the Amperity destination is switched to Braze and the audience logic in Amperity doesn't change.</p>
+<p><strong>Success measures:</strong></p>
+<ul>
+  <li>A test audience for each profile key lands in the correct Responsys folder, to the agreed file conventions</li>
+  <li>Responsys team confirms the IDs match their profile tables and their Connect jobs read both folders</li>
+  <li>Failed deliveries raise an alert to a named owner</li>
+  <li>Manual download, clean and re-upload step is removed</li>
+</ul>
+
+<div class="callout"><strong>This task is the pipe, not the contents.</strong> It ends when a file lands in the correct Responsys FTP folder. Audiences, the data in each file, and any filtering or cleaning belong to the use case tasks (Task 3 trade offers, Task 7 registered not shopped).</div>
+
+<h3>1.2 High Level Business Requirements</h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+  <tr><td>BR-01</td><td>Replace the RT CDP to Responsys file transfer before 17 March 2027</td><td>Must</td></tr>
+  <tr><td>BR-02</td><td>Deliver Flybuys-keyed and Coles ID-keyed files to their own Responsys folders. Profiles are not merged</td><td>Must</td></tr>
+  <tr><td>BR-03</td><td>Remove the manual download, clean and re-upload step</td><td>Must</td></tr>
+  <tr><td>BR-04</td><td>One standard set of file conventions that every use case follows</td><td>Must</td></tr>
+  <tr><td>BR-05</td><td>Monitor delivery and alert on failure</td><td>Must</td></tr>
+  <tr><td>BR-06</td><td>Allow the destination to be switched to Braze later with no change to audience logic</td><td>Should</td></tr>
+  <tr><td>BR-07</td><td>Build and test the destinations before any use case is ready</td><td>Should</td></tr>
+</table>
+
+<h4>Out of Scope</h4>
+<ul>
+  <li>Which audiences are sent, what data they contain, and any filtering or cleaning (use case tasks)</li>
+  <li>Reading the files in Responsys: Connect jobs and imports into PETs (Responsys team)</li>
+  <li>Activation within Responsys: campaigns, programs, sends</li>
+  <li>Any change to the Responsys profile tables (profiles, email addresses, permissions)</li>
+  <li>The Responsys REST API (SFTP only)</li>
+  <li>The four orphaned legacy lists in Responsys (rehoming deferred until after Braze go-live)</li>
+  <li>Abandoned cart and browse journeys. These run off RT CDP's SDK event stream and can't be replaced by a batch feed (future home to decide in WS2 or WS3)</li>
+  <li>The Amperity to Braze connector (WS2)</li>
+</ul>
+
+<h3>1.3 Key Stakeholders</h3>
+<table>
+  <tr><th>Name</th><th>Role / Team</th><th>Involvement</th></tr>
+  <tr><td class="tbc">TBC</td><td>Amperity platform team</td><td>Owner (sending side), builds destinations</td></tr>
+  <tr><td class="tbc">TBC</td><td>Responsys team</td><td>Owner (receiving side): folders, credentials, file conventions, Connect jobs. Approver</td></tr>
+  <tr><td class="tbc">TBC</td><td>WS2 CEP Uplift (Braze)</td><td>Consulted: Braze go-live date, later switch</td></tr>
+  <tr><td class="tbc">TBC</td><td>Use case owners (Task 3 Trade offers, Task 7 RNS audiences)</td><td>Consulted: audiences, data, filtering, consent, cutover</td></tr>
+  <tr><td class="tbc">TBC</td><td>Adobe platform team (RT CDP)</td><td>Informed: RT CDP decommission</td></tr>
+  <tr><td class="tbc">TBC</td><td>Data team (Snowflake)</td><td>Informed: eligible list creation in the spoke</td></tr>
+</table>
+
+<!-- ============ 2. CURRENT STATE ============ -->
+<h2 id="current">2. Current State</h2>
+<p><strong>Summary:</strong> Adobe RT CDP exports audience CSVs to a staging folder on the Responsys FTP (automated). A person downloads each file, cleans it and re-uploads it to an import folder (manual). The file is then imported into a Responsys PET. Amperity has no Responsys destination today.</p>
+
+<h3>2.1 Current State Diagram</h3>
+<div class="flow">
+  <div class="flow-title">Today: RT CDP to Responsys</div>
+  <div class="lane">
+    <div class="node retire">Adobe RT CDP</div>
+    <div class="arrow">&rarr;<small>CSV export</small></div>
+    <div class="node">FTP staging folder</div>
+    <div class="arrow">&rarr;<small>manual</small></div>
+    <div class="node manual">Person: download, clean, re-upload</div>
+    <div class="arrow">&rarr;</div>
+    <div class="node">FTP import folder</div>
+    <div class="arrow">&rarr;<small>import</small></div>
+    <div class="node">Responsys PET</div>
+  </div>
+  <div class="legend">
+    <span><i class="sw retire"></i>Being decommissioned</span>
+    <span><i class="sw manual"></i>Manual step</span>
+    <span><i class="sw"></i>Existing, unchanged</span>
+  </div>
+</div>
+<p><strong>Diagram source:</strong> <span class="tbc">TBC (to build in draw.io)</span></p>
+
+<h3>2.2 Known Constraints</h3>
+<table>
+  <tr><th>ID</th><th>Constraint</th><th>Type</th><th>Source / Owner</th></tr>
+  <tr><td>C-01</td><td>RT CDP decommissioned 17 March 2027, stopping the current feed</td><td>Timeline</td><td>Adobe platform team</td></tr>
+  <tr><td>C-02</td><td>Amperity's Responsys destination sends CSV over SFTP (files.responsys.net) only. The remote folder is a required setting on the destination, with no documented per-orchestration override</td><td>Technical</td><td>Amperity docs</td></tr>
+  <tr><td>C-03</td><td>Flybuys ID and Coles ID profiles are not merged. One key per file, routed to its own folder</td><td>Technical</td><td>Design rule</td></tr>
+  <tr><td>C-04</td><td>Responsys IDs must match Amperity's user keys exactly (hashing, leading zeros, case, prefixes) or records won't match on load</td><td>Technical</td><td>Responsys team</td></tr>
+  <tr><td>C-05</td><td>Manual cleaning rules are undocumented. They are lost on retirement unless captured by the use case tasks</td><td>Technical</td><td>Use case owners</td></tr>
+  <tr><td>C-06</td><td>Responsys stays live only for the four orphaned lists after Braze go-live</td><td>Commercial</td><td>WS2</td></tr>
+  <tr><td>C-07</td><td>Current feed frequency and contents unknown</td><td>Technical</td><td>Adobe platform team</td></tr>
+</table>
+
+<h3>2.3 Impact Analysis</h3>
+<table>
+  <tr><th>Area affected</th><th>Description of impact</th><th>Impact</th><th>Mitigation / Action</th></tr>
+  <tr><td>Amperity</td><td>Two new SFTP destinations to build and maintain</td><td><span class="pill m">Medium</span></td><td>Build early, test with small audiences</td></tr>
+  <tr><td>Responsys FTP</td><td>Two import folders and credentials set up. Connect jobs must read both</td><td><span class="pill m">Medium</span></td><td>Named Responsys owner, agree conventions early</td></tr>
+  <tr><td>Manual operator</td><td>Manual step removed. Cleaning rules must be rebuilt upstream</td><td><span class="pill h">High</span></td><td>Use case tasks document and move rules (spoke list creation preferred, else Amperity filters)</td></tr>
+  <tr><td>Trade offer process (Task 3)</td><td>Cutover from RT CDP onto this integration</td><td><span class="pill h">High</span></td><td>Use case owns cutover and parallel checks</td></tr>
+  <tr><td>RT CDP</td><td>Export destination switched off</td><td><span class="pill l">Low</span></td><td>Cutover after use cases confirmed</td></tr>
+  <tr><td>Braze (WS2)</td><td>Destination later swapped to Braze</td><td><span class="pill l">Low</span></td><td>Keep audience logic independent of destination</td></tr>
+</table>
+
+<!-- ============ 3. TARGET STATE ============ -->
+<h2 id="target">3. Target State</h2>
+<p><strong>Summary:</strong> Amperity holds Flybuys and Coles ID profiles as separate user keys. Two Amperity destinations (one per key) send CSV files over SFTP to two Responsys import folders. A <code>.DONE</code> file follows each file. The Responsys team reads the folders (out of scope). When Braze is live the destinations are replaced by the Amperity to Braze connector.</p>
+
+<h3>3.1 Target State Diagram</h3>
+<div class="flow">
+  <div class="flow-title">Interim (live before 17 March 2027)</div>
+  <div class="lane">
+    <div class="lane-label">Flybuys</div>
+    <div class="node">Flybuys profiles<br><small>key: Flybuys ID</small></div>
+    <div class="arrow">&rarr;</div>
+    <div class="node new">Amperity destination:<br>Responsys - Flybuys</div>
+    <div class="arrow">&rarr;<small>SFTP CSV + .DONE</small></div>
+    <div class="node new">FTP Flybuys import folder</div>
+    <div class="arrow">&rarr;</div>
+    <div class="node out">Responsys Connect, PET</div>
+  </div>
+  <div class="lane">
+    <div class="lane-label">Coles ID</div>
+    <div class="node">Coles ID profiles<br><small>key: Coles ID</small></div>
+    <div class="arrow">&rarr;</div>
+    <div class="node new">Amperity destination:<br>Responsys - Coles ID</div>
+    <div class="arrow">&rarr;<small>SFTP CSV + .DONE</small></div>
+    <div class="node new">FTP Coles ID import folder</div>
+    <div class="arrow">&rarr;</div>
+    <div class="node out">Responsys Connect, PET</div>
+  </div>
+  <div class="lane">
+    <div class="lane-label">Later</div>
+    <div class="node modify">Amperity</div>
+    <div class="arrow">&rarr;<small>OOTB connector</small></div>
+    <div class="node out">Braze (WS2)</div>
+    <div class="arrow">&nbsp;&nbsp;Responsys destinations switched off</div>
+  </div>
+  <div class="legend">
+    <span><i class="sw new"></i>New</span>
+    <span><i class="sw modify"></i>Modify</span>
+    <span><i class="sw out"></i>Out of scope (other team)</span>
+    <span><i class="sw"></i>Existing, unchanged</span>
+  </div>
+</div>
+<p><strong>Diagram source:</strong> <span class="tbc">TBC (to build in draw.io)</span></p>
+
+<h3>3.2 Interface Details</h3>
+<h4>Inbound</h4>
+<table>
+  <tr><th>ID</th><th>Source system</th><th>Data / payload</th><th>Method</th><th>Frequency</th><th>Owner</th></tr>
+  <tr><td>IN-01</td><td>Use case audiences in Amperity (Flybuys-keyed)</td><td>Audience with Flybuys ID and use case columns</td><td>Amperity orchestration or campaign</td><td class="tbc">Per use case</td><td>Use case owner</td></tr>
+  <tr><td>IN-02</td><td>Use case audiences in Amperity (Coles ID-keyed)</td><td>Audience with Coles ID and use case columns</td><td>Amperity orchestration or campaign</td><td class="tbc">Per use case</td><td>Use case owner</td></tr>
+</table>
+<h4>Outbound</h4>
+<table>
+  <tr><th>ID</th><th>Target system</th><th>Data / payload</th><th>Method</th><th>Frequency</th><th>Owner</th></tr>
+  <tr><td>OUT-01</td><td>Responsys FTP: Flybuys import folder</td><td>CSV + <code>.DONE</code></td><td>Amperity SFTP destination, files.responsys.net</td><td class="tbc">Per use case</td><td>Amperity platform team</td></tr>
+  <tr><td>OUT-02</td><td>Responsys FTP: Coles ID import folder</td><td>CSV + <code>.DONE</code></td><td>Amperity SFTP destination, files.responsys.net</td><td class="tbc">Per use case</td><td>Amperity platform team</td></tr>
+</table>
+<p>The Responsys side (Connect jobs, imports into PETs) is owned by the Responsys team and is out of scope.</p>
+
+<h3>3.3 Data Flow</h3>
+<table>
+  <tr><th>Step</th><th>From</th><th>To</th><th>Description</th><th>Trigger / schedule</th></tr>
+  <tr><td>1</td><td>Use case task</td><td>Amperity</td><td>Audience built and sent through the destination matching its key</td><td>Per use case</td></tr>
+  <tr><td>2</td><td>Amperity</td><td>Responsys FTP (correct folder)</td><td>CSV delivered over SFTP to the destination's remote folder</td><td>Per use case schedule</td></tr>
+  <tr><td>3</td><td>Amperity</td><td>Responsys FTP</td><td><code>.DONE</code> success file sent after each file</td><td>After each file</td></tr>
+  <tr><td>4</td><td>Amperity</td><td>Owner</td><td>Failed delivery raises an alert</td><td>On failure</td></tr>
+  <tr><td>5</td><td>Responsys team</td><td>Responsys PET</td><td>Connect job reads the folder and imports (out of scope)</td><td class="tbc">TBC (scheduled or manual)</td></tr>
+</table>
+<p>An audience containing both profile types is sent through both destinations as two files. Flybuys and Coles ID are never mixed in one file.</p>
+
+<h3>3.4 Data Model</h3>
+<table>
+  <tr><th>Entity</th><th>Grain</th><th>Key</th><th>Description</th><th>PII</th></tr>
+  <tr><td>Flybuys audience file</td><td>One row per Flybuys profile in the audience</td><td>Flybuys ID (first column)</td><td>Key plus use case columns. Full current audience, not a delta</td><td>Y (depends on columns)</td></tr>
+  <tr><td>Coles ID audience file</td><td>One row per Coles ID profile in the audience</td><td>Coles ID (first column)</td><td>Key plus use case columns. Full current audience, not a delta</td><td>Y (depends on columns)</td></tr>
+  <tr><td>Completion file</td><td>One per audience file</td><td>Filename</td><td><code>.DONE</code> marker</td><td>N</td></tr>
+</table>
+
+<h4>File conventions (to agree once with the Responsys team)</h4>
+<table>
+  <tr><th>Item</th><th>Proposal</th><th>To confirm with Responsys team</th></tr>
+  <tr><td>Key column</td><td>Flybuys ID or Coles ID, always the first column</td><td>Column name and format expected</td></tr>
+  <tr><td>Format</td><td>CSV with header, same on both destinations</td><td>Delimiter, quoting, encoding, line ending, compression, encryption</td></tr>
+  <tr><td>Filename</td><td><code>&lt;use case&gt;_&lt;audience&gt;_&lt;key type&gt;_&lt;timestamp&gt;.csv</code></td><td>Pattern their Connect jobs expect</td></tr>
+  <tr><td>Completion</td><td><code>.DONE</code> file after each file</td><td>Whether their jobs use it</td></tr>
+  <tr><td>Refresh</td><td>Full current audience each time</td><td>Suits how they load PETs</td></tr>
+</table>
+
+<h3>3.5 Non-Functional Requirements</h3>
+<h4>SLA / OLA</h4>
+<table>
+  <tr><th>ID</th><th>Type</th><th>Measure</th><th>Target</th><th>Owner</th></tr>
+  <tr><td>NFR-01</td><td>OLA</td><td>File delivered to the correct folder after the audience run</td><td class="tbc">TBC with use cases</td><td>Amperity platform team</td></tr>
+  <tr><td>NFR-02</td><td>OLA</td><td>Responsys Connect job picks up file after delivery</td><td class="tbc">TBC</td><td>Responsys team</td></tr>
+  <tr><td>NFR-03</td><td>OLA</td><td>Alert response time for failed delivery</td><td class="tbc">TBC</td><td>Amperity platform team</td></tr>
+</table>
+<h4>Observability</h4>
+<table>
+  <tr><th>Area</th><th>Approach</th><th>Alert / threshold</th><th>Owner</th></tr>
+  <tr><td>Logging</td><td>Amperity destination run history per file</td><td class="tbc">TBC</td><td>Amperity platform team</td></tr>
+  <tr><td>Monitoring</td><td>Delivery success per destination, <code>.DONE</code> present</td><td>Any missing or late file</td><td>Amperity platform team</td></tr>
+  <tr><td>Alerting</td><td>Failed delivery alerts to a named owner. Load failures inside Responsys monitored by the Responsys team</td><td>Any failed delivery</td><td>Amperity platform team, Responsys team</td></tr>
+</table>
+<h4>Data Quality</h4>
+<table>
+  <tr><th>Check</th><th>Where applied</th><th>Threshold</th><th>Action on failure</th></tr>
+  <tr><td>Consistency: IDs match Responsys profile tables</td><td>Test files, confirmed by Responsys team</td><td class="tbc">Agreed match rate</td><td>Fix key format before cutover</td></tr>
+  <tr><td>Consistency: one key type per file, routed to the matching folder</td><td>Destination design</td><td>100%</td><td>Block and fix</td></tr>
+  <tr><td>Completeness: file meets agreed conventions</td><td>Test and ongoing</td><td>100%</td><td>Fix destination settings</td></tr>
+  <tr><td>Audience content, filters, cleaning, consent</td><td>Use case tasks</td><td colspan="2">Out of scope for this task</td></tr>
+</table>
+
+<h3>3.6 Established Patterns</h3>
+<table>
+  <tr><th>Pattern / standard</th><th>How it is applied</th><th>Deviation</th></tr>
+  <tr><td>Capability vs use case split</td><td>This task covers the pipe. Use case tasks own audiences, data and filtering</td><td>N</td></tr>
+  <tr><td>Per-profile activation (no golden ID)</td><td>Flybuys and Coles ID profiles stay separate and each is contacted on its own</td><td>N</td></tr>
+  <tr><td>Amperity OOTB Responsys destination</td><td>CSV over SFTP, <code>.DONE</code> success file</td><td>N</td></tr>
+  <tr><td>Destination-agnostic audience logic</td><td>Audience logic in Amperity doesn't change when switching to Braze</td><td>N</td></tr>
+</table>
+
+<div class="callout"><strong>Why two destinations.</strong> The remote folder is set on the destination itself, with no documented per-campaign override, so Flybuys and Coles ID files need one destination each. Both can share one SFTP credential if that user can access both folders. <span class="tbc">To confirm with Amperity</span> whether an override exists. If the Responsys team can read from a single folder, one destination is enough, with files told apart by filename pattern.</div>
+
+<!-- ============ 4. TECHNICAL DEBT ============ -->
+<h2 id="debt">4. Technical Debt</h2>
+<table>
+  <tr><th>ID</th><th>Description</th><th>Origin</th><th>Impact if not addressed</th><th>Remediation</th><th>Owner</th><th>Target date</th></tr>
+  <tr><td>TD-01</td><td>Interim SFTP file feed to a platform being retired</td><td>Introduced</td><td>Effort spent on a short-lived route</td><td>Switch to Braze connector after go-live and turn off the destinations</td><td>Amperity platform team, WS2</td><td class="tbc">After Braze go-live</td></tr>
+  <tr><td>TD-02</td><td>Manual cleaning rules undocumented</td><td>Inherited</td><td>Business logic lost at cutover</td><td>Document and move upstream (use case tasks)</td><td>Use case owners</td><td class="tbc">Before cutover</td></tr>
+  <tr><td>TD-03</td><td>Four orphaned Responsys lists</td><td>Inherited</td><td>Responsys can't be fully retired</td><td>Rehome after Braze go-live (WS2)</td><td>Responsys team</td><td class="tbc">TBC</td></tr>
+  <tr><td>TD-04</td><td>Two destinations because remote folder is fixed per destination</td><td>Introduced</td><td>Duplicate configuration to maintain</td><td>Collapse to one if a per-campaign override or single folder is possible</td><td>Amperity platform team</td><td class="tbc">TBC</td></tr>
+</table>
+
+<!-- ============ 5. RAID ============ -->
+<h2 id="raid">5. RAID Log</h2>
+
+<h3>5.1 Risks</h3>
+<table>
+  <tr><th>ID</th><th>Risk</th><th>L</th><th>I</th><th>Mitigation</th><th>Owner</th><th>Status</th></tr>
+  <tr><td>R-01</td><td>Integration and use case cutovers not live before 17 March 2027</td><td>M</td><td>H</td><td>Build destinations early (they need no audience), plug in use cases as ready</td><td>Amperity platform team</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-02</td><td>ID formats differ between Amperity and Responsys, so records are rejected</td><td>M</td><td>H</td><td>Confirm with Responsys team first, test files</td><td>Responsys team</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-03</td><td>No named Responsys owner to read the folders or agree conventions</td><td>M</td><td>H</td><td>Name an owner before build</td><td>Programme</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-04</td><td>Cleaning rules lost, so wrong people are contacted</td><td>M</td><td>H</td><td>Document rules, rebuild upstream, parallel check</td><td>Use case owners</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-05</td><td>Braze live close to 17 March makes this interim build wasted effort</td><td>L</td><td>M</td><td>Confirm Braze date, decide early</td><td>WS2</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-06</td><td>Per-campaign folder override doesn't exist (or does) and changes the design</td><td>M</td><td>L</td><td>Confirm with Amperity</td><td>Amperity platform team</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>R-07</td><td>Abandoned cart and browse journeys have no replacement after RT CDP</td><td>M</td><td>H</td><td>Decide future home in WS2 or WS3</td><td>WS2, WS3</td><td><span class="pill open">Open</span></td></tr>
+</table>
+
+<h3>5.2 Assumptions</h3>
+<table>
+  <tr><th>ID</th><th>Assumption</th><th>Validated by</th><th>Status</th></tr>
+  <tr><td>A-01</td><td>Flybuys IDs and Coles IDs in Amperity are the same as in the Responsys profile tables</td><td>Responsys team</td><td>Unvalidated</td></tr>
+  <tr><td>A-02</td><td>Remote folder can't be set per orchestration or campaign (from docs)</td><td>Amperity</td><td>Unvalidated</td></tr>
+  <tr><td>A-03</td><td>One Responsys SFTP user can access both folders</td><td>Responsys team</td><td>Unvalidated</td></tr>
+  <tr><td>A-04</td><td>Each file is a full current audience, which suits how PETs are loaded</td><td>Responsys team</td><td>Unvalidated</td></tr>
+</table>
+
+<h3>5.3 Issues</h3>
+<table>
+  <tr><th>ID</th><th>Issue</th><th>Impact</th><th>Action</th><th>Owner</th><th>Status</th></tr>
+  <tr><td>I-01</td><td>Current RT CDP export frequency and contents unknown</td><td>Can't size or schedule the replacement</td><td>Ask Adobe platform and Responsys teams</td><td class="tbc">TBC</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>I-02</td><td>PET import trigger unknown (scheduled Connect job or manual), and which PETs and campaigns use it</td><td>Can't confirm the Responsys side</td><td>Ask Responsys team</td><td class="tbc">TBC</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>I-03</td><td>Manual cleaning rules not documented</td><td>Risk to use case cutover</td><td>Document (use case tasks)</td><td class="tbc">TBC</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>I-04</td><td>Owner of the manual step unknown</td><td>Hard to hand over or retire</td><td>Identify</td><td class="tbc">TBC</td><td><span class="pill open">Open</span></td></tr>
+</table>
+
+<h3>5.4 Dependencies</h3>
+<table>
+  <tr><th>ID</th><th>Dependency</th><th>Direction</th><th>Owner</th><th>Needed by</th><th>Status</th></tr>
+  <tr><td>D-01</td><td>Responsys admin access: FTP folders and SFTP credentials</td><td>Depends on</td><td>Responsys team</td><td>Before build</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-02</td><td>Agreed file conventions and confirmed ID match</td><td>Depends on</td><td>Responsys team</td><td>Before test</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-03</td><td>Responsys Connect jobs ready to read both folders</td><td>Depends on</td><td>Responsys team</td><td>Before cutover</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-04</td><td>Amperity admin access to create destinations</td><td>Depends on</td><td>Amperity platform team</td><td>Before build</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-05</td><td>Braze go-live date and Amperity to Braze destination (WS2)</td><td>Depends on</td><td>WS2</td><td>Decision on interim worth</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-06</td><td>Task 3 and Task 7 use cases consume this integration</td><td>Depended on by</td><td>Use case owners</td><td>Before RT CDP switch-off</td><td><span class="pill open">Open</span></td></tr>
+  <tr><td>D-07</td><td>Task 1 Amperity writeback (reconcile and measure sends). Nice to have</td><td>Related</td><td>Data team</td><td>Optional</td><td><span class="pill open">Open</span></td></tr>
+</table>
+
+<h3>Open Questions</h3>
+<ul>
+  <li>Who on the Responsys team owns reading the files and agrees the file conventions?</li>
+  <li>What ID column name, filename pattern and completion file do they need?</li>
+  <li>Can the remote folder on an Amperity Responsys destination be set per orchestration or campaign?</li>
+  <li>Do Flybuys and Coles ID files need separate folders, or can one folder be used with separate filename patterns?</li>
+  <li>Can one Responsys SFTP user access both folders?</li>
+  <li>Are abandoned cart and browse journeys run in Responsys today? What replaces them after RT CDP?</li>
+  <li>What is the Braze go-live date, and does it make this interim integration unnecessary?</li>
+</ul>
+
+<p style="margin-top:36px;color:var(--muted);font-size:13px;">References: <a href="https://docs.amperity.com/operator/destination_oracle_responsys.html">Configure destinations for Oracle Responsys</a> &middot; <a href="https://docs.amperity.com/operator/campaign_oracle_responsys.html">Configure campaigns for Oracle Responsys</a></p>
+
+</div>
+</body>
+</html>

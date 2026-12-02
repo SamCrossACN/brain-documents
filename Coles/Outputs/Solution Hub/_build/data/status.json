@@ -1,0 +1,9 @@
+{
+  "_help": "Build tracker. Add an entry for a component (key = component id) or a task (key = task id such as ws3-t13) and rebuild. stage must be one of the stages listed below (or 'Blocked'). progress is 0 to 100. Leave an item out and it shows as 'Not yet tracked'. Nothing here has been confirmed with the delivery teams yet: it is deliberately empty.",
+  "stages": ["Not started", "Discovery", "Design", "Build", "Test / parallel run", "Live"],
+  "decommission_stages": ["Not started", "Cutover plan", "Parallel run", "Switched off"],
+  "example": {
+    "kafka": {"stage": "Design", "progress": 20, "updated": "2026-11-20", "target": "2027-01-29", "next": "Agree topic strategy with Integrations", "blocker": "", "note": ""}
+  },
+  "items": {}
+}

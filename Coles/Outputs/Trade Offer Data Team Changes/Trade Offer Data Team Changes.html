@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trade Offer Process: What Changes for the Data Teams</title>
+<style>
+  :root {
+    --ink: #1f2933;
+    --muted: #52606d;
+    --line: #d9e2ec;
+    --bg: #f7f9fb;
+    --card: #ffffff;
+    --accent: #1f5fa8;
+    --accent-soft: #e6eef8;
+    --good: #1e7b4f;
+    --good-soft: #e3f4ea;
+    --warn: #a35a00;
+    --warn-soft: #fdf1df;
+    --bad: #a82a2a;
+    --bad-soft: #fbe7e7;
+    --retire: #8a94a0;
+    --data: #5b3fa0;
+    --data-soft: #efeaf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  .page { max-width: 1080px; margin: 0 auto; padding: 40px 32px 64px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 28px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--accent); font-weight: 600; }
+  h1 { font-size: 28px; margin: 6px 0 8px; line-height: 1.25; }
+  .meta { color: var(--muted); font-size: 13px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 22px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+
+  .summary {
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    padding: 18px 22px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+  }
+  .summary strong.lbl { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 6px; }
+  .summary ul { margin-bottom: 0; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .card h4 { margin: 0 0 6px; font-size: 14px; }
+  .card p, .card li { font-size: 14px; color: var(--muted); }
+  .card ul { padding-left: 18px; margin-bottom: 0; }
+  .card.good { border-top: 4px solid var(--good); }
+  .card.warn { border-top: 4px solid var(--warn); }
+  .card.bad { border-top: 4px solid var(--bad); }
+  .card.accent { border-top: 4px solid var(--accent); }
+  .card.data { border-top: 4px solid var(--data); }
+
+  /* State tabs header */
+  .state-head { display: flex; align-items: center; gap: 10px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .state-head h2 { margin: 0; padding: 0; border: none; }
+  .pill { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .pill.current { background: #eef2f6; color: var(--muted); }
+  .pill.interim { background: var(--warn-soft); color: var(--warn); }
+  .pill.target { background: var(--good-soft); color: var(--good); }
+
+  /* Flow diagrams */
+  .flow { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; margin: 12px 0; }
+  .flow-title { font-weight: 600; font-size: 14px; margin-bottom: 12px; }
+  .lane { display: flex; align-items: center; gap: 8px; margin: 10px 0; flex-wrap: wrap; }
+  .lane-label { width: 130px; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .node { border: 1.5px solid var(--ink); border-radius: 6px; padding: 7px 12px; font-size: 13px; background: #fff; white-space: nowrap; }
+  .node.data { border-color: var(--data); background: var(--data-soft); font-weight: 600; }
+  .node.manual { border-color: var(--bad); background: var(--bad-soft); }
+  .node.retire { border-color: var(--retire); color: var(--retire); border-style: dashed; text-decoration: line-through; }
+  .node.new { border-color: var(--good); background: var(--good-soft); font-weight: 600; }
+  .arrow { color: var(--muted); font-size: 18px; }
+  .arrow.manual { color: var(--bad); font-weight: 700; }
+  .flow-note { font-size: 12.5px; color: var(--muted); margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin: 6px 0 4px; }
+  .legend span.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1.5px solid; }
+  .sw.data { background: var(--data-soft); border-color: var(--data) !important; }
+  .sw.manual { background: var(--bad-soft); border-color: var(--bad) !important; }
+  .sw.new { background: var(--good-soft); border-color: var(--good) !important; }
+  .sw.retire { background: #fff; border-color: var(--retire) !important; border-style: dashed !important; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 13.5px; margin: 12px 0; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef2f6; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  th.interim { background: var(--warn-soft); color: var(--warn); }
+  th.target { background: var(--good-soft); color: var(--good); }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 600; width: 20%; }
+  .chg { color: var(--warn); font-weight: 600; }
+  .same { color: var(--muted); }
+  .gone { color: var(--bad); font-weight: 600; }
+  .newtxt { color: var(--good); font-weight: 600; }
+
+  .owner { display: inline-block; font-size: 11px; background: var(--data-soft); color: var(--data); padding: 1px 8px; border-radius: 10px; margin: 2px 4px 2px 0; font-weight: 600; white-space: nowrap; }
+  .owner.plat { background: #eef2f6; color: var(--muted); }
+  .tbc { display: inline-block; font-size: 11px; background: var(--warn-soft); color: var(--warn); padding: 1px 8px; border-radius: 10px; font-weight: 600; margin-left: 4px; }
+
+  /* Stop / Keep / Start */
+  .skz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); margin: 10px 0 18px; }
+  .skz > div { padding: 14px 16px; font-size: 14px; }
+  .skz > div + div { border-left: 1px solid var(--line); }
+  .skz h5 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .skz .stop h5 { color: var(--bad); }
+  .skz .keep h5 { color: var(--muted); }
+  .skz .start h5 { color: var(--good); }
+  .skz .stop { background: #fefafa; }
+  .skz .start { background: #f8fcf9; }
+  .skz ul { padding-left: 18px; margin: 0; }
+  .skz li { margin-bottom: 6px; }
+
+  .team-head { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 4px; }
+  .team-head h3 { margin: 0; }
+  .team-head .role { font-size: 13px; color: var(--muted); }
+
+  ol.qs { padding-left: 22px; }
+  ol.qs li { margin-bottom: 8px; }
+
+  .callout { background: var(--warn-soft); border-left: 5px solid var(--warn); padding: 14px 18px; border-radius: 6px; margin: 14px 0; font-size: 14px; }
+  .callout.info { background: var(--accent-soft); border-left-color: var(--accent); }
+
+  footer { margin-top: 48px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; }
+
+  @media (max-width: 860px) {
+    .grid-3, .grid-2, .skz { grid-template-columns: 1fr; }
+    .skz > div + div { border-left: none; border-top: 1px solid var(--line); }
+    .lane-label { width: 100%; }
+  }
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    .page { padding: 0; max-width: none; }
+    h2, .state-head, .team-head { break-after: avoid; }
+    .flow, table, .card, .skz { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="eyebrow">WS1 CDP Consolidation &middot; Task 3 &middot; Trade Offer Process</div>
+  <h1>Trade Offer Process: What Changes for the Data Teams</h1>
+  <div class="meta">Covers the EDP team and the Snowflake spoke teams (Customer Insights, CDH, Marketing) &middot; Interim state for Adobe RT CDP decommission (17 March 2027) and target state after it &middot; Working draft, November 2026</div>
+</header>
+
+<div class="summary">
+  <strong class="lbl">In short</strong>
+  <ul>
+    <li><strong>Interim:</strong> the Customer Insights spoke still builds the trade offer eligible lists with the same SQL. The CSV export and SFTP upload to Adobe RT CDP stop. Instead, the list is written to a staging table in EDP and shared with Amperity over the secure data share. Amperity then sends it to Adobe Target and Responsys. The manual upload to HCL Management Center doesn't change.</li>
+    <li><strong>Target:</strong> data teams stop building audiences. Eligibility logic moves into Amperity. The data teams' job becomes landing every input attribute in EDP, sharing it with Amperity, and taking back audience membership and the golden ID. The Customer Insights spoke is folded into EDP and the CDH spoke is decommissioned.</li>
+    <li><strong>The biggest change is in who owns what.</strong> Spoke teams move from building and sending audiences to supplying data. The EDP team becomes the single route from Snowflake into Amperity.</li>
+  </ul>
+</div>
+
+<h3>Who counts as a "data team" here</h3>
+<div class="grid-3">
+  <div class="card data">
+    <h4>EDP team</h4>
+    <p>Owns the Enterprise Data Platform hub, the Unified Customer Data Store and the bidirectional EDP &harr; Amperity bridge (secure data share).</p>
+  </div>
+  <div class="card data">
+    <h4>Customer Insights spoke team</h4>
+    <p>Owns the Insights spoke where trade offer eligible lists are built today with SQL. This is the team whose day-to-day process changes most.</p>
+  </div>
+  <div class="card data">
+    <h4>CDH and Marketing spoke teams</h4>
+    <p>CDH is a spoke despite its name. It shares profile data with Amperity today but plays no direct part in trade offers. No trade offer role has been identified for the Marketing spoke yet <span class="tbc">to confirm</span>.</p>
+  </div>
+</div>
+
+<!-- ============ AT A GLANCE ============ -->
+<h2>At a glance</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Dimension</th>
+      <th>Current</th>
+      <th class="interim">Interim (by 17 Mar 2027)</th>
+      <th class="target">Target</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Where eligibility logic lives</td>
+      <td>Insights spoke (SQL)</td>
+      <td><span class="same">Insights spoke (SQL), unchanged</span></td>
+      <td><span class="chg">Amperity segment logic</span></td>
+    </tr>
+    <tr>
+      <td>Who builds the audience</td>
+      <td>Customer Insights team</td>
+      <td><span class="same">Customer Insights team</span></td>
+      <td><span class="chg">Amperity users (marketing / Amperity platform team)</span></td>
+    </tr>
+    <tr>
+      <td>How the list leaves Snowflake</td>
+      <td>Manual CSV export, then SFTP to RT CDP</td>
+      <td><span class="chg">Automated: spoke &rarr; EDP staging table &rarr; secure data share &rarr; Amperity</span></td>
+      <td><span class="chg">Not a list any more. Input attributes flow EDP &rarr; Amperity (share in)</span></td>
+    </tr>
+    <tr>
+      <td>Responsys email cleaning rules</td>
+      <td>Applied by hand to the CSV before upload</td>
+      <td><span class="chg">Built into the spoke SQL (preferred) or added as simple Amperity filters</span></td>
+      <td><span class="chg">Part of the Amperity segment logic</span></td>
+    </tr>
+    <tr>
+      <td>Offer platform feed</td>
+      <td>Manual CSV upload to HCL Management Center</td>
+      <td><span class="same">Manual CSV upload to HCL Management Center, unchanged</span></td>
+      <td><span class="chg">Amperity &rarr; Eagle Eye (out-of-the-box connector)</span></td>
+    </tr>
+    <tr>
+      <td>Data flowing back to EDP</td>
+      <td>None</td>
+      <td><span class="same">None for trade offers</span> (golden ID writeback built in parallel)</td>
+      <td><span class="newtxt">Audience membership, golden ID and Amperity attributes (share out)</span></td>
+    </tr>
+    <tr>
+      <td>Manual handoffs owned by data teams</td>
+      <td>3 (CSV to RT CDP, CSV to HCL, cleaning)</td>
+      <td>1 (CSV to HCL)</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Snowflake estate involved</td>
+      <td>EDP, Insights spoke, Marketing spoke, CDH spoke</td>
+      <td>EDP, Insights spoke, Marketing spoke, CDH spoke (CDH running in parallel with the new bridge)</td>
+      <td>EDP only (Insights data consolidated in, CDH decommissioned)</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ============ FLOWS ============ -->
+<h2>How the flow changes</h2>
+<div class="legend">
+  <span><span class="sw data"></span>Data team owned</span>
+  <span><span class="sw manual"></span>Manual step</span>
+  <span><span class="sw new"></span>New in this state</span>
+  <span><span class="sw retire"></span>Retired</span>
+</div>
+
+<div class="flow">
+  <div class="flow-title">Current state <span class="pill current">today</span></div>
+  <div class="lane">
+    <span class="lane-label">Marketing path</span>
+    <span class="node data">Insights spoke: SQL builds list</span><span class="arrow manual">&rarr;</span>
+    <span class="node manual">CSV export</span><span class="arrow manual">&rarr;</span>
+    <span class="node manual">SFTP</span><span class="arrow">&rarr;</span>
+    <span class="node">Adobe RT CDP</span><span class="arrow">&rarr;</span>
+    <span class="node">Adobe Target</span>
+  </div>
+  <div class="lane">
+    <span class="lane-label"></span>
+    <span class="node">Adobe RT CDP</span><span class="arrow manual">&rarr;</span>
+    <span class="node manual">CSV + cleaning + SFTP</span><span class="arrow">&rarr;</span>
+    <span class="node">Responsys</span>
+  </div>
+  <div class="lane">
+    <span class="lane-label">Offer path</span>
+    <span class="node data">Insights spoke CSV</span><span class="arrow manual">&rarr;</span>
+    <span class="node manual">Manual import</span><span class="arrow">&rarr;</span>
+    <span class="node">HCL Management Center</span>
+  </div>
+  <div class="flow-note">The same spoke-built list feeds both paths. Every step after the SQL is manual. EDP plays no part in trade offers today.</div>
+</div>
+
+<div class="flow">
+  <div class="flow-title">Interim state <span class="pill interim">by 17 Mar 2027</span></div>
+  <div class="lane">
+    <span class="lane-label">Marketing path</span>
+    <span class="node data">Insights spoke: SQL + cleaning rules</span><span class="arrow">&rarr;</span>
+    <span class="node data new">EDP staging table</span><span class="arrow">&rarr;</span>
+    <span class="node data new">Secure data share (bridge)</span><span class="arrow">&rarr;</span>
+    <span class="node new">Amperity</span>
+  </div>
+  <div class="lane">
+    <span class="lane-label"></span>
+    <span class="node new">Amperity</span><span class="arrow">&rarr;</span>
+    <span class="node">Adobe Customer Attributes</span><span class="arrow">&rarr;</span>
+    <span class="node">Adobe Target</span>
+    <span style="width:14px"></span>
+    <span class="node new">Amperity</span><span class="arrow">&rarr;</span>
+    <span class="node">Responsys</span>
+  </div>
+  <div class="lane">
+    <span class="lane-label">Offer path</span>
+    <span class="node data">Insights spoke CSV</span><span class="arrow manual">&rarr;</span>
+    <span class="node manual">Manual import (unchanged)</span><span class="arrow">&rarr;</span>
+    <span class="node">HCL Management Center</span>
+  </div>
+  <div class="lane">
+    <span class="lane-label">Retired</span>
+    <span class="node retire">CSV / SFTP to RT CDP</span>
+    <span class="node retire">Adobe RT CDP</span>
+    <span class="node retire">Manual Responsys upload</span>
+  </div>
+  <div class="flow-note">Only the delivery route changes. Amperity treats the list as an input, for example one eligibility flag per customer, and sends it on without recalculating eligibility. Both paths still use the same spoke list, so they can't drift apart.<br>
+  <strong>Contingency:</strong> if routing through EDP proves too complex during design, a direct spoke &rarr; Amperity share can be used as a temporary fallback. The go/no-go call is made in design.</div>
+</div>
+
+<div class="flow">
+  <div class="flow-title">Target state <span class="pill target">after decommission</span></div>
+  <div class="lane">
+    <span class="lane-label">Inputs</span>
+    <span class="node data">Source data incl. consolidated Insights data</span><span class="arrow">&rarr;</span>
+    <span class="node data">EDP: Unified Customer Data Store</span><span class="arrow">&rarr;</span>
+    <span class="node data">Share in</span><span class="arrow">&rarr;</span>
+    <span class="node new">Amperity: audience built here</span>
+  </div>
+  <div class="lane">
+    <span class="lane-label">Activation</span>
+    <span class="node new">Amperity</span><span class="arrow">&rarr;</span>
+    <span class="node">Adobe Target</span>
+    <span class="node new">Braze</span>
+    <span class="node new">Eagle Eye</span>
+    <span class="arrow">&middot;</span>
+    <span class="node new">Eagle Eye</span><span class="arrow">&rarr;</span><span class="node new">Braze (customer wallet)</span>
+  </div>
+  <div class="lane">
+    <span class="lane-label">Writeback</span>
+    <span class="node new">Amperity</span><span class="arrow">&rarr;</span>
+    <span class="node data new">Share out</span><span class="arrow">&rarr;</span>
+    <span class="node data">EDP: audience membership, golden ID, attributes</span>
+  </div>
+  <div class="lane">
+    <span class="lane-label">Retired</span>
+    <span class="node retire">Insights spoke audience SQL</span>
+    <span class="node retire">EDP staging table</span>
+    <span class="node retire">CDH spoke</span>
+    <span class="node retire">Responsys</span>
+    <span class="node retire">HCL Management Center</span>
+  </div>
+  <div class="flow-note">The data teams supply data and get results back. They no longer produce audiences. Because Amperity feeds both the communication channels and the offer platform, eligibility is defined once.</div>
+</div>
+
+<!-- ============ TEAM-BY-TEAM: INTERIM ============ -->
+<div class="state-head"><h2>Interim state: what changes for each team</h2><span class="pill interim">by 17 Mar 2027</span></div>
+
+<div class="team-head"><h3>Customer Insights spoke team</h3><span class="role">Still owns eligibility; hands lists over differently</span></div>
+<div class="skz">
+  <div class="stop">
+    <h5>Stop</h5>
+    <ul>
+      <li>Exporting the eligible list to CSV for Adobe RT CDP</li>
+      <li>Sending files to RT CDP over SFTP</li>
+      <li>Cleaning the Responsys list by hand</li>
+    </ul>
+  </div>
+  <div class="keep">
+    <h5>Keep</h5>
+    <ul>
+      <li>Building eligible lists in the spoke with existing SQL. Logic and ownership don't change</li>
+      <li>Exporting CSVs and importing them into HCL Management Center by hand</li>
+      <li>Being the single source of trade offer eligibility</li>
+    </ul>
+  </div>
+  <div class="start">
+    <h5>Start</h5>
+    <ul>
+      <li>Writing each eligible list to the agreed EDP staging table on the agreed schedule</li>
+      <li>Building the manual Responsys cleaning rules into the list SQL (preferred option)</li>
+      <li>Documenting the eligibility logic and cleaning rules so they can be rebuilt in Amperity later</li>
+      <li>Telling the EDP team when a list is ready, or confirming that the load can be triggered automatically</li>
+    </ul>
+  </div>
+</div>
+
+<div class="team-head"><h3>EDP team</h3><span class="role">New route from Snowflake into Amperity for trade offers</span></div>
+<div class="skz">
+  <div class="stop">
+    <h5>Stop</h5>
+    <ul>
+      <li>Nothing stops. EDP has no part in trade offers today</li>
+    </ul>
+  </div>
+  <div class="keep">
+    <h5>Keep</h5>
+    <ul>
+      <li>Building the Unified Customer Data Store and the bidirectional Amperity bridge (WS5)</li>
+      <li>Running the CDH share in parallel until the EDP bridge is validated</li>
+    </ul>
+  </div>
+  <div class="start">
+    <h5>Start</h5>
+    <ul>
+      <li>Creating and owning the trade offer staging table in EDP: schema, access, retention</li>
+      <li>Building the automated spoke &rarr; EDP feed together with the Insights team</li>
+      <li>Exposing the staging table to Amperity through the secure data share</li>
+      <li>Checking that the spoke customer ID joins to the Amperity golden ID</li>
+      <li>Running data quality checks: row counts, nulls, duplicate customers, expired eligibility dates</li>
+      <li>Monitoring loads and alerting when a list is late or fails</li>
+    </ul>
+  </div>
+</div>
+
+<div class="team-head"><h3>CDH and Marketing spoke teams</h3><span class="role">No direct trade offer change</span></div>
+<div class="grid-2">
+  <div class="card">
+    <h4>CDH spoke</h4>
+    <ul>
+      <li>CDH share-out to Amperity carries on in the interim for profiles and transactions</li>
+      <li>Help validate data parity while the CDH and EDP bridges run in parallel</li>
+      <li>No trade offer data passes through CDH</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Marketing spoke</h4>
+    <ul>
+      <li>No trade offer role identified <span class="tbc">to confirm</span></li>
+      <li>Confirm the spoke doesn't consume or enrich trade offer lists, so no dependency gets missed at cutover</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Proposed interim feed: spoke &rarr; EDP staging table</h3>
+<p>The fields below come from the WS1 design notes. The schema, schedule and load method are still to be agreed in design.</p>
+<table>
+  <thead><tr><th>Item</th><th>Proposal</th><th>Owner</th></tr></thead>
+  <tbody>
+    <tr><td>Customer ID</td><td>The spoke's customer ID. Must join cleanly to the Amperity golden ID. Join rate to be measured before go-live.</td><td><span class="owner">Insights</span><span class="owner">EDP</span></td></tr>
+    <tr><td>Offer ID</td><td>The trade offer identifier. Must match the ID used in the HCL import so both paths can be reconciled.</td><td><span class="owner">Insights</span></td></tr>
+    <tr><td>Eligibility dates</td><td>Start and end date of eligibility per customer per offer.</td><td><span class="owner">Insights</span></td></tr>
+    <tr><td>Campaign attributes</td><td>Attributes the channels need, such as offer description and personalisation fields. Full list <span class="tbc">TBC</span>.</td><td><span class="owner">Insights</span><span class="owner plat">Amperity</span></td></tr>
+    <tr><td>Load metadata</td><td><em>Suggested:</em> load timestamp and batch ID, so Amperity and EDP can tell which version of a list was sent.</td><td><span class="owner">EDP</span></td></tr>
+    <tr><td>Schedule</td><td>Must meet campaign lead times, including Responsys and Adobe Target activation time. Frequency <span class="tbc">TBC</span>.</td><td><span class="owner">Insights</span><span class="owner">EDP</span></td></tr>
+    <tr><td>Load method</td><td>Automated spoke &rarr; EDP load into the staging (temp) table. Replaces the CSV export.</td><td><span class="owner">Insights</span><span class="owner">EDP</span></td></tr>
+    <tr><td>Share to Amperity</td><td>Secure data share from EDP (the bidirectional bridge). Fallback: direct spoke &rarr; Amperity share.</td><td><span class="owner">EDP</span><span class="owner plat">Amperity</span></td></tr>
+  </tbody>
+</table>
+
+<!-- ============ TEAM-BY-TEAM: TARGET ============ -->
+<div class="state-head"><h2>Target state: what changes for each team</h2><span class="pill target">after decommission</span></div>
+
+<div class="team-head"><h3>Customer Insights team</h3><span class="role">From audience builder to data supplier and subject matter expert</span></div>
+<div class="skz">
+  <div class="stop">
+    <h5>Stop</h5>
+    <ul>
+      <li>Building trade offer audiences in SQL</li>
+      <li>Writing lists to the EDP staging table (retired)</li>
+      <li>Exporting CSVs to HCL Management Center (replaced by Amperity &rarr; Eagle Eye)</li>
+      <li>Running the Insights spoke as a separate data store (consolidated into EDP)</li>
+    </ul>
+  </div>
+  <div class="keep">
+    <h5>Keep</h5>
+    <ul>
+      <li>Owning the business meaning of eligibility rules</li>
+      <li>Analysing offer performance and insights</li>
+    </ul>
+  </div>
+  <div class="start">
+    <h5>Start</h5>
+    <ul>
+      <li>Handing the documented eligibility logic to the Amperity team and checking the rebuilt segments against spoke output</li>
+      <li>Moving the data inputs and data products they own into EDP</li>
+      <li>Using audience membership written back to EDP to analyse offer performance</li>
+    </ul>
+  </div>
+</div>
+
+<div class="team-head"><h3>EDP team</h3><span class="role">Single source for every trade offer input; receives results back</span></div>
+<div class="skz">
+  <div class="stop">
+    <h5>Stop</h5>
+    <ul>
+      <li>Running the interim staging table and feed</li>
+      <li>Running the CDH share (CDH spoke decommissioned)</li>
+    </ul>
+  </div>
+  <div class="keep">
+    <h5>Keep</h5>
+    <ul>
+      <li>Owning the secure data share into Amperity (share in)</li>
+      <li>Data quality and monitoring on everything shared</li>
+    </ul>
+  </div>
+  <div class="start">
+    <h5>Start</h5>
+    <ul>
+      <li>Landing every trade offer input attribute in EDP and making it available to Amperity</li>
+      <li>Calculating complex attributes (propensity, churn, LTV) in Snowflake where eligibility needs them</li>
+      <li>Absorbing the Insights spoke data and products into the Unified Customer Data Store</li>
+      <li>Receiving Amperity share-out (audience membership, golden ID, Amperity attributes) and making it usable for analytics</li>
+      <li>Supporting reconciliation of Amperity audiences against the old spoke output during cutover</li>
+    </ul>
+  </div>
+</div>
+
+<div class="team-head"><h3>CDH and Marketing spoke teams</h3><span class="role">Estate simplification</span></div>
+<div class="grid-2">
+  <div class="card">
+    <h4>CDH spoke</h4>
+    <ul>
+      <li>Decommissioned once the EDP bridge is validated</li>
+      <li>CDH contents move back into EDP (WS5)</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>Marketing spoke</h4>
+    <ul>
+      <li>No trade offer change expected <span class="tbc">to confirm</span></li>
+      <li>Any attributes it holds that eligibility depends on must be landed in EDP</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ ACTIVITY MATRIX ============ -->
+<h2>Who does what in each state</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Activity</th>
+      <th>Current</th>
+      <th class="interim">Interim</th>
+      <th class="target">Target</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Define eligibility rules</td><td><span class="owner">Insights</span></td><td><span class="owner">Insights</span></td><td><span class="owner">Insights</span> (business owner) <span class="owner plat">Amperity</span> (build) <span class="tbc">Eagle Eye TBC</span></td></tr>
+    <tr><td>Build the eligible list / audience</td><td><span class="owner">Insights</span> (SQL)</td><td><span class="owner">Insights</span> (SQL)</td><td><span class="owner plat">Amperity</span></td></tr>
+    <tr><td>Apply Responsys cleaning rules</td><td><span class="owner">Insights</span> (manual)</td><td><span class="owner">Insights</span> (in SQL) or <span class="owner plat">Amperity</span> (filter)</td><td><span class="owner plat">Amperity</span></td></tr>
+    <tr><td>Move list or inputs out of the spoke</td><td><span class="owner">Insights</span> (CSV/SFTP)</td><td><span class="owner">Insights</span><span class="owner">EDP</span> (automated feed)</td><td><span class="gone">Not needed</span></td></tr>
+    <tr><td>Land input attributes in EDP</td><td><span class="gone">None</span></td><td><span class="gone">None</span> (list only)</td><td><span class="owner">EDP</span></td></tr>
+    <tr><td>Share data with Amperity</td><td><span class="gone">None</span></td><td><span class="owner">EDP</span></td><td><span class="owner">EDP</span></td></tr>
+    <tr><td>Identity join to golden ID</td><td><span class="gone">None</span></td><td><span class="owner">EDP</span><span class="owner">Insights</span><span class="owner plat">Amperity</span></td><td><span class="owner plat">Amperity</span> (golden ID written back to <span class="owner">EDP</span>)</td></tr>
+    <tr><td>Send to Adobe Target</td><td><span class="owner plat">RT CDP</span></td><td><span class="owner plat">Amperity</span></td><td><span class="owner plat">Amperity</span></td></tr>
+    <tr><td>Send to CEP</td><td><span class="owner plat">RT CDP</span> (manual &rarr; Responsys)</td><td><span class="owner plat">Amperity</span> &rarr; Responsys</td><td><span class="owner plat">Amperity</span> &rarr; Braze</td></tr>
+    <tr><td>Send to offer platform</td><td><span class="owner">Insights</span> (manual &rarr; HCL)</td><td><span class="owner">Insights</span> (manual &rarr; HCL)</td><td><span class="owner plat">Amperity</span> &rarr; Eagle Eye</td></tr>
+    <tr><td>Audience membership back to EDP</td><td><span class="gone">None</span></td><td><span class="gone">None</span></td><td><span class="owner plat">Amperity</span> &rarr; <span class="owner">EDP</span></td></tr>
+  </tbody>
+</table>
+<p class="meta">Purple tags are data teams (EDP and spokes). Grey tags are platform teams.</p>
+
+<!-- ============ RISKS ============ -->
+<h2>Risks the data teams need to manage</h2>
+<div class="grid-2">
+  <div class="card bad">
+    <h4>Eligibility defined in two places</h4>
+    <p>In the interim both paths use the spoke list, so this risk is controlled. It appears during the move to target if marketing eligibility is rebuilt in Amperity while HCL is still fed from the spoke. A customer could then be emailed an offer that checkout won't honour.</p>
+    <p><strong>Mitigation:</strong> switch the offer platform (Eagle Eye) and the channels to Amperity at the same time, or reconcile Amperity audiences against the spoke list until they do. Align with WS4 on who owns eligibility long term.</p>
+  </div>
+  <div class="card warn">
+    <h4>Unknown spoke internals</h4>
+    <p>The Insights spoke's inputs, data products and schemas are largely undocumented. That makes both the EDP feed and the later rebuild in Amperity risky.</p>
+    <p><strong>Mitigation:</strong> make documenting the spoke an early interim deliverable, and use it to decide go/no-go on the EDP route versus a direct share.</p>
+  </div>
+  <div class="card warn">
+    <h4>Identity mismatch</h4>
+    <p>If the spoke customer ID doesn't join cleanly to the Amperity golden ID, customers drop out of the activated audience without anyone noticing.</p>
+    <p><strong>Mitigation:</strong> measure the join rate on real lists before cutover and report it on every load.</p>
+  </div>
+  <div class="card warn">
+    <h4>Undocumented cleaning rules</h4>
+    <p>The manual Responsys cleaning happens by hand and may only exist in people's heads. If it isn't moved upstream, Amperity will activate lists that haven't been cleaned.</p>
+    <p><strong>Mitigation:</strong> write the rules down, then build them into the spoke SQL before RT CDP is switched off.</p>
+  </div>
+</div>
+
+<!-- ============ OPEN QUESTIONS ============ -->
+<h2>Open questions for the data teams</h2>
+<ol class="qs">
+  <li>What data sources feed the Customer Insights spoke, and what SQL and data products build the trade offer lists? <span class="owner">Insights</span></li>
+  <li>How often are lists produced, how large are they, and how much lead time does each campaign need? <span class="owner">Insights</span></li>
+  <li>What exactly are the manual Responsys cleaning rules? <span class="owner">Insights</span></li>
+  <li>What schema and schedule should the spoke &rarr; EDP feed use, and how will the load be triggered? <span class="owner">Insights</span><span class="owner">EDP</span></li>
+  <li>Does the spoke customer ID join cleanly to the Amperity golden ID? What is the match rate? <span class="owner">EDP</span><span class="owner plat">Amperity</span></li>
+  <li>Do any other downstream systems depend on the spoke lists that would be affected? <span class="owner">Insights</span></li>
+  <li>Does the Marketing spoke have any part in trade offers? <span class="owner">Marketing spoke</span></li>
+  <li>Who will own offer eligibility long term: Amperity or Eagle Eye? <span class="owner plat">WS4</span><span class="owner plat">WS1</span></li>
+  <li>Who owns the Insights spoke, and can they commit time to documenting it during the project? <span class="owner">Insights</span></li>
+</ol>
+
+<footer>
+  Sources: 03 Trade Offer Process.md, 01_WS1_CDP_Consolidation.md (Trade Offer Audiences), 05_WS5_Data_Uplift.md, Platform vs Data Team Scope Matrix.md, 04_WS4_Offer_Management.md. Items marked TBC or "to confirm" are not yet agreed.
+</footer>
+
+</div>
+</body>
+</html>

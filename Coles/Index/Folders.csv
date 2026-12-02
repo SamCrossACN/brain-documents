@@ -1,0 +1,77 @@
+﻿Code,Name,Path,Files,Next number,Status
+PRJ,Coles,(brain root),2,3,active
+MTG,Meetings,Meetings,0,1,active
+CSSS2,CX Spine - Scrum of Scrums 2026-11-25,Meetings/CX Spine - Scrum of Scrums 2026-11-25,1,2,active
+IW,IDP Walkthrough,Meetings/IDP Walkthrough,2,3,active
+NOT,Notes,Notes,1,2,active
+ATT,Attachments,Notes/Attachments,3,4,active
+CSS,Current State Solution,Notes/Current State Solution,2,3,active
+GUI,Guidelines,Notes/Guidelines,2,3,active
+INT,Integrations,Notes/Integrations,1,2,active
+CS,Current State,Notes/Integrations/Current State,20,21,active
+TS,Target State,Notes/Integrations/Target State,24,25,active
+ISS,Issues,Notes/Issues,1,2,active
+PRO,Project,Notes/Project,1,2,active
+WOR,Workstreams,Notes/Workstreams,0,1,active
+CC,CDP Consolidation,Notes/Workstreams/CDP Consolidation,1,2,active
+AATI,Amperity Adobe Target Integration,Notes/Workstreams/CDP Consolidation/Amperity Adobe Target Integration,1,2,active
+ARI,Amperity Responsys Integration,Notes/Workstreams/CDP Consolidation/Amperity Responsys Integration,1,2,active
+AW,Amperity Writeback,Notes/Workstreams/CDP Consolidation/Amperity Writeback,5,6,active
+EAS,EDP Amperity Share,Notes/Workstreams/CDP Consolidation/EDP Amperity Share,1,2,active
+MCM,Meta CAPI Migration,Notes/Workstreams/CDP Consolidation/Meta CAPI Migration,1,2,active
+NOT2,Notes,Notes/Workstreams/CDP Consolidation/Notes,14,15,active
+PP,PeakAI Process,Notes/Workstreams/CDP Consolidation/PeakAI Process,1,2,active
+RA,RNS Audiences,Notes/Workstreams/CDP Consolidation/RNS Audiences,1,2,active
+RA2,RTCDP Audit,Notes/Workstreams/CDP Consolidation/RTCDP Audit,1,2,active
+SNM,Strata Number Migration,Notes/Workstreams/CDP Consolidation/Strata Number Migration,1,2,active
+TOP,Trade Offer Process,Notes/Workstreams/CDP Consolidation/Trade Offer Process,1,2,active
+CU,CEP Uplift,Notes/Workstreams/CEP Uplift,1,2,active
+DU,Data Uplift,Notes/Workstreams/Data Uplift,1,2,active
+EC,Event Collection,Notes/Workstreams/Event Collection,1,2,active
+ASA,Adobe SDK Audit,Notes/Workstreams/Event Collection/Adobe SDK Audit,1,2,active
+ASD,Adobe SDK Decommission,Notes/Workstreams/Event Collection/Adobe SDK Decommission,1,2,active
+AAI,Android App Implementation,Notes/Workstreams/Event Collection/Android App Implementation,1,2,active
+AE,APIM Endpoint,Notes/Workstreams/Event Collection/APIM Endpoint,1,2,active
+CES,Canonical Event Schema,Notes/Workstreams/Event Collection/Canonical Event Schema,1,2,active
+CIKP,Coles ID Kafka Producer,Notes/Workstreams/Event Collection/Coles ID Kafka Producer,1,2,active
+DRKP,Digital Receipts Kafka Producer,Notes/Workstreams/Event Collection/Digital Receipts Kafka Producer,1,2,active
+ECMS,Event Collection Mitigation Strategies,Notes/Workstreams/Event Collection/Event Collection Mitigation Strategies,1,2,active
+ECTS,Event Collection Tool Selection,Notes/Workstreams/Event Collection/Event Collection Tool Selection,1,2,active
+ECTS2,Event Collection Tool Setup,Notes/Workstreams/Event Collection/Event Collection Tool Setup,1,2,active
+HLD,High Level Design,Notes/Workstreams/Event Collection/High Level Design,2,3,active
+ISD,Internal Sources Discovery,Notes/Workstreams/Event Collection/Internal Sources Discovery,1,2,active
+IAI,iOS App Implementation,Notes/Workstreams/Event Collection/iOS App Implementation,1,2,active
+KBI,Kafka Braze Integration,Notes/Workstreams/Event Collection/Kafka Braze Integration,1,2,active
+KRC,Kafka Readiness Contingency,Notes/Workstreams/Event Collection/Kafka Readiness Contingency,1,2,active
+KSI,Kafka Snowflake Integration,Notes/Workstreams/Event Collection/Kafka Snowflake Integration,1,2,active
+KT,Kafka Topics,Notes/Workstreams/Event Collection/Kafka Topics,1,2,active
+KMPP,Key Milestones and Project Plan,Notes/Workstreams/Event Collection/Key Milestones and Project Plan,1,2,active
+LDL,Liquorland Data Layer,Notes/Workstreams/Event Collection/Liquorland Data Layer,1,2,active
+LWI,Liquorland Web Implementation,Notes/Workstreams/Event Collection/Liquorland Web Implementation,1,2,active
+MRMS,MVP Release Mitigation Strategies,Notes/Workstreams/Event Collection/MVP Release Mitigation Strategies,1,2,active
+PMC,Phase1 Meta CAPI,Notes/Workstreams/Event Collection/Phase1 Meta CAPI,1,2,active
+PACB,Phase2 Abandoned Cart Browse,Notes/Workstreams/Event Collection/Phase2 Abandoned Cart Browse,1,2,active
+PLJE,Phase3 Loyalty Journey Events,Notes/Workstreams/Event Collection/Phase3 Loyalty Journey Events,1,2,active
+SDL,Supermarket Data Layer,Notes/Workstreams/Event Collection/Supermarket Data Layer,1,2,active
+SWI,Supermarket Web Implementation,Notes/Workstreams/Event Collection/Supermarket Web Implementation,1,2,active
+WL,Wrapper Libraries,Notes/Workstreams/Event Collection/Wrapper Libraries,1,2,active
+OM,Offer Management,Notes/Workstreams/Offer Management,1,2,active
+OUT,Outputs,Outputs,0,3,active
+HLD2,007 High Level Design,Outputs/007 High Level Design,1,2,active
+PVDTS2,08 Platform vs Data Team Scope Matrix,Outputs/08 Platform vs Data Team Scope Matrix,1,2,active
+ARH,Amperity Responsys HLD,Outputs/Amperity Responsys HLD,1,2,active
+AWH,Amperity Writeback HLD,Outputs/Amperity Writeback HLD,2,3,active
+ECHLD,Event Collection High Level Design,Outputs/Event Collection High Level Design,1,2,active
+ECMS2,Event Collection Mitigation Strategies,Outputs/Event Collection Mitigation Strategies,1,2,active
+HTML,HTML,Outputs/HTML,0,1,deleted
+SH2,00 Solution_Hub,Outputs/HTML/00 Solution_Hub,0,1,deleted
+AWH2,01 Amperity Writeback HLD,Outputs/HTML/01 Amperity Writeback HLD,0,3,deleted
+TODTC2,03 Trade Offer Data Team Changes,Outputs/HTML/03 Trade Offer Data Team Changes,0,2,deleted
+ARH2,05 Amperity Responsys HLD,Outputs/HTML/05 Amperity Responsys HLD,0,2,deleted
+MCMH2,08 Meta CAPI Migration HLD,Outputs/HTML/08 Meta CAPI Migration HLD,0,4,deleted
+KMPP2,Key Milestones and Project Plan,Outputs/Key Milestones and Project Plan,1,2,active
+MCMH,Meta CAPI Migration HLD,Outputs/Meta CAPI Migration HLD,3,4,active
+PVDTS,Platform vs Data Team Scope Matrix,Outputs/Platform vs Data Team Scope Matrix,1,2,active
+SH,Solution Hub,Outputs/Solution Hub,0,1,active
+TODTC,Trade Offer Data Team Changes,Outputs/Trade Offer Data Team Changes,1,2,active
+TPL,Templates,Templates,6,8,active

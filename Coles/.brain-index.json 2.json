@@ -1,0 +1,1517 @@
+{
+ "version": 1,
+ "folders": {
+  "": {
+   "code": "PRJ",
+   "next": 2,
+   "ino": 0
+  },
+  "Meetings": {
+   "code": "MTG",
+   "next": 1,
+   "ino": 8104624
+  },
+  "Notes": {
+   "code": "NOT",
+   "next": 1,
+   "ino": 7767649
+  },
+  "Notes/Attachments": {
+   "code": "ATT",
+   "next": 4,
+   "ino": 8139722
+  },
+  "Notes/Current State Solution": {
+   "code": "CSS",
+   "next": 3,
+   "ino": 7610068
+  },
+  "Notes/Guidelines": {
+   "code": "GUI",
+   "next": 3,
+   "ino": 6826158
+  },
+  "Notes/Integrations": {
+   "code": "INT",
+   "next": 2,
+   "ino": 6826161
+  },
+  "Notes/Integrations/Current State": {
+   "code": "CS",
+   "next": 21,
+   "ino": 7775752
+  },
+  "Notes/Integrations/Target State": {
+   "code": "TS",
+   "next": 25,
+   "ino": 7775976
+  },
+  "Notes/Issues": {
+   "code": "ISS",
+   "next": 2,
+   "ino": 6826207
+  },
+  "Notes/Workstreams": {
+   "code": "WOR",
+   "next": 1,
+   "ino": 7614469
+  },
+  "Notes/Workstreams/CDP Consolidation": {
+   "code": "CC",
+   "next": 2,
+   "ino": 6826119
+  },
+  "Notes/Workstreams/CDP Consolidation/Amperity Writeback": {
+   "code": "AW",
+   "next": 6,
+   "ino": 8031017
+  },
+  "Notes/Workstreams/CDP Consolidation/EDP Amperity Share": {
+   "code": "EAS",
+   "next": 2,
+   "ino": 8031023
+  },
+  "Notes/Workstreams/CDP Consolidation/Trade Offer Process": {
+   "code": "TOP",
+   "next": 2,
+   "ino": 8031024
+  },
+  "Notes/Workstreams/CDP Consolidation/Amperity Adobe Target Integration": {
+   "code": "AATI",
+   "next": 2,
+   "ino": 8031025
+  },
+  "Notes/Workstreams/CDP Consolidation/Amperity Responsys Integration": {
+   "code": "ARI",
+   "next": 2,
+   "ino": 8031026
+  },
+  "Notes/Workstreams/CDP Consolidation/PeakAI Process": {
+   "code": "PP",
+   "next": 2,
+   "ino": 8031027
+  },
+  "Notes/Workstreams/CDP Consolidation/RNS Audiences": {
+   "code": "RA",
+   "next": 2,
+   "ino": 8031028
+  },
+  "Notes/Workstreams/CDP Consolidation/Meta CAPI Migration": {
+   "code": "MCM",
+   "next": 2,
+   "ino": 8031031
+  },
+  "Notes/Workstreams/CDP Consolidation/RTCDP Audit": {
+   "code": "RA2",
+   "next": 2,
+   "ino": 8031033
+  },
+  "Notes/Workstreams/CDP Consolidation/Strata Number Migration": {
+   "code": "SNM",
+   "next": 2,
+   "ino": 8031034
+  },
+  "Notes/Workstreams/CEP Uplift": {
+   "code": "CU",
+   "next": 2,
+   "ino": 7609586
+  },
+  "Notes/Workstreams/Event Collection": {
+   "code": "EC",
+   "next": 2,
+   "ino": 6826134
+  },
+  "Notes/Workstreams/Event Collection/Adobe SDK Audit": {
+   "code": "ASA",
+   "next": 2,
+   "ino": 8031040
+  },
+  "Notes/Workstreams/Event Collection/Event Collection Tool Selection": {
+   "code": "ECTS",
+   "next": 2,
+   "ino": 8031041
+  },
+  "Notes/Workstreams/Event Collection/Canonical Event Schema": {
+   "code": "CES",
+   "next": 2,
+   "ino": 8031042
+  },
+  "Notes/Workstreams/Event Collection/Supermarket Data Layer": {
+   "code": "SDL",
+   "next": 2,
+   "ino": 8031044
+  },
+  "Notes/Workstreams/Event Collection/Liquorland Data Layer": {
+   "code": "LDL",
+   "next": 2,
+   "ino": 8031046
+  },
+  "Notes/Workstreams/Event Collection/Event Collection Tool Setup": {
+   "code": "ECTS2",
+   "next": 2,
+   "ino": 8031047
+  },
+  "Notes/Workstreams/Event Collection/Wrapper Libraries": {
+   "code": "WL",
+   "next": 2,
+   "ino": 8031048
+  },
+  "Notes/Workstreams/Event Collection/Supermarket Web Implementation": {
+   "code": "SWI",
+   "next": 2,
+   "ino": 8031050
+  },
+  "Notes/Workstreams/Event Collection/Liquorland Web Implementation": {
+   "code": "LWI",
+   "next": 2,
+   "ino": 8031051
+  },
+  "Notes/Workstreams/Event Collection/iOS App Implementation": {
+   "code": "IAI",
+   "next": 2,
+   "ino": 8031053
+  },
+  "Notes/Workstreams/Event Collection/Android App Implementation": {
+   "code": "AAI",
+   "next": 2,
+   "ino": 8031054
+  },
+  "Notes/Workstreams/Event Collection/APIM Endpoint": {
+   "code": "AE",
+   "next": 2,
+   "ino": 8031055
+  },
+  "Notes/Workstreams/Event Collection/Kafka Topics": {
+   "code": "KT",
+   "next": 2,
+   "ino": 8031059
+  },
+  "Notes/Workstreams/Event Collection/Kafka Snowflake Integration": {
+   "code": "KSI",
+   "next": 2,
+   "ino": 8031060
+  },
+  "Notes/Workstreams/Event Collection/Kafka Braze Integration": {
+   "code": "KBI",
+   "next": 2,
+   "ino": 8031063
+  },
+  "Notes/Workstreams/Event Collection/Internal Sources Discovery": {
+   "code": "ISD",
+   "next": 2,
+   "ino": 8031065
+  },
+  "Notes/Workstreams/Event Collection/Coles ID Kafka Producer": {
+   "code": "CIKP",
+   "next": 2,
+   "ino": 8031067
+  },
+  "Notes/Workstreams/Event Collection/Digital Receipts Kafka Producer": {
+   "code": "DRKP",
+   "next": 2,
+   "ino": 8031070
+  },
+  "Notes/Workstreams/Event Collection/Kafka Readiness Contingency": {
+   "code": "KRC",
+   "next": 2,
+   "ino": 8031072
+  },
+  "Notes/Workstreams/Event Collection/Phase1 Meta CAPI": {
+   "code": "PMC",
+   "next": 2,
+   "ino": 8031074
+  },
+  "Notes/Workstreams/Event Collection/Phase2 Abandoned Cart Browse": {
+   "code": "PACB",
+   "next": 2,
+   "ino": 8031075
+  },
+  "Notes/Workstreams/Event Collection/Phase3 Loyalty Journey Events": {
+   "code": "PLJE",
+   "next": 2,
+   "ino": 8031076
+  },
+  "Notes/Workstreams/Event Collection/Adobe SDK Decommission": {
+   "code": "ASD",
+   "next": 2,
+   "ino": 8031077
+  },
+  "Notes/Workstreams/Event Collection/High Level Design": {
+   "code": "HLD",
+   "next": 3,
+   "ino": 8031081
+  },
+  "Notes/Workstreams/Event Collection/MVP Release Mitigation Strategies": {
+   "code": "MRMS",
+   "next": 2,
+   "ino": 8129986
+  },
+  "Notes/Workstreams/Event Collection/Event Collection Mitigation Strategies": {
+   "code": "ECMS",
+   "next": 2,
+   "ino": 8143669
+  },
+  "Notes/Workstreams/Offer Management": {
+   "code": "OM",
+   "next": 2,
+   "ino": 7608974
+  },
+  "Notes/Workstreams/Data Uplift": {
+   "code": "DU",
+   "next": 2,
+   "ino": 7609070
+  },
+  "Outputs": {
+   "code": "OUT",
+   "next": 1,
+   "ino": 7767646
+  },
+  "Outputs/Amperity Writeback HLD": {
+   "code": "AWH",
+   "next": 3,
+   "ino": 8036669
+  },
+  "Outputs/Trade Offer Data Team Changes": {
+   "code": "TODTC",
+   "next": 2,
+   "ino": 8036672
+  },
+  "Outputs/Event Collection High Level Design": {
+   "code": "ECHLD",
+   "next": 2,
+   "ino": 8037417
+  },
+  "Outputs/Amperity Responsys HLD": {
+   "code": "ARH",
+   "next": 2,
+   "ino": 8036675
+  },
+  "Outputs/Platform vs Data Team Scope Matrix": {
+   "code": "PVDTS",
+   "next": 2,
+   "ino": 8038260
+  },
+  "Outputs/Meta CAPI Migration HLD": {
+   "code": "MCMH",
+   "next": 4,
+   "ino": 8036677
+  },
+  "Outputs/Event Collection Mitigation Strategies": {
+   "code": "ECMS2",
+   "next": 2,
+   "ino": 8209637
+  },
+  "Templates": {
+   "code": "TPL",
+   "next": 3,
+   "ino": 7767650
+  }
+ },
+ "files": {
+  "Project Overview.md": {
+   "id": "PRJ-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Coles MarTech Stack Modernisation: Project Overview",
+   "ino": 7865964,
+   "size": 6113,
+   "mtime": 1795579867859.23,
+   "key": "6113:1795579867859",
+   "refs": []
+  },
+  "Notes/Attachments/Amperity Event Streams SDK - Reference.pdf": {
+   "id": "ATT-01",
+   "aliases": [],
+   "created": 1795619904146.7114,
+   "ino": 8139723,
+   "size": 281495,
+   "mtime": 1795619904147.0752,
+   "key": "281495:1795619904147"
+  },
+  "Notes/Attachments/Collector endpoint - Reference.pdf": {
+   "id": "ATT-02",
+   "aliases": [],
+   "created": 1795619904242.3442,
+   "ino": 8139735,
+   "size": 329520,
+   "mtime": 1795619904242.7747,
+   "key": "329520:1795619904243"
+  },
+  "Notes/Attachments/How the SDK works - Reference.pdf": {
+   "id": "ATT-03",
+   "aliases": [],
+   "created": 1795619904306.0576,
+   "ino": 8139747,
+   "size": 194978,
+   "mtime": 1795619904306.459,
+   "key": "194978:1795619904306"
+  },
+  "Notes/Current State Solution/Current State Architecture.png": {
+   "id": "CSS-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "ino": 6826345,
+   "size": 176967,
+   "mtime": 1795117500000,
+   "key": "176967:1795117500000"
+  },
+  "Notes/Current State Solution/Current State Solution.md": {
+   "id": "CSS-02",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Current State Solution Overview",
+   "ino": 7866106,
+   "size": 8584,
+   "mtime": 1795579867921.1697,
+   "key": "8584:1795579867921",
+   "refs": []
+  },
+  "Notes/Guidelines/High Level Design Diagram.md": {
+   "id": "GUI-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Design guidelines: high-level component diagrams for a platform stack",
+   "ino": 6826159,
+   "size": 6978,
+   "mtime": 1795117500000,
+   "key": "6978:1795117500000",
+   "refs": []
+  },
+  "Notes/Guidelines/Solution Architecture Diagrams.md": {
+   "id": "GUI-02",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Solution Architecture diagrams",
+   "ino": 7865930,
+   "size": 6422,
+   "mtime": 1795579867966.4612,
+   "key": "6422:1795579867966",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-01 Adobe SDK to RT CDP.md": {
+   "id": "CS-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-01: Adobe Web / Mobile SDK to Adobe RT CDP",
+   "ino": 7867021,
+   "size": 1787,
+   "mtime": 1795579915528.745,
+   "key": "1787:1795579915529",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-01a Customer touchpoints to Adobe SDK.md": {
+   "id": "CS-02",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-01a: Customer touchpoints to Adobe Web / Mobile SDK",
+   "ino": 7866974,
+   "size": 1700,
+   "mtime": 1795579915535.5688,
+   "key": "1700:1795579915536",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-02 Adobe SDK to Meta.md": {
+   "id": "CS-03",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-02: Adobe Web / Mobile SDK to Meta (paid social)",
+   "ino": 7866897,
+   "size": 2091,
+   "mtime": 1795579915528.2556,
+   "key": "2091:1795579915528",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-03 Meta pixel to Meta.md": {
+   "id": "CS-04",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-03: Meta pixel to Meta (paid social)",
+   "ino": 7866837,
+   "size": 1322,
+   "mtime": 1795579915532.1912,
+   "key": "1322:1795579915532",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-03a Supermarket website to Meta pixel.md": {
+   "id": "CS-05",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-03a: Supermarket website to Meta pixel",
+   "ino": 7867146,
+   "size": 1380,
+   "mtime": 1795579915532.8127,
+   "key": "1380:1795579915533",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-04 Coles ID to RT CDP.md": {
+   "id": "CS-06",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-04: Coles ID to Adobe RT CDP",
+   "ino": 7866854,
+   "size": 1649,
+   "mtime": 1795579915529.357,
+   "key": "1649:1795579915529",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-05 CDH spoke to RT CDP.md": {
+   "id": "CS-07",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-05: CDH spoke to Adobe RT CDP",
+   "ino": 7866889,
+   "size": 1437,
+   "mtime": 1795579915522.6594,
+   "key": "1437:1795579915523",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-06 Peak AI to RT CDP.md": {
+   "id": "CS-08",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-06: Peak AI to Adobe RT CDP",
+   "ino": 7867170,
+   "size": 2069,
+   "mtime": 1795579915525.976,
+   "key": "2069:1795579915526",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-07 Customer Insights spoke to RT CDP.md": {
+   "id": "CS-09",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-07: Customer Insights spoke to Adobe RT CDP",
+   "ino": 7866856,
+   "size": 1776,
+   "mtime": 1795579915529.862,
+   "key": "1776:1795579915530",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-08 Customer Insights spoke to HCL Commerce.md": {
+   "id": "CS-10",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-08: Customer Insights spoke to E-Commerce Management Center",
+   "ino": 7866850,
+   "size": 1346,
+   "mtime": 1795579915533.665,
+   "key": "1346:1795579915534",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-09 RT CDP to Adobe Target.md": {
+   "id": "CS-11",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-09: Adobe RT CDP to Adobe Target",
+   "ino": 7867017,
+   "size": 2257,
+   "mtime": 1795579915527.7517,
+   "key": "2257:1795579915528",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-10 RT CDP to Responsys FTP staging.md": {
+   "id": "CS-12",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-10: Adobe RT CDP to FTP staging folder",
+   "ino": 7866847,
+   "size": 1870,
+   "mtime": 1795579915526.6907,
+   "key": "1870:1795579915527",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-11 Responsys FTP staging to Responsys FTP import.md": {
+   "id": "CS-13",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-11: FTP staging folder to FTP import folders",
+   "ino": 7866890,
+   "size": 2755,
+   "mtime": 1795579915521.3926,
+   "key": "2755:1795579915521",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-12 Responsys FTP import to Responsys PET.md": {
+   "id": "CS-14",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-12: FTP import folders to Profile Extension Tables",
+   "ino": 7866970,
+   "size": 2665,
+   "mtime": 1795579915534.9805,
+   "key": "2665:1795579915535",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-13 EDP to CDH spoke.md": {
+   "id": "CS-15",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-13: EDP hub + Unified Customer Data Store to CDH spoke",
+   "ino": 7866853,
+   "size": 1107,
+   "mtime": 1795579915534.327,
+   "key": "1107:1795579915534",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-14 CDH spoke to Amperity.md": {
+   "id": "CS-16",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-14: CDH spoke to Amperity CDP",
+   "ino": 7867022,
+   "size": 1589,
+   "mtime": 1795579915531.6196,
+   "key": "1589:1795579915532",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-15 Flybuys to Amperity.md": {
+   "id": "CS-17",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-15: Flybuys to Amperity CDP",
+   "ino": 7867020,
+   "size": 1359,
+   "mtime": 1795579915527.302,
+   "key": "1359:1795579915527",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-16 Amperity to Meta.md": {
+   "id": "CS-18",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-16: Amperity CDP to Meta (paid social)",
+   "ino": 7866971,
+   "size": 1296,
+   "mtime": 1795579915531.0505,
+   "key": "1296:1795579915531",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-17 Amperity to Topsort.md": {
+   "id": "CS-19",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-17: Amperity CDP to Topsort",
+   "ino": 7866894,
+   "size": 828,
+   "mtime": 1795579915525.0696,
+   "key": "828:1795579915525",
+   "refs": []
+  },
+  "Notes/Integrations/Current State/IP-18 Manual offers to Offer execution system.md": {
+   "id": "CS-20",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "IP-18: Manual offer creation to Offer execution system",
+   "ino": 6826206,
+   "size": 929,
+   "mtime": 1795117500000,
+   "key": "929:1795117500000",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-01 Customer touchpoints to Event collection tool.md": {
+   "id": "TS-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-01: Customer touchpoints to Event collection tool",
+   "ino": 7867077,
+   "size": 2416,
+   "mtime": 1795579915515.404,
+   "key": "2416:1795579915515",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-02 Event collection tool to APIM.md": {
+   "id": "TS-02",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-02: Event collection tool to APIM event endpoint",
+   "ino": 7867130,
+   "size": 1356,
+   "mtime": 1795579915508.1921,
+   "key": "1356:1795579915508",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-03 APIM to Kafka.md": {
+   "id": "TS-03",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-03: APIM event endpoint to Kafka",
+   "ino": 7867114,
+   "size": 1220,
+   "mtime": 1795579915517.7473,
+   "key": "1220:1795579915518",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-04 Coles ID to Kafka.md": {
+   "id": "TS-04",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-04: Coles ID to Kafka",
+   "ino": 7867075,
+   "size": 1592,
+   "mtime": 1795579915511.2861,
+   "key": "1592:1795579915511",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-05 Digital receipts to Kafka.md": {
+   "id": "TS-05",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-05: Digital receipts to Kafka",
+   "ino": 7867061,
+   "size": 1598,
+   "mtime": 1795579915513.3308,
+   "key": "1598:1795579915513",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-06 Kafka to EDP.md": {
+   "id": "TS-06",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-06: Kafka to EDP hub + Unified Customer Data Store",
+   "ino": 7867073,
+   "size": 1450,
+   "mtime": 1795579915505.6538,
+   "key": "1450:1795579915506",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-07 Kafka to Braze.md": {
+   "id": "TS-07",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-07: Kafka to Braze",
+   "ino": 7867076,
+   "size": 1398,
+   "mtime": 1795579915516.6355,
+   "key": "1398:1795579915517",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-08 Event collection tool to Meta.md": {
+   "id": "TS-08",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-08: Event collection tool to Meta (paid social)",
+   "ino": 7867019,
+   "size": 2040,
+   "mtime": 1795579915502.872,
+   "key": "2040:1795579915503",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-10 EDP to Amperity.md": {
+   "id": "TS-09",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-10: EDP hub + Unified Customer Data Store to Amperity CDP",
+   "ino": 7867173,
+   "size": 1775,
+   "mtime": 1795579915506.4973,
+   "key": "1775:1795579915506",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-11 Amperity to EDP.md": {
+   "id": "TS-10",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-11: Amperity CDP to EDP hub + Unified Customer Data Store",
+   "ino": 7867115,
+   "size": 1750,
+   "mtime": 1795579915511.9492,
+   "key": "1750:1795579915512",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-13 Customer Insights spoke to EDP.md": {
+   "id": "TS-11",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-13: Customer Insights spoke to EDP hub + Unified Customer Data Store",
+   "ino": 7867117,
+   "size": 1571,
+   "mtime": 1795579915514.6487,
+   "key": "1571:1795579915515",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-15 Peak AI to EDP.md": {
+   "id": "TS-12",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-15: Peak AI to EDP hub + Unified Customer Data Store",
+   "ino": 7867143,
+   "size": 1216,
+   "mtime": 1795579915510.613,
+   "key": "1216:1795579915511",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-16 Amperity to Responsys FTP import.md": {
+   "id": "TS-13",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-16: Amperity CDP to FTP import folders",
+   "ino": 7867018,
+   "size": 2281,
+   "mtime": 1795579915504.7258,
+   "key": "2281:1795579915505",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-18 Amperity to Braze.md": {
+   "id": "TS-14",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-18: Amperity CDP to Braze",
+   "ino": 7867153,
+   "size": 983,
+   "mtime": 1795579915517.212,
+   "key": "983:1795579915517",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-19 Amperity to Adobe Target.md": {
+   "id": "TS-15",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-19: Amperity CDP to Adobe Target",
+   "ino": 7866973,
+   "size": 2132,
+   "mtime": 1795579915501.4077,
+   "key": "2132:1795579915501",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-22 Amperity to Eagle Eye.md": {
+   "id": "TS-16",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-22: Amperity CDP to Eagle Eye",
+   "ino": 7867116,
+   "size": 1032,
+   "mtime": 1795579915509.9036,
+   "key": "1032:1795579915510",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-23 Eagle Eye to Braze.md": {
+   "id": "TS-17",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-23: Eagle Eye to Braze",
+   "ino": 7867104,
+   "size": 984,
+   "mtime": 1795579915518.2878,
+   "key": "984:1795579915518",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-24 Eagle Eye to HCL Commerce.md": {
+   "id": "TS-18",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-24: Eagle Eye to E-Commerce Management Center",
+   "ino": 6826180,
+   "size": 915,
+   "mtime": 1795117500000,
+   "key": "915:1795117500000",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-25 Braze to EDP.md": {
+   "id": "TS-19",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-25: Braze to EDP hub + Unified Customer Data Store",
+   "ino": 7867155,
+   "size": 984,
+   "mtime": 1795579915502.1958,
+   "key": "984:1795579915502",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-26 Eagle Eye to EDP.md": {
+   "id": "TS-20",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-26: Eagle Eye to EDP hub + Unified Customer Data Store",
+   "ino": 7867118,
+   "size": 1383,
+   "mtime": 1795579915519.568,
+   "key": "1383:1795579915520",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-27 Flybuys to EDP.md": {
+   "id": "TS-21",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-27: Flybuys to EDP hub + Unified Customer Data Store",
+   "ino": 7867074,
+   "size": 1189,
+   "mtime": 1795579915507.1853,
+   "key": "1189:1795579915507",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-28 Amperity to Audience API.md": {
+   "id": "TS-22",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-28: Amperity CDP to Audience API",
+   "ino": 7866869,
+   "size": 1321,
+   "mtime": 1795579915520.2754,
+   "key": "1321:1795579915520",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-29 Audience API to Adobe Target.md": {
+   "id": "TS-23",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-29: Audience API to Adobe Target",
+   "ino": 7866969,
+   "size": 1433,
+   "mtime": 1795579915503.7556,
+   "key": "1433:1795579915504",
+   "refs": []
+  },
+  "Notes/Integrations/Target State/F-30 Coles ID to Amperity.md": {
+   "id": "TS-24",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "F-30: Coles ID to Amperity CDP",
+   "ino": 7867164,
+   "size": 1269,
+   "mtime": 1795579915516.0723,
+   "key": "1269:1795579915516",
+   "refs": []
+  },
+  "Templates/High Level Design.md": {
+   "id": "TPL-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "High Level Design: [Solution Name]",
+   "ino": 7769961,
+   "size": 6401,
+   "mtime": 1795117500000,
+   "key": "6401:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/Amperity Writeback/Amperity Writeback.md": {
+   "id": "AW-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 1: Amperity Writeback",
+   "ino": 7828298,
+   "size": 27482,
+   "mtime": 1795117440000,
+   "key": "27482:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/Amperity Writeback/Current State.drawio": {
+   "id": "AW-02",
+   "aliases": [],
+   "created": 1795117440000,
+   "ino": 7828297,
+   "size": 12510,
+   "mtime": 1795117440000,
+   "key": "12510:1795117440000"
+  },
+  "Notes/Workstreams/CDP Consolidation/Amperity Writeback/Interim State.drawio": {
+   "id": "AW-03",
+   "aliases": [],
+   "created": 1795117440000,
+   "ino": 7828296,
+   "size": 20848,
+   "mtime": 1795117440000,
+   "key": "20848:1795117440000"
+  },
+  "Notes/Workstreams/CDP Consolidation/Amperity Writeback/Target State.drawio": {
+   "id": "AW-04",
+   "aliases": [],
+   "created": 1795117440000,
+   "ino": 7828294,
+   "size": 19921,
+   "mtime": 1795117440000,
+   "key": "19921:1795117440000"
+  },
+  "Notes/Workstreams/CDP Consolidation/Amperity Writeback/Writeback Entities.drawio": {
+   "id": "AW-05",
+   "aliases": [],
+   "created": 1795117440000,
+   "ino": 7828293,
+   "size": 55553,
+   "mtime": 1795117440000,
+   "key": "55553:1795117440000"
+  },
+  "Notes/Workstreams/CDP Consolidation/EDP Amperity Share/EDP Amperity Share.md": {
+   "id": "EAS-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 2: EDP to Amperity Data Share",
+   "ino": 7828292,
+   "size": 10722,
+   "mtime": 1795117440000,
+   "key": "10722:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/Trade Offer Process/Trade Offer Process.md": {
+   "id": "TOP-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 3: Trade Offer Process Migration",
+   "ino": 7828291,
+   "size": 3578,
+   "mtime": 1795117440000,
+   "key": "3578:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/Amperity Adobe Target Integration/Amperity Adobe Target Integration.md": {
+   "id": "AATI-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 4: Amperity to Adobe Target Integration",
+   "ino": 7828290,
+   "size": 11031,
+   "mtime": 1795117440000,
+   "key": "11031:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/Amperity Responsys Integration/Amperity Responsys Integration.md": {
+   "id": "ARI-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 5: Amperity to Responsys Integration",
+   "ino": 7828288,
+   "size": 12393,
+   "mtime": 1795117440000,
+   "key": "12393:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/PeakAI Process/PeakAI Process.md": {
+   "id": "PP-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 6: PeakAI Process Migration",
+   "ino": 7828287,
+   "size": 2092,
+   "mtime": 1795117440000,
+   "key": "2092:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/RNS Audiences/RNS Audiences.md": {
+   "id": "RA-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 7: Registered Not Shopped audiences",
+   "ino": 7828285,
+   "size": 24685,
+   "mtime": 1795117440000,
+   "key": "24685:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/Meta CAPI Migration/Meta CAPI Migration.md": {
+   "id": "MCM-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 8: Meta CAPI Migration",
+   "ino": 7865983,
+   "size": 22965,
+   "mtime": 1795579867990.8203,
+   "key": "22965:1795579867991",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/RTCDP Audit/RTCDP Audit.md": {
+   "id": "RA2-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 9: RTCDP Audit",
+   "ino": 7828283,
+   "size": 7958,
+   "mtime": 1795117440000,
+   "key": "7958:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/Strata Number Migration/Strata Number Migration.md": {
+   "id": "SNM-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 10: Strata Number Migration",
+   "ino": 7828282,
+   "size": 10949,
+   "mtime": 1795117440000,
+   "key": "10949:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Adobe SDK Audit/Adobe SDK Audit.md": {
+   "id": "ASA-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 1: Adobe SDK Current-State Audit",
+   "ino": 6826135,
+   "size": 3607,
+   "mtime": 1795117440000,
+   "key": "3607:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Event Collection Tool Selection/Event Collection Tool Selection.md": {
+   "id": "ECTS-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 2: Event Collection Tool Selection",
+   "ino": 6826136,
+   "size": 3622,
+   "mtime": 1795117440000,
+   "key": "3622:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Canonical Event Schema/Canonical Event Schema.md": {
+   "id": "CES-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 3: Canonical Event Schema and Governance",
+   "ino": 6826137,
+   "size": 4449,
+   "mtime": 1795117440000,
+   "key": "4449:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Supermarket Data Layer/Supermarket Data Layer.md": {
+   "id": "SDL-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 4: Supermarket (AEM) Data Layer Audit",
+   "ino": 6826138,
+   "size": 3563,
+   "mtime": 1795117440000,
+   "key": "3563:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Liquorland Data Layer/Liquorland Data Layer.md": {
+   "id": "LDL-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 5: Liquorland (Sitecore) Data Layer Design and Build",
+   "ino": 6826139,
+   "size": 3187,
+   "mtime": 1795117440000,
+   "key": "3187:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Event Collection Tool Setup/Event Collection Tool Setup.md": {
+   "id": "ECTS2-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 6: Event Collection Tool Setup",
+   "ino": 6826140,
+   "size": 2620,
+   "mtime": 1795117440000,
+   "key": "2620:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Wrapper Libraries/Wrapper Libraries.md": {
+   "id": "WL-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 7: Wrapper Libraries",
+   "ino": 6826141,
+   "size": 2719,
+   "mtime": 1795117440000,
+   "key": "2719:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Supermarket Web Implementation/Supermarket Web Implementation.md": {
+   "id": "SWI-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 8: Supermarket Website Implementation (AEM and Adobe Launch)",
+   "ino": 6826142,
+   "size": 2667,
+   "mtime": 1795117440000,
+   "key": "2667:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Liquorland Web Implementation/Liquorland Web Implementation.md": {
+   "id": "LWI-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 9: Liquorland Website Implementation (Sitecore and GTM)",
+   "ino": 6826143,
+   "size": 2405,
+   "mtime": 1795117440000,
+   "key": "2405:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/iOS App Implementation/iOS App Implementation.md": {
+   "id": "IAI-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 10: iOS App Implementation",
+   "ino": 6826144,
+   "size": 2212,
+   "mtime": 1795117440000,
+   "key": "2212:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Android App Implementation/Android App Implementation.md": {
+   "id": "AAI-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 11: Android App Implementation",
+   "ino": 6826145,
+   "size": 2051,
+   "mtime": 1795117440000,
+   "key": "2051:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/APIM Endpoint/APIM Endpoint.md": {
+   "id": "AE-01",
+   "aliases": [],
+   "created": 1795117440000,
+   "title": "Task 12: APIM Endpoint",
+   "ino": 6826146,
+   "size": 2543,
+   "mtime": 1795117440000,
+   "key": "2543:1795117440000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Kafka Topics/Kafka Topics.md": {
+   "id": "KT-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 13: Kafka Provisioning and Topic Strategy",
+   "ino": 6826147,
+   "size": 3123,
+   "mtime": 1795117500000,
+   "key": "3123:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Kafka Snowflake Integration/Kafka Snowflake Integration.md": {
+   "id": "KSI-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 14: Kafka to Snowflake (EDP) Integration",
+   "ino": 6826148,
+   "size": 1942,
+   "mtime": 1795117500000,
+   "key": "1942:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Kafka Braze Integration/Kafka Braze Integration.md": {
+   "id": "KBI-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 15: Kafka to Braze Integration",
+   "ino": 6826149,
+   "size": 2352,
+   "mtime": 1795117500000,
+   "key": "2352:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Internal Sources Discovery/Internal Sources Discovery.md": {
+   "id": "ISD-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 16: Internal Event Sources Discovery",
+   "ino": 6826150,
+   "size": 2608,
+   "mtime": 1795117500000,
+   "key": "2608:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Coles ID Kafka Producer/Coles ID Kafka Producer.md": {
+   "id": "CIKP-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 17: Coles ID to Kafka Producer",
+   "ino": 6826151,
+   "size": 2048,
+   "mtime": 1795117500000,
+   "key": "2048:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Digital Receipts Kafka Producer/Digital Receipts Kafka Producer.md": {
+   "id": "DRKP-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 18: Digital Receipts to Kafka Producer",
+   "ino": 6826152,
+   "size": 2635,
+   "mtime": 1795117500000,
+   "key": "2635:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Kafka Readiness Contingency/Kafka Readiness Contingency.md": {
+   "id": "KRC-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 19: Kafka-First Readiness and Contingency Decision",
+   "ino": 6826153,
+   "size": 2679,
+   "mtime": 1795117500000,
+   "key": "2679:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Phase1 Meta CAPI/Phase1 Meta CAPI.md": {
+   "id": "PMC-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 20: Phase 1, Meta CAPI",
+   "ino": 7867154,
+   "size": 2421,
+   "mtime": 1795579915540.312,
+   "key": "2421:1795579915540",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Phase2 Abandoned Cart Browse/Phase2 Abandoned Cart Browse.md": {
+   "id": "PACB-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 21: Phase 2, Abandoned Cart and Abandoned Browse",
+   "ino": 6826155,
+   "size": 3330,
+   "mtime": 1795117500000,
+   "key": "3330:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Phase3 Loyalty Journey Events/Phase3 Loyalty Journey Events.md": {
+   "id": "PLJE-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 22: Phase 3, Loyalty Journey Events",
+   "ino": 6826156,
+   "size": 1795,
+   "mtime": 1795117500000,
+   "key": "1795:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Adobe SDK Decommission/Adobe SDK Decommission.md": {
+   "id": "ASD-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Task 23: Adobe SDK Decommission",
+   "ino": 6826157,
+   "size": 2429,
+   "mtime": 1795117500000,
+   "key": "2429:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/High Level Design/Event Collection HLD.drawio": {
+   "id": "HLD-01",
+   "aliases": [],
+   "created": 1795583554848.7515,
+   "ino": 8019211,
+   "size": 27473,
+   "mtime": 1795583554849.0032,
+   "key": "27473:1795583554849"
+  },
+  "Notes/Workstreams/Event Collection/High Level Design/High Level Design Notes.md": {
+   "id": "HLD-02",
+   "aliases": [],
+   "created": 1795583558589.0972,
+   "title": "Event Collection: High Level Design Notes",
+   "ino": 8019317,
+   "size": 47961,
+   "mtime": 1795583558589.2954,
+   "key": "47961:1795583558589",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/MVP Release Mitigation Strategies/MVP Release Mitigation Strategies.md": {
+   "id": "MRMS-01",
+   "aliases": [],
+   "created": 1795619987558.7527,
+   "title": "Event Collection: MVP Release Mitigation Strategies",
+   "ino": 8254414,
+   "size": 25082,
+   "mtime": 1795654154776.0872,
+   "key": "25082:1795654154776",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Event Collection Mitigation Strategies/Event Collection Mitigation Strategies.md": {
+   "id": "ECMS-01",
+   "aliases": [],
+   "created": 1795620286200.908,
+   "title": "Event Collection Mitigation Strategies",
+   "ino": 8254411,
+   "size": 26432,
+   "mtime": 1795654154779.0715,
+   "key": "26432:1795654154779",
+   "refs": []
+  },
+  "Notes/Workstreams/CDP Consolidation/Workstream Overview.md": {
+   "id": "CC-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Workstream 1: CDP Consolidation",
+   "ino": 6826340,
+   "size": 18627,
+   "mtime": 1795117500000,
+   "key": "18627:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/CEP Uplift/Workstream Overview.md": {
+   "id": "CU-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Workstream 2: CEP Uplift",
+   "ino": 6826341,
+   "size": 2626,
+   "mtime": 1795117500000,
+   "key": "2626:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Event Collection/Workstream Overview.md": {
+   "id": "EC-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Workstream 3: Event Collection",
+   "ino": 7865995,
+   "size": 7301,
+   "mtime": 1795579867973.005,
+   "key": "7301:1795579867973",
+   "refs": []
+  },
+  "Notes/Workstreams/Offer Management/Workstream Overview.md": {
+   "id": "OM-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Workstream 4: Offer Management",
+   "ino": 6826343,
+   "size": 2427,
+   "mtime": 1795117500000,
+   "key": "2427:1795117500000",
+   "refs": []
+  },
+  "Notes/Workstreams/Data Uplift/Workstream Overview.md": {
+   "id": "DU-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Workstream 5: Data Uplift",
+   "ino": 6826344,
+   "size": 3191,
+   "mtime": 1795117500000,
+   "key": "3191:1795117500000",
+   "refs": []
+  },
+  "Notes/Integrations/Integration Register.md": {
+   "id": "INT-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Integration register",
+   "ino": 7865973,
+   "size": 7903,
+   "mtime": 1795579867922.169,
+   "key": "7903:1795579867922",
+   "refs": []
+  },
+  "Notes/Issues/Stitching Concerns.md": {
+   "id": "ISS-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Issue 1: Amperity Stitching Concerns",
+   "ino": 6826208,
+   "size": 26748,
+   "mtime": 1795117500000,
+   "key": "26748:1795117500000",
+   "refs": []
+  },
+  "Outputs/Amperity Writeback HLD/Amperity Writeback HLD.html": {
+   "id": "AWH-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "ino": 8036670,
+   "size": 53436,
+   "mtime": 1795585420442.9626,
+   "key": "53436:1795585420443"
+  },
+  "Outputs/Amperity Writeback HLD/Amperity Writeback HLD.html 2.html": {
+   "id": "AWH-02",
+   "aliases": [],
+   "created": 1795117500000,
+   "ino": 8036671,
+   "size": 48780,
+   "mtime": 1795585420448.4836,
+   "key": "48780:1795585420448"
+  },
+  "Outputs/Trade Offer Data Team Changes/Trade Offer Data Team Changes.html": {
+   "id": "TODTC-01",
+   "aliases": [],
+   "created": 1795579915489.335,
+   "ino": 8036673,
+   "size": 33135,
+   "mtime": 1795585420457.2522,
+   "key": "33135:1795585420457"
+  },
+  "Outputs/Event Collection High Level Design/Event Collection High Level Design.md": {
+   "id": "ECHLD-01",
+   "aliases": [],
+   "created": 1795584032349.4465,
+   "title": "High Level Design: Event Collection (Workstream 3)",
+   "ino": 8037254,
+   "size": 38140,
+   "mtime": 1795585435695.4932,
+   "key": "38140:1795585435695",
+   "refs": []
+  },
+  "Outputs/Amperity Responsys HLD/Amperity Responsys HLD.html": {
+   "id": "ARH-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "ino": 8036676,
+   "size": 30808,
+   "mtime": 1795585420461.9688,
+   "key": "30808:1795585420462"
+  },
+  "Outputs/Platform vs Data Team Scope Matrix/Platform vs Data Team Scope Matrix.md": {
+   "id": "PVDTS-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "Coles MarTech Stack Modernisation: Platform vs Data Team Scope Matrix",
+   "ino": 8038323,
+   "size": 11182,
+   "mtime": 1795585540350.6199,
+   "key": "11182:1795585540351",
+   "refs": []
+  },
+  "Outputs/Meta CAPI Migration HLD/Meta CAPI BRD.md": {
+   "id": "MCMH-01",
+   "aliases": [],
+   "created": 1795117500000,
+   "title": "META CONVERSIONS API (CAPI) INTEGRATION - BUSINESS REQUIREMENTS DOCUMENT",
+   "ino": 7768128,
+   "size": 20571,
+   "mtime": 1795117500000,
+   "key": "20571:1795117500000",
+   "refs": []
+  },
+  "Outputs/Meta CAPI Migration HLD/Meta CAPI Migration HLD.md": {
+   "id": "MCMH-02",
+   "aliases": [],
+   "created": 1795579867887.9556,
+   "title": "High Level Design: Meta CAPI Migration",
+   "ino": 8036679,
+   "size": 22548,
+   "mtime": 1795585420467.3628,
+   "key": "22548:1795585420467",
+   "refs": []
+  },
+  "Outputs/Meta CAPI Migration HLD/Meta CAPI Purchase Event Decision.html": {
+   "id": "MCMH-03",
+   "aliases": [],
+   "created": 1795117500000,
+   "ino": 8036680,
+   "size": 64195,
+   "mtime": 1795585420470.2524,
+   "key": "64195:1795585420470"
+  },
+  "Outputs/Event Collection Mitigation Strategies/Event Collection Mitigation Strategies.md": {
+   "id": "ECMS2-01",
+   "aliases": [],
+   "created": 1795653724401.5205,
+   "title": "Event Collection Mitigation Strategies",
+   "ino": 8269546,
+   "size": 17365,
+   "mtime": 1795654795222.5437,
+   "key": "17365:1795654795223",
+   "refs": []
+  },
+  "Templates/Key Design Decision.md": {
+   "id": "TPL-02",
+   "aliases": [],
+   "created": 1795656448086.4556,
+   "title": "",
+   "refs": [],
+   "ino": 8375488,
+   "size": 18482,
+   "mtime": 1795660658497.018,
+   "key": "18482:1795660658497"
+  }
+ },
+ "gone": []
+}

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WS1 T7 Registered Not Shopped audiences · Coles MarTech Solution Hub</title><link rel="stylesheet" href="../assets/style.css"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#52606d"/></marker></defs></svg><nav class="topbar"><a class="brand" href="../index.html">Coles MarTech <small>Solution Hub</small></a><a class="nav" href="../index.html">Solution overview</a><a class="nav" href="../integrations.html">Integrations</a><a class="nav" href="../owners.html">Owners</a><a class="nav" href="../status.html">Build status</a><div class="dd"><button>Workstreams ▾</button><div class="dd-menu"><a href="../workstreams/ws1.html"><b>WS1</b> CDP Consolidation</a><a href="../workstreams/ws2.html"><b>WS2</b> CEP Uplift</a><a href="../workstreams/ws3.html"><b>WS3</b> Event Collection</a><a href="../workstreams/ws4.html"><b>WS4</b> Offer Management</a><a href="../workstreams/ws5.html"><b>WS5</b> Data Uplift</a><a href="../tasks.html">All tasks</a></div></div><a class="nav" href="../questions.html">Open questions</a><div class="dd"><button>Reference ▾</button><div class="dd-menu"><a href="../reference/project-overview.html">Project overview</a><a href="../reference/current-state.html">Current state overview</a><a href="../reference/scope-matrix.html">Platform vs Data team scope matrix</a><a href="../reference/meta-capi-brd.html">Meta CAPI business requirements</a><a href="../reference/issue-1.html">Issue 1: Amperity stitching concerns</a><a href="../reference/gaps.html"><b>Information gaps &amp; proposed changes</b></a></div></div><span class="spacer"></span><input id="siteSearch" class="search" type="search" placeholder="Search components, tasks…" autocomplete="off"><div id="searchResults"></div></nav><div class="page">
+<div class="crumbs"><a href="../index.html">Solution overview</a> › <a href="../workstreams/ws1.html">WS1 CDP Consolidation</a> › Task 7</div>
+<div class="eyebrow">WS1 · Task 7</div><h1>Registered Not Shopped audiences</h1>
+<p><a class="ws-chip" style="background:#1f5fa8" href="../workstreams/ws1.html" title="CDP Consolidation">WS1</a> <span class="type-chip use_case">use case</span></p>
+<p class="lede">This task outlines the migration of the Registered Not Shopped (RNS) audience off Adobe RTCDP, which is decommissioned on March 17, 2027.</p>
+<div class="two-col"><div>
+  <h2 style="margin-top:6px">Build status</h2><div class="card"><div class="empty-note"><b>Build status not yet tracked.</b> Add an entry for <code>ws1-t7</code> to <code>_build/data/status.json</code> (stage, progress, target date, next step, blocker) and rebuild. Stages: Not started → Discovery → Design → Build → Test / parallel run → Live.</div></div>
+  <h2>Components this task touches</h2><p><a class="chip" href="../components/amperity.html">Amperity CDP</a> <a class="chip" href="../components/audience_api.html">Audience API</a> <a class="chip" href="../components/rtcdp.html">Adobe RT CDP</a> <a class="chip" href="../components/target.html">Adobe Target</a> <a class="chip" href="../components/web_supermarket.html">Supermarket website</a> <a class="chip" href="../components/coles_id.html">Coles ID</a></p>
+  <div class="grid c2"><div><h3>Depends on</h3><p><a class="chip" href="../tasks/ws1-t2.html">WS1 T2</a> <a class="ws-chip" style="background:#8a4fb3" href="../workstreams/ws3.html" title="Event Collection">WS3</a> <a class="ws-chip" style="background:#b45f06" href="../workstreams/ws4.html" title="Offer Management">WS4</a></p></div><div><h3>Enables / blocks</h3><p><a class="chip" href="../tasks/ws1-t2.html">WS1 T2</a> <a class="chip" href="../tasks/ws1-t4.html">WS1 T4</a> <a class="chip" href="../tasks/ws1-t9.html">WS1 T9</a></p></div></div>
+  <p class="small muted">Dependencies are read from the Dependencies section of the task file; non-task dependencies (teams, access, sign-offs) are in the full text below. 11 open question(s) listed in the task.</p>
+</div><aside><h2 style="margin-top:6px">Where it touches the solution</h2><div class="minimap-box"><svg class="minimap" viewBox="0 0 2182 1342" width="300" height="185" role="img" aria-label="Location in the overall solution"><rect width="2182" height="1342" fill="#fff"/><rect x="28" y="28" width="724" height="144" rx="14" fill="#f1f3f5" stroke="#c4ccd4" stroke-width="3"/><rect x="878" y="28" width="964" height="144" rx="14" fill="#f1f3f5" stroke="#c4ccd4" stroke-width="3"/><rect x="28" y="218" width="724" height="249" rx="14" fill="#f1f3f5" stroke="#c4ccd4" stroke-width="3"/><rect x="798" y="218" width="524" height="144" rx="14" fill="#f1f3f5" stroke="#c4ccd4" stroke-width="3"/><rect x="328" y="518" width="534" height="284" rx="14" fill="#f1f3f5" stroke="#c4ccd4" stroke-width="3"/><rect x="28" y="518" width="244" height="144" rx="14" fill="#f1f3f5" stroke="#c4ccd4" stroke-width="3"/><rect x="938" y="558" width="244" height="284" rx="14" fill="#f1f3f5" stroke="#c4ccd4" stroke-width="3"/><rect x="28" y="838" width="764" height="254" rx="14" fill="#f1f3f5" stroke="#c4ccd4" stroke-width="3"/><rect x="1208" y="838" width="934" height="144" rx="14" fill="#f1f3f5" stroke="#c4ccd4" stroke-width="3"/><rect x="268" y="1158" width="1514" height="144" rx="14" fill="#f1f3f5" stroke="#c4ccd4" stroke-width="3"/><rect x="50" y="70" width="200" height="80" rx="8" fill="#fde5c8" stroke="#d11" stroke-width="12"/><rect x="290" y="70" width="200" height="80" rx="8" fill="#fde5c8" stroke="#e07b00" stroke-width="3"/><rect x="530" y="70" width="200" height="80" rx="8" fill="#fde5c8" stroke="#e07b00" stroke-width="3"/><rect x="900" y="70" width="200" height="80" rx="8" fill="#fde5c8" stroke="#d11" stroke-width="12"/><rect x="1140" y="70" width="200" height="80" rx="8" fill="#fde5c8" stroke="#e07b00" stroke-width="3"/><rect x="1380" y="70" width="200" height="80" rx="8" fill="#fde5c8" stroke="#e07b00" stroke-width="3"/><rect x="1620" y="70" width="200" height="80" rx="8" fill="#ffffff" stroke="#111111" stroke-width="3"/><rect x="50" y="260" width="200" height="80" rx="8" fill="#f9d6d6" stroke="#cc3b3b" stroke-width="3"/><rect x="290" y="260" width="200" height="80" rx="8" fill="#d9f1de" stroke="#2e8b4a" stroke-width="3"/><rect x="290" y="365" width="200" height="80" rx="8" fill="#ffffff" stroke="#111111" stroke-width="3"/><rect x="530" y="260" width="200" height="80" rx="8" fill="#d9e8fb" stroke="#1f6fd1" stroke-width="3"/><rect x="820" y="260" width="200" height="80" rx="8" fill="#d9e8fb" stroke="#1f6fd1" stroke-width="3"/><rect x="1100" y="260" width="200" height="80" rx="8" fill="#fde5c8" stroke="#e07b00" stroke-width="3"/><rect x="350" y="560" width="200" height="80" rx="8" fill="#f9d6d6" stroke="#cc3b3b" stroke-width="3"/><rect x="350" y="700" width="200" height="80" rx="8" fill="#fde5c8" stroke="#e07b00" stroke-width="3"/><rect x="640" y="640" width="200" height="80" rx="8" fill="#d9e8fb" stroke="#1f6fd1" stroke-width="3"/><rect x="50" y="560" width="200" height="80" rx="8" fill="#f9d6d6" stroke="#d11" stroke-width="12"/><rect x="960" y="600" width="200" height="80" rx="8" fill="#fde5c8" stroke="#d11" stroke-width="12"/><rect x="960" y="740" width="200" height="80" rx="8" fill="#d9e8fb" stroke="#d11" stroke-width="12"/><rect x="50" y="880" width="200" height="80" rx="8" fill="#f9d6d6" stroke="#cc3b3b" stroke-width="3"/><rect x="310" y="880" width="200" height="80" rx="8" fill="#fde5c8" stroke="#e07b00" stroke-width="3"/><rect x="570" y="880" width="200" height="80" rx="8" fill="#fde5c8" stroke="#e07b00" stroke-width="3"/><rect x="570" y="990" width="200" height="80" rx="8" fill="#ece0f8" stroke="#7e57c2" stroke-width="3"/><rect x="1230" y="880" width="200" height="80" rx="8" fill="#d9e8fb" stroke="#1f6fd1" stroke-width="3"/><rect x="1460" y="880" width="200" height="80" rx="8" fill="#d9e8fb" stroke="#1f6fd1" stroke-width="3"/><rect x="1690" y="880" width="200" height="80" rx="8" fill="#f9d6d6" stroke="#cc3b3b" stroke-width="3"/><rect x="1920" y="880" width="200" height="80" rx="8" fill="#f9d6d6" stroke="#cc3b3b" stroke-width="3"/><rect x="290" y="1200" width="200" height="80" rx="8" fill="#fde5c8" stroke="#d11" stroke-width="12"/><rect x="600" y="1200" width="200" height="80" rx="8" fill="#fde5c8" stroke="#e07b00" stroke-width="3"/><rect x="910" y="1200" width="200" height="80" rx="8" fill="#d9f1de" stroke="#2e8b4a" stroke-width="3"/><rect x="1560" y="1200" width="200" height="80" rx="8" fill="#ffffff" stroke="#111111" stroke-width="3"/><circle cx="150" cy="110" r="70" fill="none" stroke="#d11" stroke-width="10"/><circle cx="1000" cy="110" r="70" fill="none" stroke="#d11" stroke-width="10"/><circle cx="150" cy="600" r="70" fill="none" stroke="#d11" stroke-width="10"/><circle cx="1060" cy="640" r="70" fill="none" stroke="#d11" stroke-width="10"/><circle cx="1060" cy="780" r="70" fill="none" stroke="#d11" stroke-width="10"/><circle cx="390" cy="1240" r="70" fill="none" stroke="#d11" stroke-width="10"/></svg></div></aside></div>
+<h2>Task document</h2>
+<div class="doc-layout"><div class="doc"><h2 id="purpose">Purpose</h2>
+<p>This task outlines the migration of the Registered Not Shopped (RNS) audience off Adobe RTCDP, which is decommissioned on <strong>March 17, 2027</strong>.</p>
+<p>RNS customers have registered for a Coles ID but haven't shopped yet. They are shown an offer to encourage their first shop. The audience must update in near real time so that:</p>
+<ul><li>a customer who has just shopped stops seeing the offer</li><li>the offer isn't shown again once it's been used</li></ul>
+<p>This is the first use case for a <strong>real-time audience capability</strong> on the website. The pattern is built to be reused:</p>
+<ol><li>Capture events (e.g. purchase) on the client side and send them to Amperity Real-time Profiles</li><li>Amperity combines the events with batch attributes from the customer 360 in a real-time segment</li><li>The website reads the logged-in customer's real-time audiences through a server-side API and adds them to the data layer</li><li>A Launch script reads the audiences from the data layer and passes them to Adobe Target as mbox parameters</li><li>Target audiences built on those mbox parameters decide which experience to show</li></ol>
+<p><strong>Why not Customer Attributes (Task 4):</strong> Customer Attributes takes up to 24 hours to refresh. A customer who shops would keep seeing the offer for up to a day. Customer Attributes stays the route for batch audiences (Tasks 3 and 4).</p>
+<p>Scope:</p>
+<ul><li>Supermarket website (AEM, legacy at.js)</li><li>iOS and Android apps TBC. The Event Streams SDK is a JavaScript library for websites, so the apps would need a server-side event and their own read path</li><li>Liquorland is excluded</li><li>Single-use enforcement at redemption (Eagle Eye / HCL Commerce) is owned by WS4. This task suppresses display. It doesn't stop redemption (see Key Considerations)</li></ul>
+<h2 id="architecture">Architecture</h2>
+<h3 id="current-architecture">Current Architecture</h3>
+<h4 id="platforms">Platforms</h4>
+<ul><li>Adobe RTCDP<ul><li>RNS audience (streaming or edge, TBC)</li><li>Adobe Target destination (native)</li></ul></li><li>Inbound signals to RTCDP<ul><li>Coles ID events (registration)</li><li>Adobe Web SDK / Mobile SDK events</li><li>First purchase signal (source TBC)</li></ul></li><li>Supermarket website (AEM)<ul><li>Adobe Launch</li><li>Data layer</li><li>Adobe Target (legacy at.js)</li></ul></li><li>Personalisation\Experimentation Tool (Adobe Target)<ul><li>RNS activity and offer (location and channel TBC)</li></ul></li><li>Amperity: not involved today</li></ul>
+<h4 id="process">Process</h4>
+<ul><li>Customer registers for a Coles ID. The registration event reaches RTCDP</li><li>RTCDP qualifies the customer into the RNS audience</li><li>RTCDP shares the audience with Target through the native destination</li><li>On a visit, Target recognises the customer (ECID and/or customer ID, TBC) and shows the offer</li><li>On first purchase, a signal reaches RTCDP (source and latency TBC) and the customer exits the audience</li><li>Target stops showing the offer once the exit reaches Target (latency TBC)</li></ul>
+<h3 id="target-architecture">Target Architecture</h3>
+<h4 id="platforms-2">Platforms</h4>
+<ul><li>Snowflake<ul><li>Enterprise Data Platform (EDP)<ul><li>EDP - Share Out</li></ul></li></ul></li><li>Coles ID (registration events, server-side)</li><li>Amperity<ul><li>Amperity Platform (customer 360 database, refreshed on each database run)</li><li>Real-time Profiles<ul><li>Event stream: web (Event Streams SDK)</li><li>Event stream: server (Real-time API)</li><li>Profile collection, bound to the customer 360 database, with Coles ID as a linking key</li><li>Real-time segment: RNS</li></ul></li><li>Real-time API (server-side reads)</li></ul></li><li>Audience API (new, Coles-hosted server-side proxy. Host TBC: AEM backend, APIM or serverless)</li><li>Supermarket website (AEM)<ul><li>Adobe Launch<ul><li>Amperity Event Streams SDK</li><li>Real-time audience loader (new)</li><li>Target mbox parameter bridge (new)</li></ul></li><li>Data layer, with a new <code>audiences</code> object</li><li>Adobe Target (legacy at.js)</li></ul></li><li>Personalisation\Experimentation Tool (Adobe Target)<ul><li>Audiences built on mbox parameters</li><li>RNS activity</li></ul></li></ul>
+<h4 id="process-2">Process</h4>
+<pre><code>BATCH (each database run)
+EDP ──(Snowflake share)──→ Amperity customer 360 ──→ Profile collection (database attributes)
+
+EVENTS (real time)
+Coles ID registration ──(Real-time API, server)──┐
+Order confirmation page ──(Event Streams SDK)────┴──→ Event stream ──→ Profile collection ──→ RNS segment
+
+READ (per session, and after purchase)
+Browser ──→ Audience API ──(Real-time API + token)──→ Amperity
+Browser ←── audience codes only, no PII ──┘
+Data layer ──→ Launch bridge ──→ at.js mbox parameters ──→ Target ──→ RNS offer or default</code></pre>
+<ol><li>EDP shares profiles and transactions with Amperity (Task 2). After each database run, the profile collection refreshes its database attributes (e.g. registration date, lifetime order count across all channels)</li><li>When a customer registers, Coles ID sends a registration event to Amperity through the Real-time API. This is needed because a new registrant isn't in the customer 360 until the next database run. Amperity creates the profile just in time</li><li>When a customer places an online order, the Event Streams SDK on the order confirmation page sends a purchase event to Amperity</li><li>Amperity evaluates the RNS segment continuously, combining database attributes and event attributes. The customer exits as soon as the purchase event is processed</li><li>When a logged-in customer starts a session, the loader calls the Audience API. The API identifies the customer from the authenticated session, looks up the profile by Coles ID, reads its real-time segment memberships, filters them to an allowlist of web audiences and returns short codes</li><li>The loader writes the codes to the data layer and caches them for the session</li><li>The Launch bridge passes the codes to Target as mbox parameters</li><li>Target audience rules check the parameter. The activity shows the RNS offer or the default experience</li><li>After a purchase, the cached audiences are cleared and RNS is dropped locally straight away. The next read confirms the exit from Amperity</li></ol>
+<h3 id="interim-architecture">Interim Architecture</h3>
+<p>RTCDP is live until March 17, 2027, so the new path runs alongside it.</p>
+<h4 id="platforms-3">Platforms</h4>
+<ul><li>Everything in the current architecture, plus everything in the target architecture</li></ul>
+<h4 id="process-3">Process</h4>
+<ul><li>The Amperity real-time path is built and switched on end to end: events, segment, Audience API, data layer and mbox parameters</li><li>The Target activity keeps using the RTCDP RNS audience</li><li>A new Target audience, "RNS (Amperity)", is built on the mbox parameters but isn't used for targeting yet</li><li><strong>Parallel run:</strong> both memberships are captured for the same visits and compared. Method TBC, e.g. an Analytics prop for <code>rtAudiences</code> alongside the RTCDP audience in A4T or Target reporting</li><li>Exit latency is measured with test purchases: the time from order to RNS being removed in Target</li><li>Once parity is proven, the activity is re-pointed to the Amperity audience and the RTCDP audience is switched off</li></ul>
+<p><strong>Contingency:</strong> if Amperity real-time isn't enabled and proven in time, use Customer Attributes (Task 4) for RNS, plus the local exit after purchase (step 9) and single use enforced at redemption. This accepts up to 24 hours of display for customers who shop on another device or in store.</p>
+<h2 id="integration-design">Integration Design</h2>
+<h3 id="amperity-real-time-setup">Amperity real-time setup</h3>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Proposal</th><th>To confirm</th></tr></thead><tbody><tr><td>Real-time features</td><td>Enabled on the Coles tenant by Amperity (required before any collection, stream or segment can be created)</td><td>Contract, Amps consumption cost, enablement timeline</td></tr><tr><td>Profile collection</td><td>Bound to the customer 360 database. Profiles refresh automatically after each database run</td><td>Which database, run schedule</td></tr><tr><td>Linking keys</td><td>Coles ID as top priority. Flybuys ID and email as secondary keys if needed</td><td>Coles ID format (raw or hashed) is identical in EDP, the Coles ID system and the website</td></tr><tr><td>Event stream: web</td><td>Event Streams SDK in Launch, public write key</td><td>Event types, payload, consent handling</td></tr><tr><td>Event stream: server</td><td>Real-time API, called by Coles ID for registrations</td><td>Whether Coles ID can call the API directly or goes through APIM / Kafka (WS3)</td></tr><tr><td>Event types</td><td><code>registration</code>, <code>purchase</code>, <code>rns_offer_redeemed</code>, and optionally <code>rns_offer_viewed</code></td><td>Which are needed (see Key Decisions)</td></tr><tr><td>Segment</td><td>RNS (draft logic below)</td><td>Business rules</td></tr></tbody></table></div>
+<h3 id="rns-segment-logic-draft">RNS segment logic (draft)</h3>
+<p>Attribute names are illustrative.</p>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>Type</th><th>Source</th><th>Refresh</th></tr></thead><tbody><tr><td><code>coles_id_registered_at</code></td><td>Database</td><td>Coles ID data via EDP</td><td>Each database run</td></tr><tr><td><code>lifetime_orders</code></td><td>Database</td><td>EDP transactions, all channels (online and in store)</td><td>Each database run</td></tr><tr><td><code>registrations_all_time</code></td><td>Event</td><td><code>registration</code> event</td><td>Real time</td></tr><tr><td><code>online_orders_all_time</code></td><td>Event</td><td><code>purchase</code> event</td><td>Real time</td></tr><tr><td><code>rns_redemptions_all_time</code></td><td>Event</td><td><code>rns_offer_redeemed</code> event</td><td>Real time</td></tr></tbody></table></div>
+<pre><code>(coles_id_registered_at is not null or registrations_all_time &gt;= 1)
+and lifetime_orders = 0
+and online_orders_all_time = 0
+and rns_redemptions_all_time = 0
+-- TBC: offer window, e.g. registered in the last 30 days (date_in_last on the registration date)</code></pre>
+<ul><li>Database attributes catch purchases in every channel, including in store, but only after the next database run</li><li>Event attributes catch online purchases straight away</li><li>Time-based conditions (<code>date_in_last</code>) are recalculated automatically, so customers age out of the offer window without a new event</li><li><strong>Option:</strong> expose the same rule as a computed attribute (<code>rns_eligible</code>), so a single profile lookup returns it. That halves the API calls per read (see the rate limit in Key Considerations). Confirm with Amperity</li></ul>
+<h3 id="audience-api-server-side-proxy">Audience API (server-side proxy)</h3>
+<p>The browser can't call the Amperity Real-time API directly:</p>
+<ul><li>Reads need a bearer token with <code>pii:read</code> scope. Amperity's guidance is that API keys and tokens must not be on the website</li><li>A profile read returns all of the profile's attributes. The website should only get audience codes</li><li>The customer must be identified from the authenticated session. If the browser could pass a Coles ID, anyone could query anyone else's audiences</li><li>The proxy shields the website from changes to the Real-time API, which Amperity classes as unstable</li><li>The proxy can cache responses and protect the tenant rate limit</li></ul>
+<p>Flow:</p>
+<ol><li>Read the Coles ID from the authenticated session. If the customer is anonymous, return <code>anonymous</code></li><li>Real-time API: look up the profile by Coles ID through the collection keychain</li><li>Real-time API: read the profile's real-time segment memberships (or the <code>rns_eligible</code> computed attribute)</li><li>Filter to the allowlist of web audiences and map each one to a short code (RNS → <code>rns</code>)</li><li>Cache per customer for a short time (e.g. 60 seconds)</li><li>Return the codes</li></ol>
+<p>Don't store the Amperity ID between calls. Amperity IDs can change between runs, and a real-time merge removes a profile's segment memberships until they are re-evaluated.</p>
+<pre><code>GET /api/customer/realtime-audiences      (same origin, session cookie)
+
+200 { &quot;status&quot;: &quot;ok&quot;,        &quot;audiences&quot;: [&quot;rns&quot;], &quot;maxAgeSeconds&quot;: 300 }
+200 { &quot;status&quot;: &quot;anonymous&quot;, &quot;audiences&quot;: [] }
+200 { &quot;status&quot;: &quot;not_found&quot;, &quot;audiences&quot;: [] }
+503 { &quot;status&quot;: &quot;error&quot;,     &quot;audiences&quot;: [] }</code></pre>
+<p><code>not_found</code> needs a rule. It most likely means a brand-new registrant whose registration event hasn't been processed yet, so the customer is probably eligible.</p>
+<h3 id="data-layer">Data layer</h3>
+<pre><code>digitalData.user.audiences = {
+  status: &quot;ok&quot;,            // ok | pending | anonymous | not_found | timeout | error
+  list: [&quot;rns&quot;],
+  source: &quot;amperity_rt&quot;,
+  fetchedAt: 1762750000000
+};</code></pre>
+<ul><li>The object name and location are TBC. They must match the existing supermarket data layer (WS3)</li><li>Use short codes, not descriptive audience names. Every tag on the page can read the data layer</li><li>An <code>rtAudiencesReady</code> event is fired when the audiences are known, for Launch rules to listen to</li></ul>
+<h3 id="launch-scripts-loader-and-target-bridge">Launch scripts: loader and Target bridge</h3>
+<p><strong>Timing problem:</strong> at.js sends its page load request early in the page. The Audience API call is asynchronous. If at.js fires before the audiences arrive, Target decides without them.</p>
+<p>Approach:</p>
+<ul><li><strong>Cached page views (most of them):</strong> the audiences are read synchronously from sessionStorage before at.js loads, so the page load request carries them</li><li><strong>First page of the session (no cache):</strong> the whole page isn't held back. The RNS offer location uses its own mbox (<code>rns-offer</code>), requested once the audiences arrive or the timeout is reached</li><li><strong>Use mbox parameters, not profile parameters</strong> (<code>profile.</code> prefix). Profile parameters are stored in the Target profile and persist, which brings back the stale membership problem. Mbox parameters are only evaluated on the request that carries them, so an exit applies on the next request</li><li><strong>Fail closed:</strong> the RNS audience requires <code>rtAudienceStatus = ok</code>. Timeout, error or unknown status gets the default experience (see Key Decisions)</li></ul>
+<p>Sketch below, written for at.js 2.x (the at.js version is TBC; 1.x uses <code>getOffer</code> / <code>applyOffer</code>). Endpoint, data layer fields and mbox name are placeholders.</p>
+<pre><code>/* Real-time audiences: loader + Target bridge (sketch)
+ * Runs in Adobe Launch at the top of the page, before the Target extension loads at.js.
+ */
+(function (w, d) {
+  var CACHE_KEY = &#x27;rtAudiences&#x27;;
+  var SUPPRESS_KEY = &#x27;rtAudiencesSuppress&#x27;;
+  var ENDPOINT = &#x27;/api/customer/realtime-audiences&#x27;;
+  var TIMEOUT_MS = 800;
+  var OFFER_MBOX = &#x27;rns-offer&#x27;;
+
+  var dl = (w.digitalData = w.digitalData || {});
+  dl.user = dl.user || {};
+
+  function isLoggedIn() {
+    return dl.user.loginStatus === &#x27;logged_in&#x27;; // TBC: existing data layer field
+  }
+
+  function readJSON(key) {
+    try { return JSON.parse(w.sessionStorage.getItem(key)); } catch (e) { return null; }
+  }
+
+  function readCache() {
+    var c = readJSON(CACHE_KEY);
+    return c &amp;&amp; Date.now() - c.fetchedAt &lt; c.maxAgeSeconds * 1000 ? c : null;
+  }
+
+  // Writes audiences to the data layer, minus anything suppressed locally after a purchase
+  function publish(result) {
+    var drop = readJSON(SUPPRESS_KEY) || [];
+    dl.user.audiences = {
+      status: result.status,
+      list: (result.audiences || []).filter(function (a) { return drop.indexOf(a) === -1; }),
+      source: &#x27;amperity_rt&#x27;,
+      fetchedAt: result.fetchedAt
+    };
+    w.dispatchEvent(new CustomEvent(&#x27;rtAudiencesReady&#x27;, { detail: dl.user.audiences }));
+  }
+
+  function fetchAudiences() {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
+    return fetch(ENDPOINT, { credentials: &#x27;same-origin&#x27;, signal: ctrl.signal })
+      .then(function (r) { return r.json(); })
+      .then(function (body) {
+        body.fetchedAt = Date.now();
+        body.maxAgeSeconds = body.maxAgeSeconds || 0;
+        if (body.status === &#x27;ok&#x27;) w.sessionStorage.setItem(CACHE_KEY, JSON.stringify(body));
+        return body;
+      })
+      .catch(function (e) {
+        return { status: e.name === &#x27;AbortError&#x27; ? &#x27;timeout&#x27; : &#x27;error&#x27;, audiences: [], fetchedAt: Date.now() };
+      })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  // Codes are wrapped in commas so the Target rule &quot;contains ,rns,&quot; can&#x27;t match a longer code
+  function targetParams() {
+    var a = dl.user.audiences || { status: &#x27;pending&#x27;, list: [] };
+    return {
+      rtAudiences: a.list.length ? &#x27;,&#x27; + a.list.join(&#x27;,&#x27;) + &#x27;,&#x27; : &#x27;&#x27;,
+      rtAudienceStatus: a.status
+    };
+  }
+
+  function targetReady() {
+    return new Promise(function (resolve) {
+      if (w.adobe &amp;&amp; w.adobe.target &amp;&amp; w.adobe.target.getOffers) return resolve();
+      d.addEventListener(&#x27;at-library-loaded&#x27;, function () { resolve(); }, { once: true });
+    });
+  }
+
+  function requestOffer() {
+    w.adobe.target.getOffers({
+      request: { execute: { mboxes: [{ index: 0, name: OFFER_MBOX, parameters: targetParams() }] } }
+    }).then(function (response) {
+      w.adobe.target.applyOffers({ response: response });
+    }).catch(function () { /* default content stays in place */ });
+  }
+
+  // Page load request: carries whatever is known synchronously (cache, pending or anonymous).
+  // Alternative: use the Target extension&#x27;s &quot;Add Params to Page Load Request&quot; action with data elements.
+  w.targetPageParams = function () { return targetParams(); };
+
+  // Called by the order confirmation rule, after the purchase event has been sent to Amperity
+  w.rtAudiences = {
+    onPurchase: function () {
+      w.sessionStorage.removeItem(CACHE_KEY);
+      w.sessionStorage.setItem(SUPPRESS_KEY, JSON.stringify([&#x27;rns&#x27;]));
+    },
+    onLogout: function () {
+      w.sessionStorage.removeItem(CACHE_KEY);
+      w.sessionStorage.removeItem(SUPPRESS_KEY);
+    }
+  };
+
+  var loggedIn = isLoggedIn();
+  var cached = loggedIn &amp;&amp; readCache();
+  if (cached) publish(cached);
+  else dl.user.audiences = { status: loggedIn ? &#x27;pending&#x27; : &#x27;anonymous&#x27;, list: [] };
+
+  var result = cached ? Promise.resolve()
+    : loggedIn ? fetchAudiences().then(publish)
+    : Promise.resolve();
+
+  Promise.all([result, targetReady()]).then(requestOffer);
+})(window, document);</code></pre>
+<p>Notes:</p>
+<ul><li>If another script already defines <code>targetPageParams</code>, merge the parameters instead of overwriting the function</li><li>Rendering of the <code>rns-offer</code> mbox depends on how the activity is built (form-based with a selector, or custom rendering). Confirm with the Target team</li><li>The local suppression lasts for the session and only covers this browser. Other devices rely on Amperity's exit</li></ul>
+<h3 id="target-setup">Target setup</h3>
+<ul><li>Audience <strong>"RNS (Amperity real time)"</strong>: mbox parameter <code>rtAudiences</code> contains <code>,rns,</code> <strong>and</strong> <code>rtAudienceStatus</code> equals <code>ok</code></li><li>Activity: experience targeting on the <code>rns-offer</code> mbox. The RNS audience gets the offer, everyone else gets the default</li><li>VEC activities on the page load request can use the same audience, but only on cached page views (from the second page of the session)</li></ul>
+<h3 id="event-capture">Event capture</h3>
+<p><strong>Purchase event (website, Event Streams SDK)</strong>, fired on the order confirmation page:</p>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Value</th><th>Notes</th></tr></thead><tbody><tr><td>Event type</td><td><code>purchase</code></td><td></td></tr><tr><td>Coles ID</td><td>Logged-in customer's Coles ID</td><td>Linking key. Must match the collection's key format exactly</td></tr><tr><td>Order ID</td><td>Order number</td><td>Same value as the Meta event_id (Task 8)</td></tr><tr><td>Order total, channel, timestamp</td><td>From the data layer</td><td>Confirm availability on the confirmation page</td></tr></tbody></table></div>
+<p><strong>Registration event (server-side, Real-time API)</strong>, from Coles ID on successful registration. Fallback: send it client-side from the registration confirmation page. That is faster to build but less reliable.</p>
+<p><strong>Offer redeemed event:</strong> ideally server-side from the offer or checkout system (HCL Commerce / Eagle Eye). Fallback: client-side when a confirmed order includes the RNS offer.</p>
+<h2 id="key-decisions">Key Decisions</h2>
+<div class="table-wrap"><table><thead><tr><th>Decision</th><th>Options</th><th>Recommendation</th></tr></thead><tbody><tr><td>Behaviour when audiences are unknown (timeout, error, <code>not_found</code>)</td><td>Fail closed (default experience) / fail open (show offer)</td><td>Fail closed, with single use enforced at redemption. Revisit <code>not_found</code> for brand-new registrants</td></tr><tr><td>"Not shown again" rule</td><td>Suppress after purchase only / after redemption / after first view / after N views</td><td>Purchase or redemption. If views count, add <code>rns_offer_viewed</code> events and an impression condition</td></tr><tr><td>Registration event source</td><td>Coles ID server-side / client-side on the registration page</td><td>Server-side, with client-side as the interim fallback</td></tr><tr><td>Audience API host</td><td>AEM backend / APIM / serverless or edge function</td><td>AEM backend or APIM, whichever already holds the authenticated session. Confirm ownership</td></tr><tr><td>Purchase signal</td><td>Client-side (Event Streams SDK) / server-side order event (later, via Kafka in WS3)</td><td>Client-side now, with the daily batch as backstop. Add a server-side event when WS3 delivers</td></tr></tbody></table></div>
+<h2 id="key-considerations">Key Considerations</h2>
+<ul><li><strong>Platform maturity:</strong> Amperity classes the Real-time API as unstable (endpoints may change without notice), and real-time features must be enabled by Amperity. Get a support commitment before using it for a production offer</li><li><strong>Rate limit:</strong> the Real-time API accepts up to 500 requests per second per tenant. Reads are limited to one per session plus one after purchase, cached in the browser and the proxy. Estimate peak logged-in session starts per second on the supermarket site and confirm with Amperity. A computed attribute (<code>rns_eligible</code>) halves the calls</li><li><strong>Latency:</strong> event sends are asynchronous and Amperity publishes no figure for event-to-segment latency. Test it end to end and agree an acceptable exit time with the business</li><li><strong>Client-side purchase gaps:</strong> ad blockers, tracking prevention, consent opt-outs or a closed tab can stop the purchase event. In-store first shops aren't captured client-side at all. These customers exit after the next database run. Single use at redemption (WS4) is the real guard against a second acceptance</li><li><strong>New registrants:</strong> customers who registered today aren't in the customer 360 until the next run, so the registration event is required. Without it, the newest (most valuable) RNS customers are missing</li><li><strong>Identity:</strong> Coles ID must be configured as a linking key, in the same format in EDP, the Coles ID system, the website and the events. A mismatch fails silently (no profile found)</li><li><strong>Flicker:</strong> the <code>rns-offer</code> location needs a placeholder or hidden state until Target responds, with a timeout that shows the default</li><li><strong>Privacy:</strong> the purchase event sends the Coles ID from the browser. Confirm consent rules and whether the ID should be hashed. The data layer only holds audience codes</li><li><strong>Reuse:</strong> the allowlist in the Audience API controls which real-time segments reach the website. New real-time use cases add a segment and a code, with no Launch changes</li><li><strong>Mobile apps:</strong> if the RNS offer also appears in the apps, they need a server-side purchase event and an app-side read through the same Audience API</li></ul>
+<h2 id="cutover-criteria">Cutover Criteria</h2>
+<p>Before the RTCDP RNS audience is switched off:</p>
+<ul><li>Amperity RNS membership matches the RTCDP audience within an agreed tolerance for logged-in customers</li><li>Exit latency is measured with test purchases (P50 and P95) and is within the agreed time</li><li>New registrants appear in the RNS audience within the agreed time of registering</li><li>The Audience API meets its latency and error budget at peak traffic, with no Amperity 429 responses</li><li>Fail-closed behaviour is tested (API down, timeout, anonymous visitor)</li><li>The Target activity is re-pointed and tested, and offer conversion doesn't drop after the switch</li></ul>
+<h2 id="dependencies">Dependencies</h2>
+<ul><li>Amperity: real-time features enabled, profile collection, event streams and RNS segment set up</li><li>Task 2: EDP share providing profiles and transactions (database attributes)</li><li>Coles ID team: server-side registration event</li><li>AEM / Integrations: Audience API build and hosting</li><li>WS3: supermarket data layer documented, and the order confirmation page data available</li><li>Adobe Launch access to deploy the Event Streams SDK, loader and bridge</li><li>Target admin access for the audience, mbox and activity</li><li>WS4: single-use enforcement at redemption</li><li>Privacy sign-off on sending the Coles ID from the browser</li></ul>
+<h2 id="open-questions">Open Questions</h2>
+<ul><li>Where is the RNS offer shown today (which pages and locations, app as well as web)? Is it a Target activity, and which at.js version is deployed?</li><li>What are the exact rules (registration window, which channels count as shopped, does viewing the offer count)?</li><li>How does RTCDP get the first purchase signal today, and how fast?</li><li>Is single use enforced at redemption today, or only by the audience?</li><li>What exit latency is acceptable?</li><li>How many registrations per day, and what is the peak rate of logged-in session starts per second?</li><li>Does the Coles Amperity contract include Real-time Profiles? What is the Amps cost, and how long does enablement take?</li><li>What does the keychain lookup endpoint accept (Coles ID as a linking key), and does a single call return segment membership or a computed attribute?</li><li>Can the Coles ID system send events to an external API, or must it go through APIM / Kafka?</li><li>Is the Coles ID available client-side on the order confirmation page, and in what format?</li><li>Which platform holds the authenticated session that the Audience API can use (AEM, Coles ID, APIM)?</li></ul>
+<h2 id="references">References</h2>
+<ul><li><a href="https://docs.amperity.com/reference/api.html" target="_blank" rel="noopener">Amperity APIs</a>: Real-time API vs Profile API, authentication, rate limits</li><li><a href="https://docs.amperity.com/reference/real_time_profiles.html" target="_blank" rel="noopener">Real-time Profiles</a></li><li><a href="https://docs.amperity.com/reference/real_time_identity.html" target="_blank" rel="noopener">Real-time identity</a>: keychain and just-in-time profiles</li><li><a href="https://docs.amperity.com/reference/real_time_segments.html" target="_blank" rel="noopener">Real-time segments</a> and <a href="https://docs.amperity.com/user/segments_real_time.html" target="_blank" rel="noopener">building real-time segments</a></li><li><a href="https://docs.amperity.com/reference/event_streams_sdk.html" target="_blank" rel="noopener">Event Streams SDK</a> and <a href="https://docs.amperity.com/reference/event_streams_sdk_write_keys.html" target="_blank" rel="noopener">write keys</a></li></ul></div><nav class="toc"><a class="l2" href="#purpose">Purpose</a><a class="l2" href="#architecture">Architecture</a><a class="l3" href="#current-architecture">Current Architecture</a><a class="l3" href="#target-architecture">Target Architecture</a><a class="l3" href="#interim-architecture">Interim Architecture</a><a class="l2" href="#integration-design">Integration Design</a><a class="l3" href="#amperity-real-time-setup">Amperity real-time setup</a><a class="l3" href="#rns-segment-logic-draft">RNS segment logic (draft)</a><a class="l3" href="#audience-api-server-side-proxy">Audience API (server-side proxy)</a><a class="l3" href="#data-layer">Data layer</a><a class="l3" href="#launch-scripts-loader-and-target-bridge">Launch scripts: loader and Target bridge</a><a class="l3" href="#target-setup">Target setup</a><a class="l3" href="#event-capture">Event capture</a><a class="l2" href="#key-decisions">Key Decisions</a><a class="l2" href="#key-considerations">Key Considerations</a><a class="l2" href="#cutover-criteria">Cutover Criteria</a><a class="l2" href="#dependencies">Dependencies</a><a class="l2" href="#open-questions">Open Questions</a><a class="l2" href="#references">References</a></nav></div>
+<footer class="foot">Built 26 Nov 2026 from the project markdown files and <code>_build/data/*.json</code>. This site is static: edit the source files and re-run <code>_build/build.py</code> to refresh it.</footer></div><div id="tip"></div><script>window.SITE_ROOT="../";</script><script src="../assets/search-index.js"></script><script src="../assets/app.js"></script></body></html>

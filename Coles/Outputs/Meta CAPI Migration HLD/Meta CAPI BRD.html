@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta CAPI Business Requirements</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #d9e2ec; --bg: #f7f9fb; --card: #ffffff;
+    --accent: #1f5fa8; --accent-soft: #e6eef8;
+    --good: #1e7b4f; --good-soft: #e3f4ea;
+    --warn: #a35a00; --warn-soft: #fdf1df;
+    --bad: #a82a2a; --bad-soft: #fbe7e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e6ebf0; --muted: #a3b0bd; --line: #33414f; --bg: #12181f; --card: #1a232c;
+      --accent: #6aa8ee; --accent-soft: #1b2b3e;
+      --good: #5cc592; --good-soft: #14291f;
+      --warn: #e8a24a; --warn-soft: #33260f;
+      --bad: #ee8585; --bad-soft: #351919;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--bg); line-height: 1.55; font-size: 15px; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 40px 24px 64px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 24px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--accent); font-weight: 600; }
+  h1 { font-size: 28px; margin: 6px 0 8px; line-height: 1.25; }
+  .meta { color: var(--muted); font-size: 13px; }
+  h2 { font-size: 20px; margin: 44px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+  h3 { font-size: 16px; margin: 24px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  a { color: var(--accent); }
+
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 20px; margin-bottom: 8px; }
+  nav.toc strong { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  nav.toc ol { columns: 2; margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+
+  .callout { border-left: 5px solid var(--accent); background: var(--accent-soft); padding: 16px 20px; border-radius: 6px; margin: 14px 0; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .callout strong.lbl { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; color: var(--accent); }
+  .callout.warn strong.lbl { color: var(--warn); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 14px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; }
+  .card h4 { margin: 0 0 6px; font-size: 14px; }
+  .card p, .card li { font-size: 14px; color: var(--muted); }
+  .card.good { border-top: 4px solid var(--good); }
+  .card.bad { border-top: 4px solid var(--bad); }
+  .card.accent { border-top: 4px solid var(--accent); }
+
+  .tablewrap { overflow-x: auto; margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td.id { font-weight: 600; white-space: nowrap; color: var(--accent); }
+  td.tbc { color: var(--warn); font-weight: 600; }
+
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .must { background: var(--bad-soft); color: var(--bad); }
+  .should { background: var(--warn-soft); color: var(--warn); }
+  .could { background: var(--good-soft); color: var(--good); }
+
+  .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0; font-size: 13px; }
+  .chain span.n { border: 1.5px solid var(--ink); border-radius: 6px; padding: 5px 10px; background: var(--card); }
+  .chain span.n.m { border-color: var(--accent); background: var(--accent-soft); }
+  .chain span.a { color: var(--muted); }
+
+  .uc { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin: 12px 0; }
+  .uc h3 { margin-top: 0; }
+  .uc dl { display: grid; grid-template-columns: 130px 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+  .uc dt { color: var(--muted); font-weight: 600; }
+  .uc dd { margin: 0; }
+
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+
+  @media (max-width: 720px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    nav.toc ol { columns: 1; }
+    .uc dl { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+  }
+  @media print { body { background: #fff; } .page { padding: 0; } h2 { break-after: avoid; } .tablewrap, .uc, .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div class="eyebrow">WS1 · Task 8 · Business Requirements Document</div>
+  <h1>Meta Conversions API (CAPI): Replacing the Adobe Web SDK Feed</h1>
+  <div class="meta">Status: <strong>Draft for stakeholder validation</strong> · Version 0.1 · 20 November 2026 · Scope: supermarket website (AEM), iOS and Android apps · Hard deadline: <strong>17 March 2027</strong></div>
+</header>
+
+<nav class="toc">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#summary">Executive summary</a></li>
+    <li><a href="#objectives">Business objectives</a></li>
+    <li><a href="#scope">Scope</a></li>
+    <li><a href="#current">Current state</a></li>
+    <li><a href="#requirements">Business requirements</a></li>
+    <li><a href="#usecases">Use cases</a></li>
+    <li><a href="#metrics">Success metrics and baseline</a></li>
+    <li><a href="#options">Solution options (for context)</a></li>
+    <li><a href="#constraints">Constraints, assumptions, dependencies</a></li>
+    <li><a href="#risks">Risks</a></li>
+    <li><a href="#questions">Open questions</a></li>
+    <li><a href="#next">Next steps and sign-off</a></li>
+  </ol>
+</nav>
+
+<!-- 1 -->
+<h2 id="summary">1. Executive summary</h2>
+<p>Coles sends online conversion events to Meta today through event forwarding in the <strong>Adobe Web SDK</strong>, which runs alongside the Meta pixel. The Web SDK is part of the Adobe RT-CDP licence and must be decommissioned by <strong>17 March 2027</strong>. When it is removed, the server-side feed to Meta CAPI stops.</p>
+<p>Without a replacement, Coles falls back to the browser pixel alone. The pixel is more exposed to ad blockers, browser tracking prevention and consent loss, so Meta would receive fewer conversions with weaker match quality. That would reduce the accuracy of campaign measurement and the quality of Meta's optimisation.</p>
+
+<div class="callout warn">
+  <strong class="lbl">Primary business requirement: non-degradation</strong>
+  This is a like-for-like replacement. Meta ad measurement, optimisation and audience performance must be maintained or improved. Any drop in event completeness, match quality, latency, attribution accuracy or campaign performance is a failure. Cutover is only allowed once parity is proven in a parallel run.
+</div>
+
+<p>This document defines <em>what the business needs</em>. The choice of tool and route is a separate architecture decision (summarised in <a href="#options">section 8</a>) and is tracked in the Task 8 design.</p>
+
+<!-- 2 -->
+<h2 id="objectives">2. Business objectives</h2>
+<div class="grid-2">
+  <div class="card accent"><h4>O1. Protect Meta ad performance (primary)</h4>
+    <p>Replace the Web SDK to Meta CAPI feed before 17 March 2027 with no degradation in coverage, match quality, attribution or campaign results. Prove parity with a parallel run.</p></div>
+  <div class="card accent"><h4>O2. Improve campaign ROI</h4>
+    <p>Give Meta first-party conversion data from Coles-owned channels to improve attribution, bidding and optimisation.</p></div>
+  <div class="card accent"><h4>O3. Enable audience building</h4>
+    <p>Support retargeting, lookalike and dynamic product audiences seeded from real conversion events.</p></div>
+  <div class="card accent"><h4>O4. Reduce reliance on browser cookies</h4>
+    <p>Maintain measurement continuity as browser restrictions increase, including Safari and other privacy-focused browsers.</p></div>
+</div>
+<p><strong>Secondary objectives:</strong> prove the standard event schema and routing pattern from the event collection workstream (WS3) so the same events can feed other destinations later, and build internal capability and a delivery model across the AEM, iOS and Android teams.</p>
+
+<!-- 3 -->
+<h2 id="scope">3. Scope</h2>
+<div class="grid-2">
+  <div class="card good"><h4>In scope (Phase 1)</h4>
+    <ul>
+      <li>Supermarket website (AEM)</li>
+      <li>iOS and Android apps</li>
+      <li>Online conversion events: purchase, plus funnel events that are sent today (view content, add to cart, initiate checkout; to be confirmed against baseline)</li>
+      <li>Deduplication with the Meta pixel</li>
+      <li>Consent enforcement and product exclusions on the new feed</li>
+      <li>Baseline capture, parallel run, parity validation and cutover</li>
+      <li>Monitoring after cutover</li>
+    </ul></div>
+  <div class="card bad"><h4>Out of scope</h4>
+    <ul>
+      <li>Liquorland website (Phase 2)</li>
+      <li>Other ad platforms (Google, TikTok and others)</li>
+      <li>Conversion lift testing and attribution modelling</li>
+      <li>Historical backfill into Meta (forward-looking only)</li>
+      <li>Meta Catalog and Collection Ads</li>
+      <li>Amperity to Meta audience destination (unchanged)</li>
+      <li>Amperity in-store purchase feed to Meta CAPI (unchanged, already live)</li>
+    </ul></div>
+</div>
+
+<!-- 4 -->
+<h2 id="current">4. Current state</h2>
+<div class="chain">
+  <span class="n">Customer on web / app</span><span class="a">→</span>
+  <span class="n">Adobe Launch + Web SDK</span><span class="a">→</span>
+  <span class="n">Adobe Edge Network (event forwarding)</span><span class="a">→</span>
+  <span class="n m">Meta CAPI</span>
+</div>
+<div class="chain">
+  <span class="n">Customer on website</span><span class="a">→</span>
+  <span class="n">Meta pixel (browser)</span><span class="a">→</span>
+  <span class="n m">Meta</span>
+  <span class="a">· Meta deduplicates the two when event_name and event_id match (not yet confirmed to be working)</span>
+</div>
+<ul>
+  <li><strong>Web:</strong> pixel and Web SDK forwarding both fire. Product exclusions are applied in custom code in Adobe Launch before the forwarded event is sent.</li>
+  <li><strong>Apps:</strong> method of sending events to Meta is not confirmed (Meta SDK, Adobe Mobile SDK forwarding, or none).</li>
+  <li><strong>In-store purchases:</strong> Amperity already sends these daily to Meta CAPI (3-day lookback, consented customers only, hashed email, transaction level, no product data). This feed excludes online purchases, so it does <em>not</em> replace the Web SDK feed. It is unchanged by this work.</li>
+  <li><strong>Baseline:</strong> the exact events, parameters, identifiers, match quality and latency of today's feed are <strong>not yet documented</strong>. Capturing them is the first requirement (BR-01).</li>
+</ul>
+
+<!-- 5 -->
+<h2 id="requirements">5. Business requirements</h2>
+<p>Priority uses MoSCoW: <span class="pill must">Must</span> required for go-live, <span class="pill should">Should</span> important, <span class="pill could">Could</span> desirable. Targets marked <span style="color:var(--warn);font-weight:600">TBC</span> are set against the captured baseline.</p>
+
+<h3>5.1 Continuity and non-degradation</h3>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Acceptance criteria</th></tr>
+<tr><td class="id">BR-01</td><td>The current Web SDK to Meta feed is fully documented and baselined before design is finalised and before the parallel run starts.</td><td><span class="pill must">Must</span></td><td>Payloads, events, identifiers and Events Manager / Ads Manager metrics captured and signed off by Paid Social and Analytics.</td></tr>
+<tr><td class="id">BR-02</td><td>A replacement server-side feed to Meta CAPI is live for every in-scope event and channel before 17 March 2027.</td><td><span class="pill must">Must</span></td><td>Feed in production, with sufficient time for a parallel run before the Web SDK is switched off.</td></tr>
+<tr><td class="id">BR-03</td><td>The replacement matches or beats the baseline on every cutover metric (section 7).</td><td><span class="pill must">Must</span></td><td>Parity report approved before Web SDK forwarding is disabled.</td></tr>
+<tr><td class="id">BR-04</td><td>The old and new feeds run in parallel before cutover without double counting.</td><td><span class="pill must">Must</span></td><td>Meta reports no inflation in conversions during the parallel run.</td></tr>
+<tr><td class="id">BR-05</td><td>Any event the current feed sends that the replacement cannot is identified and either accepted by Paid Social in writing or resolved.</td><td><span class="pill must">Must</span></td><td>Gap list signed off.</td></tr>
+</table></div>
+
+<h3>5.2 Events and data</h3>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Acceptance criteria</th></tr>
+<tr><td class="id">BR-06</td><td>Purchase events are sent for website and app orders with product-level detail (SKU, category, value, quantity).</td><td><span class="pill must">Must</span></td><td>Field-level match to baseline payload. Completeness at or above baseline.</td></tr>
+<tr><td class="id">BR-07</td><td>Funnel events (view content, add to cart, initiate checkout) are sent wherever they are sent today.</td><td><span class="pill must">Must</span></td><td>Event list matches baseline, or gaps accepted under BR-05.</td></tr>
+<tr><td class="id">BR-08</td><td>Event delivery latency is no worse than today's feed.</td><td><span class="pill must">Must</span></td><td>P50 and P95 at or below baseline (<span class="tbc">TBC</span>).</td></tr>
+<tr><td class="id">BR-09</td><td>A server-side record of every order is available as a backstop for purchases the client-side route misses.</td><td><span class="pill could">Could</span></td><td>Backstop events deduplicate against client-side events. Not required for parity.</td></tr>
+</table></div>
+
+<h3>5.3 Identity, matching and deduplication</h3>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Acceptance criteria</th></tr>
+<tr><td class="id">BR-10</td><td>Events carry the identifiers Coles is permitted to send, to maximise match quality: hashed email, hashed phone, external_id (hashed Coles ID), Meta browser identifiers (fbp, fbc), client IP and user agent.</td><td><span class="pill must">Must</span></td><td>Event Match Quality at or above baseline for each key event.</td></tr>
+<tr><td class="id">BR-11</td><td>Pixel and server events share the same event_name and event_id (order number for purchases) so Meta deduplicates them.</td><td><span class="pill must">Must</span></td><td>Meta Events Manager shows deduplication working. No double counting of purchases.</td></tr>
+<tr><td class="id">BR-12</td><td>The order number is available to both the pixel (order confirmation page) and the server-side source, in the same format.</td><td><span class="pill must">Must</span></td><td>Sample order shows identical event_id on both paths.</td></tr>
+<tr><td class="id">BR-13</td><td>For app events, any app-specific parameters Meta requires (for example iOS App Tracking Transparency status) are supplied.</td><td><span class="pill should">Should</span></td><td>App events accepted by Meta without parameter warnings.</td></tr>
+</table></div>
+
+<h3>5.4 Consent and privacy</h3>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Acceptance criteria</th></tr>
+<tr><td class="id">BR-14</td><td>Customer data is sent to Meta only where the customer has consented. Consent is enforced at a defined point in the route.</td><td><span class="pill must">Must</span></td><td>Privacy approves the enforcement point. Test events from non-consented users do not reach Meta.</td></tr>
+<tr><td class="id">BR-15</td><td>Privacy approves every identifier sent to Meta (hashed email, phone, Coles ID) before go-live.</td><td><span class="pill must">Must</span></td><td>Written Privacy sign-off.</td></tr>
+<tr><td class="id">BR-16</td><td>Processing complies with the Privacy Act 1988 and Meta's data processing terms.</td><td><span class="pill must">Must</span></td><td>Privacy review completed.</td></tr>
+</table></div>
+
+<h3>5.5 Product exclusions</h3>
+<p>The current feed removes restricted products (alcohol and tobacco, medicines and health items, non-merchandise lines such as gift cards, store operating expense lines, and some general merchandise) using a list hard-coded in Adobe Launch. The replacement must reproduce this, or Meta will receive products it does not receive today.</p>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Acceptance criteria</th></tr>
+<tr><td class="id">BR-17</td><td>The new feed excludes exactly the same products as today for every event and channel in scope. Exclusion is at line-item level, and the order is still sent with the remaining products.</td><td><span class="pill must">Must</span></td><td>Sample order test (BR-22) gives identical results on current and new feed. No excluded product reaches Meta.</td></tr>
+<tr><td class="id">BR-18</td><td>Exclusions are applied before any product data leaves Coles, and fields derived from products (contents, content_ids, num_items, value) reflect only the retained products, or match today's behaviour if agreed with Paid Social.</td><td><span class="pill must">Must</span></td><td>Derived fields verified on mixed-basket samples.</td></tr>
+<tr><td class="id">BR-19</td><td>The exclusion list has a single owner, a single version-controlled source, and a defined change and review process.</td><td><span class="pill should">Should</span></td><td>Owner named. List is not duplicated across tools.</td></tr>
+<tr><td class="id">BR-20</td><td>Behaviour for an order where every product is excluded, and for a product with a missing hierarchy, is defined and agreed with Privacy. Today a missing hierarchy fails open (product is sent). Fail-closed is safer for health and alcohol.</td><td><span class="pill must">Must</span></td><td>Decision recorded. Any deliberate difference from today is approved by Privacy and Paid Social.</td></tr>
+<tr><td class="id">BR-21</td><td>Confirm whether the Meta pixel and the app path are also filtered today, and apply the same exclusions to any path that sends product data to Meta.</td><td><span class="pill must">Must</span></td><td>Every path that sends product data to Meta is filtered, or its exemption is approved by Privacy.</td></tr>
+</table></div>
+
+<h3>5.6 Validation, cutover and operations</h3>
+<div class="tablewrap"><table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Acceptance criteria</th></tr>
+<tr><td class="id">BR-22</td><td>A parity test runs the same sample orders through the current and new feed: one case per exclusion rule level, a mixed basket, an all-excluded basket, a missing hierarchy and a near-match (case or spacing difference).</td><td><span class="pill must">Must</span></td><td>Results included in cutover evidence.</td></tr>
+<tr><td class="id">BR-23</td><td>Cutover happens only after a go/no-go review against the criteria in section 7.</td><td><span class="pill must">Must</span></td><td>Documented approval from Paid Social, Analytics and Privacy.</td></tr>
+<tr><td class="id">BR-24</td><td>After cutover, monitoring reports event volumes, error rate and delivery success, plus the daily count of excluded line items and orders. A sudden drop to zero exclusions raises an alert.</td><td><span class="pill must">Must</span></td><td>Dashboard and alert live at cutover.</td></tr>
+<tr><td class="id">BR-25</td><td>A rollback or fallback path exists if the new feed underperforms before the Web SDK deadline.</td><td><span class="pill should">Should</span></td><td>Documented rollback steps and decision owner.</td></tr>
+<tr><td class="id">BR-26</td><td>The same canonical events can be reused by other destinations (for example the data warehouse) without re-instrumenting the channels.</td><td><span class="pill should">Should</span></td><td>Event schema aligned to the WS3 canonical schema.</td></tr>
+</table></div>
+
+<!-- 6 -->
+<h2 id="usecases">6. Use cases</h2>
+<div class="uc"><h3>UC1. Purchase event tracking</h3>
+<dl>
+<dt>User</dt><dd>Digital marketing and paid social teams</dd>
+<dt>Goal</dt><dd>Measure conversion return accurately at campaign, ad set and ad level.</dd>
+<dt>Outcome</dt><dd>Spend is allocated on accurate conversion data and bid strategies use reliable server-side signals.</dd>
+<dt>Success</dt><dd>Purchase coverage, latency and match quality at or above baseline. Product SKU, category, value and quantity present. Correct campaign attribution. (BR-03, 06, 08, 10, 11)</dd>
+</dl></div>
+<div class="uc"><h3>UC2. Funnel events and retargeting</h3>
+<dl>
+<dt>User</dt><dd>Paid social and e-commerce analytics teams</dd>
+<dt>Goal</dt><dd>Re-engage customers who browsed or abandoned a cart.</dd>
+<dt>Outcome</dt><dd>Recovered carts and higher conversion from engaged non-purchasers.</dd>
+<dt>Success</dt><dd>Add-to-cart and checkout events accurate. Retargeting audiences buildable in Meta within 24 hours. Performance at or above baseline. (BR-07, 10)</dd>
+</dl></div>
+<div class="uc"><h3>UC3. Custom and lookalike audiences</h3>
+<dl>
+<dt>User</dt><dd>Paid social manager</dd>
+<dt>Goal</dt><dd>Seed high-quality lookalike audiences from real conversions.</dd>
+<dt>Outcome</dt><dd>New customers reached at lower acquisition cost.</dd>
+<dt>Success</dt><dd>Lookalikes buildable from conversion data. Size and performance at or above baseline. (BR-03, 06)</dd>
+</dl></div>
+
+<!-- 7 -->
+<h2 id="metrics">7. Success metrics and baseline</h2>
+<p>Baselines must be captured from Meta Events Manager and Ads Manager <strong>before the parallel run starts</strong>. Every metric must be at or better than baseline at cutover.</p>
+<div class="tablewrap"><table>
+<tr><th>Metric</th><th>Baseline</th><th>Target</th><th>Source</th></tr>
+<tr><td>Event completeness (% of transactions where Meta receives the purchase)</td><td class="tbc">TBC</td><td>≥ baseline</td><td>Events Manager vs order data</td></tr>
+<tr><td>Event Match Quality (EMQ) per key event</td><td class="tbc">TBC</td><td>≥ baseline</td><td>Events Manager</td></tr>
+<tr><td>Server-side events received by Meta</td><td class="tbc">TBC</td><td>No loss of coverage after Web SDK off</td><td>Events Manager</td></tr>
+<tr><td>Event latency P50 / P95</td><td class="tbc">TBC</td><td>≤ baseline</td><td>Event timestamps vs Meta receipt</td></tr>
+<tr><td>Campaign CPA</td><td class="tbc">TBC</td><td>No increase</td><td>Ads Manager</td></tr>
+<tr><td>Campaign ROAS</td><td class="tbc">TBC</td><td>≥ baseline</td><td>Ads Manager</td></tr>
+<tr><td>Attribution accuracy (incl. cross-device)</td><td class="tbc">TBC</td><td>≥ baseline</td><td>Ads Manager vs internal analytics</td></tr>
+<tr><td>Product exclusion parity</td><td>n/a</td><td>No excluded product reaches Meta. Retained products match current feed.</td><td>Sample order test (BR-22)</td></tr>
+<tr><td>Pipeline error rate and uptime</td><td class="tbc">TBC</td><td class="tbc">TBC with Integrations</td><td>Pipeline monitoring</td></tr>
+</table></div>
+
+<!-- 8 -->
+<h2 id="options">8. Solution options (for context)</h2>
+<p>The requirements above are independent of the route chosen. The options under consideration, and the current preference, are:</p>
+<div class="tablewrap"><table>
+<tr><th>Option</th><th>Route</th><th>Role</th></tr>
+<tr><td class="id">1</td><td>Client side → event collection tool → Kafka → Meta CAPI</td><td><strong>Preferred.</strong> Target architecture. Closest like-for-like and reusable across destinations. Depends on APIM and Kafka being provisioned.</td></tr>
+<tr><td class="id">2</td><td>Client side → event collection tool → Meta CAPI (native destination)</td><td><strong>Interim and contingency</strong> if APIM and Kafka are not ready for a parallel run. Same events and schema, so moving to option 1 later needs no schema change.</td></tr>
+<tr><td class="id">3, 6</td><td>Via Amperity Real Time Profile</td><td>Not preferred. Adds a hop and an unconfirmed Amperity real-time dependency. Worth it only if Amperity adds consent, identity or exclusion value.</td></tr>
+<tr><td class="id">4, 5</td><td>Server-side (digital receipts, or backend) → Kafka</td><td>Guaranteed record of every order but purchase-only. Receipts may take up to 24 hours. Candidate for BR-09.</td></tr>
+<tr><td class="id">7</td><td>Amperity batch → scheduled CAPI</td><td>Optional backstop. Lowest deadline risk but sends less than today (transaction level, hashed email, no product data, daily). Cannot show non-degradation alone.</td></tr>
+</table></div>
+<p>Combining a client-side option (1 or 2) with a server-side backstop (4, 5 or 7) is likely a stronger answer than any single option, because Meta deduplicates on event_id. The full comparison is in the Task 8 design and the <a href="08 Meta CAPI Purchase Event Decision.html">source and route decision page</a>.</p>
+
+<!-- 9 -->
+<h2 id="constraints">9. Constraints, assumptions and dependencies</h2>
+<div class="grid-3">
+  <div class="card warn" style="border-top:4px solid var(--warn)"><h4>Constraints</h4>
+    <ul>
+      <li>Live, deduplicated and validated before <strong>17 March 2027</strong></li>
+      <li>Holiday code freeze dates may shorten the build window (TBC)</li>
+      <li>Phase 1 excludes Liquorland</li>
+      <li>Privacy Act 1988 and Meta data terms apply. Consent is required.</li>
+      <li>Meta matching quality depends on which identifiers Coles may send</li>
+    </ul></div>
+  <div class="card accent"><h4>Assumptions</h4>
+    <ul>
+      <li>Website data layer is complete by the end of design</li>
+      <li>Coles has a Meta Business Account with the permissions needed to configure CAPI</li>
+      <li>Development teams (AEM, iOS, Android) have capacity</li>
+      <li>No major website or app architecture change during delivery</li>
+      <li>Meta deduplication window is 48 hours (confirm with Meta)</li>
+    </ul></div>
+  <div class="card accent"><h4>Dependencies</h4>
+    <ul>
+      <li>Event collection tool selected (WS3)</li>
+      <li>Data layer documented and confirmed with Adobe Launch (WS3)</li>
+      <li>APIM endpoint and Kafka topics (Integrations team)</li>
+      <li>Baseline metrics captured (Paid Social, Data team)</li>
+      <li>Privacy and consent sign-off on identifiers</li>
+    </ul></div>
+</div>
+
+<!-- 10 -->
+<h2 id="risks">10. Risks</h2>
+<div class="tablewrap"><table>
+<tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr>
+<tr><td>APIM and Kafka are not ready in time for a parallel run</td><td>Misses the 17 March 2027 deadline</td><td>Use the native destination route (option 2) as interim. Same schema, swap later.</td></tr>
+<tr><td>Current feed not baselined in time</td><td>Parity cannot be proven, cutover is blocked</td><td>Capture baseline first (BR-01). Make it the first dependency.</td></tr>
+<tr><td>Pixel and server events not deduplicated</td><td>Conversions double counted, campaign metrics distorted</td><td>Shared event_id from the order number (BR-11, 12). Verify in the parallel run.</td></tr>
+<tr><td>Event collection tool does not pass fbp, fbc, IP and user agent</td><td>Lower Event Match Quality, degradation</td><td>Confirm during tool selection. Make it a selection criterion.</td></tr>
+<tr><td>Exclusion list not reproduced exactly</td><td>Restricted products (health, alcohol) reach Meta</td><td>Parity test and daily excluded-count monitoring (BR-22, 24).</td></tr>
+<tr><td>App events path unknown</td><td>Apps lose Meta signal, or send unfiltered product data</td><td>Complete mobile discovery early. Apply exclusions to any app path.</td></tr>
+<tr><td>Code freeze compresses delivery</td><td>Less parallel-run time</td><td>Confirm freeze dates now. Plan the parallel run around them.</td></tr>
+</table></div>
+
+<!-- 11 -->
+<h2 id="questions">11. Open questions</h2>
+<div class="tablewrap"><table>
+<tr><th>#</th><th>Question</th><th>Owner</th></tr>
+<tr><td class="id">Q1</td><td>Which events, parameters and identifiers does the Web SDK forward to Meta today, and does it send an event_id?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q2</td><td>Is pixel and CAPI deduplication working today? What are the current EMQ scores per key event?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q3</td><td>Do the apps send events to Meta today, and how (Meta SDK or Adobe Mobile SDK)?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q4</td><td>Is the order number available on the order confirmation page and the digital receipt, in the same format?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q5</td><td>Who owns the exclusion list, and is the pixel filtered for these products today?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q6</td><td>Is <code>value</code> calculated before or after the exclusion filter? What happens today when all products are excluded?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q7</td><td>Can the chosen event collection tool capture and forward fbp, fbc, client IP and user agent?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q8</td><td>What is the real latency of digital receipt generation (real time, batch, 24 hours)?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q9</td><td>Does the in-store Amperity feed send an event_id, and are in-store purchases in the same Meta dataset as online events?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q10</td><td>What is Meta's current deduplication window and recommended send timeframe?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q11</td><td>When are the holiday code freeze dates?</td><td class="tbc">TBC</td></tr>
+<tr><td class="id">Q12</td><td>Should Liquorland be covered by the same exclusion list when it moves into scope?</td><td class="tbc">TBC</td></tr>
+</table></div>
+
+<!-- 12 -->
+<h2 id="next">12. Next steps and sign-off</h2>
+<ol>
+  <li>Capture the baseline from Events Manager and Ads Manager (BR-01).</li>
+  <li>Validate these requirements with Paid Social, Analytics, E-commerce and Privacy.</li>
+  <li>Confirm technical constraints: data layer readiness, APIM and Kafka timeline, code freeze dates.</li>
+  <li>Close the open questions and finalise the route decision.</li>
+  <li>Move to detailed technical requirements and design.</li>
+</ol>
+<div class="tablewrap"><table>
+<tr><th>Role</th><th>Name</th><th>Decision</th><th>Date</th></tr>
+<tr><td>Paid Social lead</td><td class="tbc">TBC</td><td></td><td></td></tr>
+<tr><td>Analytics / Measurement lead</td><td class="tbc">TBC</td><td></td><td></td></tr>
+<tr><td>E-commerce / Product owner</td><td class="tbc">TBC</td><td></td><td></td></tr>
+<tr><td>Privacy</td><td class="tbc">TBC</td><td></td><td></td></tr>
+<tr><td>Event Collection lead (WS3)</td><td class="tbc">TBC</td><td></td><td></td></tr>
+<tr><td>Integrations / Architecture</td><td class="tbc">TBC</td><td></td><td></td></tr>
+</table></div>
+
+<footer>Sources: Meta CAPI BRD.md and 01_WS1_CDP_Consolidation/08 Meta CAPI Migration.md. Product exclusion rationale is inferred from the Adobe Launch script and must be confirmed with Privacy and Paid Social.</footer>
+
+</div>
+</body>
+</html>

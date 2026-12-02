@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Collection Mitigation Strategies</title><style>
+:root{--ink:#1f2933;--muted:#52606d;--line:#d9e2ec;--bg:#f7f9fb;--card:#fff;--accent:#1f5fa8;--accent-soft:#e6eef8}
+@media (prefers-color-scheme:dark){:root{--ink:#e4e7eb;--muted:#9aa5b1;--line:#3e4c59;--bg:#14181d;--card:#1c222a;--accent:#6aa9ee;--accent-soft:#1e2d42}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:15px}
+.page{max-width:1000px;margin:0 auto;padding:40px 32px 64px}
+header{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:24px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--accent);font-weight:600}
+.content{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 32px 24px}
+h1{font-size:28px;margin:6px 0 0;line-height:1.25}
+.content h1{display:none}
+h2{font-size:21px;margin:36px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 8px}
+h4{font-size:13px;margin:18px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+p{margin:0 0 12px}ul,ol{margin:0 0 12px;padding-left:24px}li{margin-bottom:4px}
+a{color:var(--accent)}
+code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--accent-soft);padding:14px;border-radius:8px;overflow:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+blockquote{margin:0 0 12px;padding:4px 16px;border-left:4px solid var(--accent);color:var(--muted)}
+img{max-width:100%}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.mermaid{background:var(--card);text-align:center}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px;background:var(--card)}details>summary{cursor:pointer;font-weight:600;padding:8px 12px;background:var(--accent-soft);border-radius:8px}details[open]>summary{border-radius:8px 8px 0 0}details>*:not(summary){margin-left:12px;margin-right:12px}details>summary+*{margin-top:10px}
+span[data-status]{display:inline-block;font:700 11px/1.6 inherit;text-transform:uppercase;letter-spacing:.02em;padding:0 5px;border-radius:3px;background:#dfe1e6;color:#42526e;white-space:nowrap}
+span[data-status=purple]{background:#eae6ff;color:#403294}span[data-status=blue]{background:#deebff;color:#0747a6}span[data-status=red]{background:#ffebe6;color:#bf2600}span[data-status=yellow]{background:#fff0b3;color:#172b4d}span[data-status=green]{background:#e3fcef;color:#006644}
+span[data-status][data-subtle]{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+.ref{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--accent-soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.ref.broken{border-style:dashed;color:#b42318}.ref.deleted{text-decoration:line-through;opacity:.7}
+@media print{body{background:#fff}.content{border:0;padding:0}}
+</style></head>
+<body><div class="page"><header><div class="eyebrow">Second Brain</div><h1>Event Collection Mitigation Strategies</h1></header>
+<div class="content"><h1>Event Collection Mitigation Strategies</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Purpose</strong></td>
+<td>Jira comment: all mitigation strategies (Plan B, Plan C and so on) for the Event Collection MVP release</td>
+</tr>
+<tr>
+<td><strong>Workstream</strong></td>
+<td>WS3 Event Collection</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Draft</td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>2026-11-26</td>
+</tr>
+<tr>
+<td><strong>Author</strong></td>
+<td>TBC</td>
+</tr>
+</tbody></table>
+<p>Dates marked <em>(proposed)</em> haven&#39;t been agreed. Owners are <strong>TBC</strong> unless a team is named, because the notes name no individuals.</p>
+<h2>1. Summary</h2>
+<p>The Event Collection MVP must reach production by <strong>Feb 10, 2027</strong>. That leaves 35 days (5 weeks) to Mar 17, 2027, when the Adobe RT CDP licence ends and the Adobe Web SDK, Mobile SDK and Meta CAPI forwarding stop. The five weeks are for CX Spine end-to-end testing and the Meta CAPI parallel run.</p>
+<p>Today to Feb 10 is 76 days (about 11 weeks), less the Christmas code and release freezes (dates <strong>TBC</strong>). The tool decision (Snowplow vs Rudderstack) is open, the APIM endpoint doesn&#39;t exist, and app releases depend on store cycles.</p>
+<p><strong>Approach:</strong> protect the critical path, decide early with a default, and cut scope before moving the date. Never cut the safeguards: schema validation, consent checks, the shared event_id, the Meta baseline and the parity test.</p>
+<p><strong>Decisions needed this week:</strong> confirm what the CX Spine needs from event collection, confirm the freeze dates, name the tool decision owner, and ask Integrations for an APIM lead time.</p>
+<h2>2. The Plans</h2>
+<p>Plan labels are a proposed shorthand for the scope levers in the notes, in order of preference. Pull each one only after the one above it.</p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>What changes</th>
+<th>Trigger <em>(proposed)</em></th>
+<th>Cost or risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Plan A (baseline)</strong></td>
+<td>Event collection tool, then APIM, then Kafka, then Meta CAPI. Web, iOS and Android all in the MVP</td>
+<td>n/a</td>
+<td>Needs the tool decision, an APIM endpoint and app release slots</td>
+</tr>
+<tr>
+<td><strong>Plan B</strong></td>
+<td>Use the tool&#39;s <strong>native Meta CAPI destination</strong> for the MVP. Move to Kafka after release</td>
+<td>Task 19 no-go in early Jan 2027, or no Integrations lead time by end of Dec 2026</td>
+<td>Two routes for a while (TD-01). Needs Event Collection lead, Integrations and Architecture sign-off. Set a date to move back</td>
+</tr>
+<tr>
+<td><strong>Plan C</strong></td>
+<td><strong>Release web first, apps later</strong></td>
+<td>App release slot missed, or store review time too long</td>
+<td>App Meta events stay on the Adobe Mobile SDK until the app release, which must land before Mar 17</td>
+</tr>
+<tr>
+<td><strong>Plan D</strong></td>
+<td><strong>Web first via the existing tag manager</strong>, using Amperity&#39;s Event Streams SDK, if the tool can&#39;t be implemented in time. Apps follow later</td>
+<td>Tool decision, contract or setup misses its gate, or supermarket web (Task 8) isn&#39;t on track for code complete by late Jan</td>
+<td>Events land in Amperity, not Kafka or EDP. Route to Meta CAPI unproven. See section 4</td>
+</tr>
+<tr>
+<td><strong>Plan E</strong></td>
+<td><strong>Use the purchase and identity data already in Snowflake.</strong> Feed the CX Spine and use cases from it until the platform is live</td>
+<td>Platform won&#39;t be live in time for CX Spine E2E, or Plans B to D can&#39;t land</td>
+<td>Data is batch updated every 24 hours, so use cases can&#39;t run in real time until the platform is implemented. See section 5</td>
+</tr>
+<tr>
+<td><strong>Plan F</strong></td>
+<td>Limit MVP events to Meta&#39;s minimum (view content, add to cart, initiate checkout, purchase) plus CX Spine needs</td>
+<td>Build still behind after Plans B to E</td>
+<td>Anything not covered must be retired or moved later. Nothing may be left unmapped on Mar 17</td>
+</tr>
+<tr>
+<td><strong>Plan G</strong></td>
+<td>Defer product exclusion improvements (fail-closed, list consolidation). Reproduce today&#39;s logic only</td>
+<td>Privacy doesn&#39;t insist on the improvements</td>
+<td>Inherited weaknesses stay (TD-04)</td>
+</tr>
+<tr>
+<td><strong>Plan H</strong></td>
+<td>Defer wrapper generation from the schema. Hand-write wrappers for the MVP events</td>
+<td>Wrapper work is late</td>
+<td>Platform drift risk. Plan the generated version after release</td>
+</tr>
+<tr>
+<td><strong>Last resort</strong></td>
+<td>Amperity daily batch for purchases only (Meta option 7)</td>
+<td>Nothing else lands</td>
+<td>No fbp/fbc. Hard to show non-degradation alone</td>
+</tr>
+</tbody></table>
+<p>Plan B is the default if Kafka-first isn&#39;t proven ready. Task 19 readiness criteria for Plan A: APIM live in production and load tested, Kafka topics and validation live, Kafka to Meta CAPI route built and tested, monitoring in place, and enough time left for the full parallel run before Mar 17.</p>
+<h2>3. Risk Mitigations</h2>
+<p><strong>Scope of these risks:</strong> the MVP only. That is <strong>Purchase and Identity event tracking</strong> on the supermarket website and the iOS and Android apps, flowing from the event collection tool, through APIM, then Kafka, and into Amperity, so Adobe RT CDP can be decommissioned on Mar 17, 2027. Meta CAPI, Braze, EDP landing, Liquorland, Phase 2 and 3 events and the internal producers (Coles ID, digital receipts) are out of scope here.</p>
+<p>Rows marked <strong>New</strong> are MVP risks added in this document and don&#39;t have a risk code yet.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Risk</th>
+<th>Mitigation</th>
+<th>Fallback</th>
+<th>Decide by <em>(proposed)</em></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R-01</td>
+<td>Tool decision late</td>
+<td>Name a decision owner and date. Weight the criteria that protect the date: delivery to APIM, web (through Adobe Launch), Swift and Kotlin SDK coverage, identity handling for anonymous and known users, schema validation, time to implement. Run procurement, security and privacy reviews in parallel with demos</td>
+<td>If scores are close, pick on time to implement. Don&#39;t extend the PoC. Plan D for web</td>
+<td>Mid Dec 2026</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td>APIM endpoint missing, lead time unknown</td>
+<td>Send requirements to Integrations this week: payload (the canonical envelope for purchase and identity events), authentication, throughput sized for peak trading, validation point. Ask for a firm lead time and named owner. Check whether the tool can write to Kafka directly</td>
+<td>Plan D for web, which skips the tool, APIM and Kafka. For apps, ask whether the tool can deliver straight to Amperity as an interim (<strong>TBC</strong>), otherwise Plan C</td>
+<td>Early Jan 2027</td>
+</tr>
+<tr>
+<td>New</td>
+<td>Kafka to Amperity route not defined</td>
+<td>The notes define Kafka to EDP, Braze and Meta, but not Kafka to Amperity. Ask Amperity and Integrations now how events get in. Amperity&#39;s documentation says servers and other tools use its Real-time API, so a Kafka consumer calling it is a likely route (<strong>to confirm</strong>). Ask Amperity to enable real-time product features, which must happen before an event stream can be created, and confirm licence, cost and lead time. Size for peak, handle 429 and 5xx retries, and keep events under 64 KiB</td>
+<td>Plan D for web: browser events go straight to an Amperity event stream</td>
+<td>Early Dec 2026</td>
+</tr>
+<tr>
+<td>New</td>
+<td>Identity events undefined or not stitched</td>
+<td>Define the identity events in the canonical schema (Task 3): user_id, user_id_type (Coles ID or Flybuys ID) and anonymous_id. Confirm with WS1 how Amperity links an anonymous ID to a Coles ID. Amperity&#39;s SDK documentation only mentions an anonymous visitor ID, so the link must be tested</td>
+<td>Ship purchase events with whatever identifier is available, prioritise signed-in customers, and add anonymous stitching once the rule is agreed</td>
+<td>Mid Dec 2026</td>
+</tr>
+<tr>
+<td>R-17</td>
+<td>Order number unavailable or inconsistent</td>
+<td>Confirm in the Task 4 audit that the order number is available on the confirmation page, so it can be the purchase event_id. Confirm the Amperity event type deduplicates on event ID, so retries and resends don&#39;t double count a purchase</td>
+<td>Add the order number to the confirmation page as a Phase 1 data layer fix</td>
+<td>Mid Dec 2026</td>
+</tr>
+<tr>
+<td>R-09</td>
+<td>Hidden consumers of Adobe SDK data in RT CDP</td>
+<td>Complete the Task 1 audit for the purchase and identity events RT CDP receives today. Check with RT CDP users what uses them. Give every other event an explicit retire or defer decision with the owner&#39;s agreement. Anything unmapped is lost on Mar 17</td>
+<td>Keep a list of unmapped events for a business decision before release</td>
+<td>Mid Dec 2026</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td>App releases and adoption</td>
+<td>Get iOS and Android release schedules now. Book a slot well before Feb 10 (store review time <strong>TBC</strong>). Ship the SDK in the earliest release with purchase and identity events only. Track adoption from day one. Amperity&#39;s SDK is browser-only, so Plan D doesn&#39;t help apps</td>
+<td>Plan C: ship web first and keep the Adobe Mobile SDK feed for apps until their release lands. The release must land before Mar 17</td>
+<td>Slot booked mid Dec 2026</td>
+</tr>
+<tr>
+<td>R-08</td>
+<td>Holiday freeze</td>
+<td>Confirm dates this week. Front-load build before the freeze. Keep the freeze for testing and approvals</td>
+<td>Reduce production changes needed in January</td>
+<td>Early Dec 2026</td>
+</tr>
+<tr>
+<td>New</td>
+<td>Consent and PII on purchase and identity events</td>
+<td>Get Privacy to approve the identifiers and fields sent through Kafka into Amperity. Apply consent in the wrappers. Mark PII fields in the schema. Restrict Kafka consumer access to what Amperity needs</td>
+<td>Send only the minimum fields needed and defer optional ones</td>
+<td>Early Dec 2026</td>
+</tr>
+<tr>
+<td>New</td>
+<td>Events lost silently</td>
+<td>Events that fail validation go to the Kafka dead letter topic and never reach Amperity. Set alerts and a replay process with a named owner. Reconcile daily purchase counts in Amperity against order counts during testing</td>
+<td>Replay from the dead letter topic before cutover</td>
+<td>Before release</td>
+</tr>
+<tr>
+<td>R-10</td>
+<td>Analytics or Target removed by mistake</td>
+<td>Don&#39;t touch Launch rules for Analytics and Target in the MVP. Test they&#39;re unaffected</td>
+<td>Roll back the Launch change</td>
+<td>Before release</td>
+</tr>
+<tr>
+<td>New</td>
+<td>Page performance with both SDKs</td>
+<td>Agree the performance limit up front. Load both SDKs in test and measure</td>
+<td>Load the new tool asynchronously or reduce events</td>
+<td>Before release</td>
+</tr>
+</tbody></table>
+<h2>4. Plan D Detail: Web First via Tag Manager (Amperity Event Streams SDK)</h2>
+<p><strong>Idea:</strong> the existing tag manager (Adobe Launch on the supermarket website) loads Amperity&#39;s Event Streams SDK and sends web events to Amperity. No AEM code release, no app store release, no dependency on the tool, wrappers, APIM or Kafka for web. Amperity already stitches Coles ID and Flybuys ID.</p>
+<p><strong>What Amperity&#39;s documentation confirms</strong></p>
+<ul>
+<li>A JavaScript library for browser events. <strong>It doesn&#39;t cover the iOS and Android apps</strong></li>
+<li>Each event goes to an Amperity collector with a write key, then to the Real-time API and a real-time event stream</li>
+<li>One request per event, no batching. The SDK retries with growing waits and resends are safe when the event type deduplicates on event ID</li>
+<li>Limits: 1 MiB per request, 64 KiB per event</li>
+<li>The collector doesn&#39;t change or enrich events, so it won&#39;t add client IP</li>
+<li>The write key is the only credential and isn&#39;t tied to a website origin. Anyone holding it can send events</li>
+</ul>
+<p><strong>What must be proven before relying on it</strong></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Status</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Is the SDK available to Coles? Needs Amperity to enable real-time product features. Licence, cost and lead time not covered</td>
+<td>Open</td>
+<td>WS1, Amperity</td>
+</tr>
+<tr>
+<td>Can it run from Adobe Launch?</td>
+<td>Open, likely</td>
+<td>Adobe Launch owner, WS1</td>
+</tr>
+<tr>
+<td>Can it send online purchase and funnel events to Meta CAPI?</td>
+<td><strong>Open, the key risk</strong></td>
+<td>WS1, Paid Social</td>
+</tr>
+<tr>
+<td>Does it carry fbp/fbc, client IP, user agent, hashed email and phone?</td>
+<td>Open, at risk. Must be passed as properties from the tag manager</td>
+<td>WS1, Paid Social, AEM team</td>
+</tr>
+<tr>
+<td>Latency (P50, P95 against the Meta baseline)</td>
+<td>Open</td>
+<td>WS1, Amperity</td>
+</tr>
+<tr>
+<td>Can the event ID be set to the order number, for deduplication with the pixel?</td>
+<td>Open</td>
+<td>AEM team, WS1</td>
+</tr>
+<tr>
+<td>Where is consent enforced?</td>
+<td>Open. Apply in the tag manager before the SDK fires and downstream</td>
+<td>Privacy, WS1</td>
+</tr>
+<tr>
+<td>Can product exclusions be applied? Must run before the SDK sends</td>
+<td>Open</td>
+<td>Privacy, Paid Social</td>
+</tr>
+<tr>
+<td>Does it carry identified users (Coles ID)?</td>
+<td>Open</td>
+<td>WS1</td>
+</tr>
+<tr>
+<td>Do events also reach EDP and Braze?</td>
+<td>Open, route from Amperity needed if the CX Spine requires it</td>
+<td>WS5, CX Spine owner</td>
+</tr>
+<tr>
+<td>Does adding the tag to Launch affect Analytics and Target?</td>
+<td>Open. Test in a non-production property</td>
+<td>Adobe Launch owner</td>
+</tr>
+<tr>
+<td>Does it cover the apps?</td>
+<td><strong>No.</strong> Plan C applies to apps</td>
+<td>App teams</td>
+</tr>
+<tr>
+<td>Write key security</td>
+<td><strong>Confirmed risk.</strong> Agree key rotation, event type filtering and volume monitoring</td>
+<td>Security, WS1</td>
+</tr>
+<tr>
+<td>Event size</td>
+<td>Low risk. Check the largest baskets</td>
+<td>AEM team</td>
+</tr>
+</tbody></table>
+<p><strong>Costs of invoking Plan D</strong></p>
+<ul>
+<li>Departs from Kafka-first. New tech debt alongside TD-01. Needs Event Collection lead, Integrations and Architecture sign-off</li>
+<li>A second collection path must be retired or reconciled when the tool arrives, so web events aren&#39;t duplicated</li>
+<li>Events aren&#39;t validated against the canonical schema unless mapped to it. Plan the mapping so a later switch needs no downstream change</li>
+<li>Apps stay on the Adobe Mobile SDK until their later release, which must land before Mar 17</li>
+<li>Liquorland is out of Phase 1, so it isn&#39;t affected</li>
+</ul>
+<p><strong>Assessment:</strong> a plausible web fallback, but a <strong>candidate, not a proven one</strong>. The documentation doesn&#39;t show how events get from an Amperity event stream to Meta CAPI with matching data, and the missing client IP is the main risk to Meta match quality. It is stronger as a way to keep web events flowing into Amperity than as a proven Meta feed replacement.</p>
+<p><strong>Actions first (early Dec 2026):</strong></p>
+<ol>
+<li>Ask the Amperity representative to enable real-time product features, and confirm licence, cost and lead time</li>
+<li>Ask how an event stream feeds Meta CAPI (and EDP), with latency and supported matching fields</li>
+<li>Add the remaining Amperity documentation pages to the Brain</li>
+<li>Ask the Adobe Launch owner to confirm the SDK loads through Launch and test it in a non-production property</li>
+<li>Agree write key handling with Security</li>
+</ol>
+<h2>5. Plan E Detail: Use Existing Snowflake Data (24-hour batch)</h2>
+<p><strong>Idea:</strong> purchase and identity data already exists in Snowflake. Use it for the CX Spine and for use cases until the event collection platform is implemented. It removes the tool, APIM, Kafka and app releases from the critical path for that data.</p>
+<p><strong>The catch:</strong> Snowflake is batch updated every 24 hours, so use cases can&#39;t run in real time until the platform is live. Anything needing real time (for example abandoned cart or browse journeys and real-time audiences) waits.</p>
+<ul>
+<li><strong>Meta CAPI:</strong> a 24-hour batch has the same limits as the last resort (no fbp/fbc, delayed events), so it doesn&#39;t replace the Meta feed on its own. The parallel run still needs a route before Mar 17</li>
+<li><strong>To confirm (TBC):</strong><ul>
+<li>How Snowflake data reaches the CX Spine and Amperity (the existing EDP and Amperity bridge is a likely route)</li>
+<li>Whether it covers everything CX Spine E2E needs, including online and app purchases and identity coverage</li>
+<li>Which use cases accept a 24-hour delay and which don&#39;t</li>
+<li>The daily refresh time, to plan test windows</li>
+</ul>
+</li>
+<li><strong>Exit:</strong> when the platform is live, switch use cases to the real-time feed and retire the interim route, so purchases aren&#39;t counted twice</li>
+</ul>
+<h2>6. MVP Scope (assumed)</h2>
+<p>MVP is taken to be <strong>Phase 1</strong>. Needs confirming.</p>
+<table>
+<thead>
+<tr>
+<th>In the MVP</th>
+<th>Not in the MVP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tool selected, contracted, set up in dev, test, prod (Tasks 2, 6)</td>
+<td>Phase 2 abandoned cart and browse, Liquorland (Tasks 5, 9, 21)</td>
+</tr>
+<tr>
+<td>Schema framework and wrapper libraries (Tasks 3, 7)</td>
+<td>Phase 3 loyalty events (Task 22)</td>
+</tr>
+<tr>
+<td>Supermarket data layer audit and Phase 1 gaps, including order number (Task 4)</td>
+<td>Kafka to Braze (Task 15) and Kafka to Snowflake (Task 14), unless the CX Spine needs them</td>
+</tr>
+<tr>
+<td>Tool live on supermarket web, iOS, Android (Tasks 8, 10, 11)</td>
+<td>Internal producers (Tasks 16 to 18), unless the CX Spine needs them</td>
+</tr>
+<tr>
+<td>Meta CAPI feed via Kafka (Tasks 12, 13) or native destination (Tasks 19, 20)</td>
+<td>Adobe SDK removal (Task 23), after cutover and before Mar 17</td>
+</tr>
+<tr>
+<td>Adobe SDK inventory (Task 1)</td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Key tension:</strong> Phase 1 is a Meta CAPI replacement, but the MVP is also meant to unblock CX Spine testing. If the CX Spine needs events in EDP or Braze, Tasks 14, 15 and possibly the internal producers join the MVP.</p>
+<h2>7. Proposed Backward Plan</h2>
+<table>
+<thead>
+<tr>
+<th>By</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>End Nov 2026</td>
+<td>Confirm MVP scope, CX Spine needs, freeze dates, owners. Send APIM requirements to Integrations</td>
+</tr>
+<tr>
+<td>Early Dec 2026</td>
+<td>Start Adobe SDK audit (Task 1) and data layer audit (Task 4). Capture the Meta baseline. Book app release slots. Name the exclusion list owner. Start Plan D actions</td>
+</tr>
+<tr>
+<td>Mid Dec 2026</td>
+<td><strong>Tool decision made, contract in progress.</strong> Schema framework (Task 3) agreed. Order number confirmed. Plan D viability known</td>
+</tr>
+<tr>
+<td>Before the freeze</td>
+<td>Tool dev and test environments live. First wrapper versions. Data layer Phase 1 gaps closed in test</td>
+</tr>
+<tr>
+<td>Early Jan 2027</td>
+<td><strong>Task 19 go/no-go</strong> (Plan A vs Plan B). Production tool setup</td>
+</tr>
+<tr>
+<td>Mid Jan 2027</td>
+<td>Web and apps in release candidates. Sample order parity test on exclusions</td>
+</tr>
+<tr>
+<td>Late Jan 2027</td>
+<td>Code complete. App store submissions. Security and privacy sign-offs</td>
+</tr>
+<tr>
+<td><strong>Feb 10, 2027</strong></td>
+<td><strong>MVP released</strong></td>
+</tr>
+<tr>
+<td>Feb 10 to Mar 17</td>
+<td>CX Spine E2E. Meta parallel run against the baseline. Decommission checklist (Task 23)</td>
+</tr>
+<tr>
+<td>Before Mar 17</td>
+<td>Cutover once parity is proven. Remove Adobe SDKs (Task 23)</td>
+</tr>
+</tbody></table>
+<p><strong>Squeeze:</strong> the parallel run and CX Spine E2E share the five weeks. The length of a valid parallel run is <strong>TBC</strong>. If it needs most of those weeks, the effective release date for Meta is earlier than Feb 10.</p>
+<h2>8. Escalation Triggers <em>(proposed)</em></h2>
+<p>Escalate to the Event Collection lead and the programme if:</p>
+<ul>
+<li>No tool decision by mid Dec 2026</li>
+<li>No Integrations lead time for APIM by end of Dec 2026</li>
+<li>No app release slot booked before Feb 10 by mid Dec 2026</li>
+<li>Freeze dates cover most of January</li>
+<li>The Meta baseline can&#39;t be captured before release</li>
+<li>The sample order parity test fails on product exclusions</li>
+<li>Task 19 is no-go and native destination setup isn&#39;t started that week</li>
+<li>Amperity can&#39;t confirm a route from event stream to Meta CAPI by mid Dec 2026 (Plan D stops being viable)</li>
+</ul>
+<h2>9. Open Questions</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>What is the CX Spine, and what does its E2E testing need from event collection? (&quot;CX Spine&quot; is undefined in the notes. Treated here as the end-to-end customer experience flow the MVP feeds)</td>
+<td>Programme</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Is MVP exactly Phase 1?</td>
+<td>Event Collection lead</td>
+</tr>
+<tr>
+<td>3</td>
+<td>What are the holiday code and release freeze dates?</td>
+<td>TBC</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Who decides the tool, and by when?</td>
+<td>TBC</td>
+</tr>
+<tr>
+<td>5</td>
+<td>What is Integrations&#39; lead time for the APIM endpoint and Kafka topics?</td>
+<td>Integrations</td>
+</tr>
+<tr>
+<td>6</td>
+<td>What are the iOS and Android release schedules and store review times?</td>
+<td>App teams</td>
+</tr>
+<tr>
+<td>7</td>
+<td>How long must the Meta parallel run be?</td>
+<td>Paid Social, Data team</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Who owns the product exclusion list?</td>
+<td>Privacy, Merchandise or Paid Social</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Can CX Spine E2E run on the native destination route, or does it need Kafka? (Decides if Plan B is acceptable)</td>
+<td>Programme</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Can Amperity&#39;s Event Streams SDK feed Meta CAPI with matching data, and what are the licence, cost and lead time?</td>
+<td>WS1, Amperity</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Task 19 decision date, and does the chosen tool&#39;s native Meta CAPI destination meet WS1 Task 8 requirements?</td>
+<td>Event Collection lead</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Which CX Spine E2E tests and use cases can run on the 24-hour Snowflake purchase and identity data, and which need real time? (Decides if Plan E can carry E2E testing if the platform slips)</td>
+<td>Programme, WS5</td>
+</tr>
+</tbody></table>
+<h2>10. Assumptions</h2>
+<ul>
+<li>MVP is Phase 1 of the workstream (unvalidated)</li>
+<li>Moving from the native destination to the Kafka route needs no schema change (unvalidated)</li>
+<li>Plan labels A to H and all <em>(proposed)</em> dates and triggers are suggestions to agree with the Event Collection lead</li>
+</ul>
+</div></div>
+
+</body></html>
