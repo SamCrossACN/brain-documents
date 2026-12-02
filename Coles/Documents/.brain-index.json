@@ -385,7 +385,8 @@
   "Meetings/CX Spine - Scrum of Scrums 2026-11-25": {
    "code": "CSSS2",
    "next": 2,
-   "ino": 10754569
+   "ino": 10754569,
+   "gone": 1796181525279
   }
  },
  "files": {
@@ -1877,28 +1878,6 @@
    "mtime": 1796080618990.4172,
    "key": "14104:1796080618990",
    "refs": []
-  },
-  "Meetings/CX Spine - Scrum of Scrums 2026-11-25/Talking points.md": {
-   "id": "CSSS2-01",
-   "aliases": [],
-   "created": 1796175729784.6787,
-   "title": "Talking points: CX Spine - Scrum of Scrums, 2026-11-25",
-   "refs": [
-    "PRJ-01",
-    "KMPP-01",
-    "IW-02",
-    "EC-01",
-    "AE-01",
-    "PRO-01",
-    "ECMS-01",
-    "CC-01",
-    "OM-01",
-    "KRC-01"
-   ],
-   "ino": 10754907,
-   "size": 10388,
-   "mtime": 1796175729784.8945,
-   "key": "10388:1796175729785"
   }
  },
  "gone": [
@@ -1981,6 +1960,14 @@
    "aliases": [],
    "created": 1795117500000,
    "deleted": 1796085968868
+  },
+  {
+   "id": "CSSS2-01",
+   "path": "Meetings/CX Spine - Scrum of Scrums 2026-11-25/Talking points.md",
+   "title": "Talking points: CX Spine - Scrum of Scrums, 2026-11-25",
+   "aliases": [],
+   "created": 1796175729784.6787,
+   "deleted": 1796181525279
   }
  ]
 }

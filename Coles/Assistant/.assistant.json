@@ -1,0 +1,55 @@
+{
+ "profile": {
+  "name": "Sam",
+  "role": "Event Collection Stream Lead"
+ },
+ "series": [
+  {
+   "id": "mrryw9bfjtm",
+   "name": "CX Spine - Scrum of Scrums",
+   "days": [
+    3
+   ],
+   "time": "09:30",
+   "duration": 45,
+   "every": 1,
+   "start": "2026-12-02",
+   "attendees": "Ronnie, Katia, David, Julia, Sandi, Moumita, Thomas, Phil, Ankita, Heath, Amina",
+   "agenda": "Desired outcome:\nStream Leads are aligned on the current program delivery position, with cross-stream dependencies, blockers and emerging impacts identified early, and clear actions/escalations agreed for the next fortnight.\n \nAgenda:\n- Program delivery pulse — key milestones and material changes\n- Cross-stream dependencies and upcoming hand-offs\n- Blockers, risks and issues requiring cross-stream attention\n- Decisions or escalations required\n- Key activities and impacts for the next fortnight\n- Confirm actions, owners and due dates\n ",
+   "instructions": "I only have 5-10 meetings to discuss my workstream, so keep the talking points short. Max 1 paragraph.\nDot point notation."
+  },
+  {
+   "id": "mfbq66pjk61",
+   "name": "CX Spine - EOW Program Connect",
+   "days": [
+    5
+   ],
+   "time": "13:00",
+   "duration": 60,
+   "every": 1,
+   "start": "2026-12-04",
+   "attendees": "Ronnie, Sheena, Katia, Rashmi, Ankita, Sandi, Rima, Oakley, Phil, Ted, Moumita, Amina, Heath",
+   "agenda": "Inputs:\n- Program status report with workstream report for details\n- Agenda for upcoming forums\n \nAgenda:\n- Week in review – Key progress, milestones achieved, and notable wins\n- Workstream updates – Brief updates from each workstream: completed, in progress, and next steps.\n- Risks, issues & dependencies – New/escalated risks, cross-team dependencies, blockers, and support required\n- Key decisions / actions required – Decisions needed, owners, and agreed actions\n- Look ahead to next week – Upcoming priorities, LT forums, milestones, and critical dates",
+   "instructions": ""
+  }
+ ],
+ "tasks": [],
+ "report": {
+  "audience": "",
+  "recipients": "",
+  "instructions": "",
+  "schedule": {
+   "enabled": true,
+   "time": "16:30",
+   "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "lastRun": "",
+   "lastStatus": ""
+  }
+ }
+}

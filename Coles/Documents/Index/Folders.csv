@@ -1,7 +1,7 @@
 ﻿Code,Name,Path,Files,Next number,Status
-PRJ,Coles,(brain root),2,3,active
+PRJ,Documents,(brain root),2,3,active
 MTG,Meetings,Meetings,0,1,active
-CSSS2,CX Spine - Scrum of Scrums 2026-11-25,Meetings/CX Spine - Scrum of Scrums 2026-11-25,1,2,active
+CSSS2,CX Spine - Scrum of Scrums 2026-11-25,Meetings/CX Spine - Scrum of Scrums 2026-11-25,0,2,deleted
 IW,IDP Walkthrough,Meetings/IDP Walkthrough,2,3,active
 NOT,Notes,Notes,1,2,active
 ATT,Attachments,Notes/Attachments,3,4,active
